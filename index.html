@@ -4,16 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dingrui Wang</title>
-<meta name="description" content="Dingrui Wang — PhD student at TUM (Autonomous Vehicle Systems Lab). World models, multimodal LLMs and video generation for autonomous driving.">
+<meta name="description" content="Dingrui Wang — PhD student at TUM (Autonomous Vehicle Systems Lab) and AI engineering intern at NEURA Robotics. World models for autonomous driving and robot learning.">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://dingrui.dev/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Dingrui Wang">
-<meta property="og:description" content="PhD student at TUM AVS. World models and multimodal LLMs for autonomous driving.">
+<meta property="og:description" content="PhD student at TUM AVS. World models for autonomous driving and robot learning.">
 <meta property="og:url" content="https://dingrui.dev/">
+<meta property="og:image" content="https://dingrui.dev/assets/media/tb.jpg">
+<link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>
-  // Theme: ?theme=light|dark, then saved choice, else the system setting.
   (function () {
     var t = new URLSearchParams(location.search).get('theme');
     try { t = t || localStorage.getItem('theme'); } catch (e) {}
@@ -26,8 +27,9 @@
   <nav class="wrap nav">
     <a class="brand" href="#">Dingrui Wang</a>
     <div class="links">
+      <a href="#news">News</a>
       <a class="keep" href="#publications">Papers</a>
-      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
       <a class="keep" href="#contact">Contact</a>
       <button id="theme" class="theme" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
@@ -39,25 +41,43 @@
 
 <main class="wrap">
   <section class="hero">
-    <h1>Dingrui Wang</h1>
-    <p class="role">PhD student in Computer Science · <a href="https://www.mos.ed.tum.de/en/avs/team/dingrui-wang/">Autonomous Vehicle Systems Lab</a>, Technical University of Munich</p>
-    <p>I work on <strong>world models</strong> for autonomous driving: using video generation to predict the future, multimodal large language models for reasoning about driving scenes, motion prediction and planning, and end-to-end driving.</p>
-    <p>I am advised by Prof. Johannes Betz. Before my PhD I was a research intern at Inceptio Technology and a research assistant at HKUST (Guangzhou).</p>
-    <ul class="chips" aria-label="Links">
-      <li><a href="mailto:dingrui.wang@tum.de">Email</a></li>
-      <li><a href="https://github.com/Dingrui-Wang">GitHub</a></li>
-      <li><a href="https://scholar.google.com/citations?user=bgJda0gAAAAJ">Scholar</a></li>
-      <li><a href="https://www.linkedin.com/in/dingrui-wang/">LinkedIn</a></li>
-      <li><a href="https://orcid.org/0009-0003-7546-2226">ORCID</a></li>
+    <div class="hero-text">
+      <p class="eyebrow">PhD student at TUM · Intern at NEURA Robotics</p>
+      <h1>Dingrui Wang</h1>
+      <p class="lede">I work on <em>world models</em> that let machines anticipate what happens next — and on benchmarks that test whether they can actually plan with them.</p>
+      <p>I am a PhD student in Computer Science at the <a href="https://www.mos.ed.tum.de/en/avs/team/dingrui-wang/">Autonomous Vehicle Systems Lab</a>, Technical University of Munich, advised by Prof. Johannes Betz. My research covers world models for autonomous driving: video generation for future prediction, multimodal large language models for reasoning about driving scenes, motion prediction and planning, and end-to-end driving. Since November 2026 I have been an AI engineering intern at NEURA Robotics, working on robot learning; earlier in 2026 I interned at ByteDance.</p>
+      <ul class="chips" aria-label="Links">
+        <li><a href="mailto:dingrui.wang@tum.de">Email</a></li>
+        <li><a href="https://github.com/Dingrui-Wang">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=bgJda0gAAAAJ">Scholar</a></li>
+        <li><a href="https://www.linkedin.com/in/dingrui-wang/">LinkedIn</a></li>
+        <li><a href="https://orcid.org/0009-0003-7546-2226">ORCID</a></li>
+      </ul>
+    </div>
+    <a class="hero-card" href="https://target-bench.github.io/">
+      <video class="autoplay" src="assets/media/tb.mp4" poster="assets/media/tb.jpg" muted loop playsinline preload="metadata" aria-label="Target-Bench teaser"></video>
+      <span class="hero-cap"><b>Target-Bench</b> · ECCV 2026<br>Can video world models plan paths to semantic targets? <span class="arrow">→</span></span>
+    </a>
+  </section>
+
+  <section id="news" class="reveal">
+    <h2>News</h2>
+    <ul class="news">
+      <li><span class="date">Dec 2026</span><span>The <a href="https://target-bench.github.io/">Target-Bench leaderboard</a> now processes submissions automatically, and the site is available in Chinese.</span></li>
+      <li><span class="date">Nov 2026</span><span>Joined <b>NEURA Robotics</b> as an AI engineering intern, working on robot learning.</span></li>
+      <li><span class="date">Jun 2026</span><span><b>Target-Bench</b> accepted to <b>ECCV 2026</b>.</span></li>
+      <li><span class="date">2025</span><span><b>DualAD</b> accepted to <b>IROS 2025</b>.</span></li>
+      <li><span class="date">2024</span><span><b>ESP</b> accepted to <b>ICRA 2024</b> as an oral presentation; the ESP dataset is released.</span></li>
     </ul>
   </section>
 
-  <section id="publications">
+  <section id="publications" class="reveal">
     <h2>Publications</h2>
     <ol class="pubs">
       <li class="pub">
-        <div class="venue">ECCV 2026</div>
+        <a class="thumb" href="https://target-bench.github.io/"><video class="autoplay" src="assets/media/tb.mp4" poster="assets/media/tb.jpg" muted loop playsinline preload="none" aria-label="Target-Bench teaser"></video></a>
         <div class="body">
+          <p class="venue">ECCV 2026</p>
           <h3>Target-Bench: Can Video World Models Achieve Mapless Path Planning with Semantic Targets?</h3>
           <p class="authors"><b>Dingrui Wang</b>*, Zhihao Liang*, Hongyuan Ye*, Zhexiao Sun*, Zhaowei Lu, Yuchen Zhang, Yuyu Zhao, Yuan Gao, Marvin Seegert, Finn Schäfer, Haotong Qin, Wei Li, Luigi Palmieri, Felix Jahncke, Mattia Piccinini, Johannes Betz</p>
           <p class="note">European Conference on Computer Vision, 2026 · * equal contribution</p>
@@ -65,8 +85,9 @@
         </div>
       </li>
       <li class="pub">
-        <div class="venue">IROS 2025</div>
+        <a class="thumb" href="https://dualad.github.io/"><img src="assets/media/dualad.jpg" alt="DualAD overview" loading="lazy"></a>
         <div class="body">
+          <p class="venue">IROS 2025</p>
           <h3>DualAD: Dual-Layer Planning for Reasoning in Autonomous Driving</h3>
           <p class="authors"><b>Dingrui Wang</b>, Marc Kaufeld, Johannes Betz</p>
           <p class="note">IEEE/RSJ International Conference on Intelligent Robots and Systems, 2025</p>
@@ -74,8 +95,9 @@
         </div>
       </li>
       <li class="pub">
-        <div class="venue">ICRA 2024 <span class="tag">Oral</span></div>
+        <a class="thumb" href="https://esp-dataset.github.io/"><video class="autoplay" src="assets/media/esp.mp4" poster="assets/media/esp.jpg" muted loop playsinline preload="none" aria-label="ESP teaser"></video></a>
         <div class="body">
+          <p class="venue">ICRA 2024 <span class="tag">Oral</span></p>
           <h3>ESP: Extro-Spective Prediction for Long-term Behavior Reasoning in Emergency Scenarios</h3>
           <p class="authors"><b>Dingrui Wang</b>, Zheyuan Lai, Yuda Li, Yi Wu, Yuexin Ma, Johannes Betz, Ruigang Yang, Wei Li</p>
           <p class="note">IEEE International Conference on Robotics and Automation, 2024</p>
@@ -85,12 +107,12 @@
     </ol>
   </section>
 
-  <section id="projects">
-    <h2>Projects</h2>
+  <section id="projects" class="reveal">
+    <h2>Open source</h2>
     <div class="cards">
       <a class="card" href="https://target-bench.github.io/">
         <h3>Target-Bench leaderboard</h3>
-        <p>An open benchmark that asks video world models to plan paths to semantic targets without a map. Public leaderboard; submissions welcome.</p>
+        <p>An open benchmark for video world models: plan a path to a semantic target without a map. Submissions are processed automatically.</p>
         <span class="more">target-bench.github.io →</span>
       </a>
       <a class="card" href="https://esp-dataset.github.io/">
@@ -106,25 +128,27 @@
     </div>
   </section>
 
-  <section id="background">
-    <h2>Background</h2>
+  <section id="experience" class="reveal">
+    <h2>Experience &amp; education</h2>
     <ul class="timeline">
-      <li><span class="when">2023 –</span><span>PhD in Computer Science, Technical University of Munich</span></li>
-      <li><span class="when">2023</span><span>Research intern, Inceptio Technology, Shanghai</span></li>
-      <li><span class="when">2022 – 23</span><span>Research assistant, HKUST (Guangzhou)</span></li>
-      <li><span class="when">2021 – 22</span><span>MSc Electromechanical Engineering, KU Leuven (with distinction)</span></li>
-      <li><span class="when">2017 – 21</span><span>BSc Process Equipment and Control Engineering, Tianjin University</span></li>
+      <li><img class="logo" src="assets/logos/neura.png" alt="" loading="lazy"><div><b>NEURA Robotics</b><span class="sub">AI engineering intern · robot learning</span></div><span class="when">2026 –</span></li>
+      <li><img class="logo" src="assets/logos/bytedance.png" alt="" loading="lazy"><div><b>ByteDance</b><span class="sub">Research intern</span></div><span class="when">2026</span></li>
+      <li><img class="logo" src="assets/logos/tum.png" alt="" loading="lazy"><div><b>Technical University of Munich</b><span class="sub">PhD in Computer Science · Autonomous Vehicle Systems Lab</span></div><span class="when">2023 –</span></li>
+      <li><img class="logo" src="assets/logos/inceptio.png" alt="" loading="lazy"><div><b>Inceptio Technology</b>, Shanghai<span class="sub">Research intern · motion prediction</span></div><span class="when">2023</span></li>
+      <li><img class="logo" src="assets/logos/hkustgz.png" alt="" loading="lazy"><div><b>HKUST (Guangzhou)</b><span class="sub">Research assistant · interpretable AI for driving</span></div><span class="when">2022 – 23</span></li>
+      <li><img class="logo" src="assets/logos/kuleuven.png" alt="" loading="lazy"><div><b>KU Leuven</b><span class="sub">MSc Electromechanical Engineering, with distinction</span></div><span class="when">2021 – 22</span></li>
+      <li><img class="logo" src="assets/logos/tju.png" alt="" loading="lazy"><div><b>Tianjin University</b><span class="sub">BSc Process Equipment and Control Engineering</span></div><span class="when">2017 – 21</span></li>
     </ul>
     <p class="small">China National Scholarship (2023) · Third place, Inceptio &amp; Tsinghua AIR Cup (2022) · Reviewer for IEEE TCSVT and ICRA</p>
   </section>
 
-  <section id="contact">
+  <section id="contact" class="reveal">
     <h2>Contact</h2>
-    <p>Email me at <a href="mailto:dingrui.wang@tum.de">dingrui.wang@tum.de</a>. I am happy to talk about world models, driving simulation and research collaborations.</p>
+    <p class="contact">Reach me at <a href="mailto:dingrui.wang@tum.de">dingrui.wang@tum.de</a>. Happy to talk about world models, driving simulation, robot learning and collaborations.</p>
   </section>
 </main>
 
-<footer class="wrap foot">© 2026 Dingrui Wang</footer>
+<footer class="wrap foot">© 2026 Dingrui Wang · Logos belong to their respective institutions.</footer>
 
 <script>
   document.getElementById('theme').addEventListener('click', function () {
@@ -135,6 +159,27 @@
     root.setAttribute('data-theme', next);
     try { localStorage.setItem('theme', next); } catch (e) {}
   });
+  (function () {
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var reveals = document.querySelectorAll('.reveal');
+    if (still || !('IntersectionObserver' in window)) {
+      reveals.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    document.documentElement.classList.add('anim');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    reveals.forEach(function (el) { io.observe(el); });
+    var vo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) { v.preload = 'auto'; var p = v.play(); if (p) p.catch(function () {}); }
+        else v.pause();
+      });
+    }, { threshold: 0.25 });
+    document.querySelectorAll('video.autoplay').forEach(function (v) { vo.observe(v); });
+  })();
 </script>
 </body>
 </html>
