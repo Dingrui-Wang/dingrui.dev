@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dingrui Wang</title>
+<meta name="description" content="Dingrui Wang — PhD student at TUM (Autonomous Vehicle Systems Lab). World models, multimodal LLMs and video generation for autonomous driving.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://dingrui.dev/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Dingrui Wang">
+<meta property="og:description" content="PhD student at TUM AVS. World models and multimodal LLMs for autonomous driving.">
+<meta property="og:url" content="https://dingrui.dev/">
+<link rel="stylesheet" href="style.css">
+<script>
+  // Theme: ?theme=light|dark, then saved choice, else the system setting.
+  (function () {
+    var t = new URLSearchParams(location.search).get('theme');
+    try { t = t || localStorage.getItem('theme'); } catch (e) {}
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+</head>
+<body>
+<header class="top">
+  <nav class="wrap nav">
+    <a class="brand" href="#">Dingrui Wang</a>
+    <div class="links">
+      <a class="keep" href="#publications">Papers</a>
+      <a href="#projects">Projects</a>
+      <a class="keep" href="#contact">Contact</a>
+      <button id="theme" class="theme" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Dingrui Wang</h1>
+    <p class="role">PhD student in Computer Science · <a href="https://www.mos.ed.tum.de/en/avs/team/dingrui-wang/">Autonomous Vehicle Systems Lab</a>, Technical University of Munich</p>
+    <p>I work on <strong>world models</strong> for autonomous driving: using video generation to predict the future, multimodal large language models for reasoning about driving scenes, motion prediction and planning, and end-to-end driving.</p>
+    <p>I am advised by Prof. Johannes Betz. Before my PhD I was a research intern at Inceptio Technology and a research assistant at HKUST (Guangzhou).</p>
+    <ul class="chips" aria-label="Links">
+      <li><a href="mailto:dingrui.wang@tum.de">Email</a></li>
+      <li><a href="https://github.com/Dingrui-Wang">GitHub</a></li>
+      <li><a href="https://scholar.google.com/citations?user=bgJda0gAAAAJ">Scholar</a></li>
+      <li><a href="https://www.linkedin.com/in/dingrui-wang/">LinkedIn</a></li>
+      <li><a href="https://orcid.org/0009-0003-7546-2226">ORCID</a></li>
+    </ul>
+  </section>
+
+  <section id="publications">
+    <h2>Publications</h2>
+    <ol class="pubs">
+      <li class="pub">
+        <div class="venue">ECCV 2026</div>
+        <div class="body">
+          <h3>Target-Bench: Can Video World Models Achieve Mapless Path Planning with Semantic Targets?</h3>
+          <p class="authors"><b>Dingrui Wang</b>*, Zhihao Liang*, Hongyuan Ye*, Zhexiao Sun*, Zhaowei Lu, Yuchen Zhang, Yuyu Zhao, Yuan Gao, Marvin Seegert, Finn Schäfer, Haotong Qin, Wei Li, Luigi Palmieri, Felix Jahncke, Mattia Piccinini, Johannes Betz</p>
+          <p class="note">European Conference on Computer Vision, 2026 · * equal contribution</p>
+          <p class="plinks"><a href="https://arxiv.org/abs/2511.17792">arXiv</a><a href="https://github.com/TUM-AVS/target-bench">Code</a><a href="https://target-bench.github.io/">Project</a><a href="https://huggingface.co/datasets/target-bench/dataset">Dataset</a></p>
+        </div>
+      </li>
+      <li class="pub">
+        <div class="venue">IROS 2025</div>
+        <div class="body">
+          <h3>DualAD: Dual-Layer Planning for Reasoning in Autonomous Driving</h3>
+          <p class="authors"><b>Dingrui Wang</b>, Marc Kaufeld, Johannes Betz</p>
+          <p class="note">IEEE/RSJ International Conference on Intelligent Robots and Systems, 2025</p>
+          <p class="plinks"><a href="https://arxiv.org/abs/2409.18053">arXiv</a><a href="https://github.com/TUM-AVS/DualAD">Code</a><a href="https://dualad.github.io/">Project</a></p>
+        </div>
+      </li>
+      <li class="pub">
+        <div class="venue">ICRA 2024 <span class="tag">Oral</span></div>
+        <div class="body">
+          <h3>ESP: Extro-Spective Prediction for Long-term Behavior Reasoning in Emergency Scenarios</h3>
+          <p class="authors"><b>Dingrui Wang</b>, Zheyuan Lai, Yuda Li, Yi Wu, Yuexin Ma, Johannes Betz, Ruigang Yang, Wei Li</p>
+          <p class="note">IEEE International Conference on Robotics and Automation, 2024</p>
+          <p class="plinks"><a href="https://arxiv.org/abs/2405.04100">arXiv</a><a href="https://ieeexplore.ieee.org/document/10610002">IEEE</a><a href="https://github.com/Dingrui-Wang/ESP-Dataset">Code</a><a href="https://esp-dataset.github.io/">Project</a></p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="cards">
+      <a class="card" href="https://target-bench.github.io/">
+        <h3>Target-Bench leaderboard</h3>
+        <p>An open benchmark that asks video world models to plan paths to semantic targets without a map. Public leaderboard; submissions welcome.</p>
+        <span class="more">target-bench.github.io →</span>
+      </a>
+      <a class="card" href="https://esp-dataset.github.io/">
+        <h3>ESP dataset</h3>
+        <p>A dataset for long-term behavior prediction in emergency driving scenarios.</p>
+        <span class="more">esp-dataset.github.io →</span>
+      </a>
+      <a class="card" href="https://github.com/TUM-AVS/DualAD">
+        <h3>DualAD</h3>
+        <p>A rule-based planner and a language model reasoning together in closed loop on nuPlan. Code and benchmarks.</p>
+        <span class="more">github.com/TUM-AVS/DualAD →</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="background">
+    <h2>Background</h2>
+    <ul class="timeline">
+      <li><span class="when">2023 –</span><span>PhD in Computer Science, Technical University of Munich</span></li>
+      <li><span class="when">2023</span><span>Research intern, Inceptio Technology, Shanghai</span></li>
+      <li><span class="when">2022 – 23</span><span>Research assistant, HKUST (Guangzhou)</span></li>
+      <li><span class="when">2021 – 22</span><span>MSc Electromechanical Engineering, KU Leuven (with distinction)</span></li>
+      <li><span class="when">2017 – 21</span><span>BSc Process Equipment and Control Engineering, Tianjin University</span></li>
+    </ul>
+    <p class="small">China National Scholarship (2023) · Third place, Inceptio &amp; Tsinghua AIR Cup (2022) · Reviewer for IEEE TCSVT and ICRA</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Email me at <a href="mailto:dingrui.wang@tum.de">dingrui.wang@tum.de</a>. I am happy to talk about world models, driving simulation and research collaborations.</p>
+  </section>
+</main>
+
+<footer class="wrap foot">© 2026 Dingrui Wang</footer>
+
+<script>
+  document.getElementById('theme').addEventListener('click', function () {
+    var root = document.documentElement;
+    var cur = root.getAttribute('data-theme') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+</script>
+</body>
+</html>
