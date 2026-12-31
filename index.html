@@ -1,66 +1,196 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dingrui Wang</title>
-<meta name="description" content="Dingrui Wang — PhD student at TUM (Autonomous Vehicle Systems Lab) and AI engineering intern at NEURA Robotics. World models for autonomous driving and robot learning.">
-<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#03091a">
+<meta name="description" content="Ask DR-42 about Dingrui Wang, a PhD student at TUM researching world models for autonomous driving and robot learning. Read his papers and explore his projects.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.dingrui.dev; img-src 'self' data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Dingrui Wang · Ask DR-42</title>
 <link rel="canonical" href="https://dingrui.dev/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="Dingrui Wang">
-<meta property="og:description" content="PhD student at TUM AVS. World models for autonomous driving and robot learning.">
+<meta property="og:title" content="Dingrui Wang · Ask DR-42">
+<meta property="og:description" content="Explore Dingrui’s research on world models, autonomous driving and robot learning through a conversation with DR-42.">
 <meta property="og:url" content="https://dingrui.dev/">
-<meta property="og:image" content="https://dingrui.dev/assets/media/tb.jpg">
-<link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<meta property="og:image" content="https://dingrui.dev/assets/media/overview.jpg">
+<link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <script>
-  (function () {
-    var t = new URLSearchParams(location.search).get('theme');
-    try { t = t || localStorage.getItem('theme'); } catch (e) {}
-    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
-  })();
+try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme');if(theme==="light"||theme==="dark")document.documentElement.dataset.theme=theme}catch{}
 </script>
+<link rel="stylesheet" href="style.css?v=2bc9dced72a3">
+<noscript><style>.composer,.inspect,.intro,.actions button,.dock .reach,.ask-small,.legal,footer button,.feature,.skybase,.below .dock{display:none!important}.sky{min-height:110px}.bio{display:block}.mast .tabs{display:flex;flex-wrap:wrap}.mast{flex-wrap:wrap}.sky:before{display:none}</style></noscript>
 </head>
 <body>
-<header class="top">
-  <nav class="wrap nav">
-    <a class="brand" href="#">Dingrui Wang</a>
-    <div class="links">
-      <a href="#news">News</a>
-      <a class="keep" href="#publications">Papers</a>
-      <a href="#experience">Experience</a>
-      <a class="keep" href="#contact">Contact</a>
-      <button id="theme" class="theme" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
-        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
-        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
-      </button>
-    </div>
-  </nav>
-</header>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 1.7v2.2m0 16.2v2.2M1.7 12h2.2m16.2 0h2.2M4.7 4.7l1.5 1.5m11.6 11.6 1.5 1.5m0-14.6-1.5 1.5M6.2 17.8l-1.5 1.5"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.9 14.2A9.1 9.1 0 0 1 9.8 3.1a9.1 9.1 0 1 0 11.1 11.1z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.2" y="4.7" width="19.6" height="14.6" rx="3"/><path d="m3.3 6.5 7.3 5.7a2.3 2.3 0 0 0 2.8 0l7.3-5.7"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="8.5" y="2.2" width="7" height="12.6" rx="3.5"/><path d="M5 10.7a7 7 0 0 0 14 0M12 18v4"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="m20.8 3.4-6.1 17.4c-.2.5-.8.5-1 0l-3.1-7.4-7.4-3.1c-.5-.2-.5-.8 0-1L20.6 3.2zM20.2 3.8l-9.6 9.6" stroke-width="1.8"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.2v15.6l12-7.8z" fill="currentColor"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="i-chevleft" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+<symbol id="i-chevdown" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+<symbol id="i-chevup" viewBox="0 0 24 24"><path d="m5 15 7-7 7 7"/></symbol>
+<symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4" stroke-width="1.9"/></symbol>
+<symbol id="i-orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.2" fill="currentColor"/><ellipse cx="12" cy="12" rx="11.5" ry="4.4" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="11.5" ry="4.4" transform="rotate(-45 12 12)"/></symbol>
+<symbol id="i-paper" viewBox="0 0 24 24"><path d="M13.5 2.5H6.7a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h10.6a2 2 0 0 0 2-2V8.3zM13 3v6h6M8.5 13h7m-7 4h5"/></symbol>
+<symbol id="i-case" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2.5"/><path d="M8.2 7V5c0-1.2.6-2 2-2h3.6c1.4 0 2 .8 2 2v2M2 12.2a27 27 0 0 0 20 0M12 12.4v3"/></symbol>
+<symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.4c.58.1.78-.25.78-.55v-2.14c-3.21.7-3.89-1.35-3.89-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.71 1.25 3.37.95.1-.74.4-1.25.73-1.53-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.16 1.18a10.92 10.92 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.77.11 3.06a4.49 4.49 0 0 1 1.19 3.1c0 4.43-2.7 5.4-5.27 5.69.42.36.79 1.06.79 2.14v3.14c0 .31.2.66.79.55A11.5 11.5 0 0 0 12 .8Z"/></symbol>
+<symbol id="i-scholar" viewBox="0 0 24 24"><path d="m1 9 11-6 11 6-11 6zM5 11.5v5c3.3 3.3 10.7 3.3 14 0v-5M22.4 9.6V17"/></symbol>
+<symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm1.2 7.4h3V19h-3zm1.5-4.9a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5zM10.2 9.4H13v1.3h.04c.4-.74 1.36-1.55 2.84-1.55 3 0 3.52 1.92 3.52 4.48V19h-3v-4.75c0-1.15-.01-2.6-1.6-2.6-1.6 0-1.66 1.23-1.66 2.52V19h-2.94z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15.5 4.5a2 2 0 0 0-2-2h-9a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></symbol>
+</svg>
 
-<main class="wrap">
-  <section class="hero">
-    <div class="hero-text">
-      <p class="eyebrow">PhD student at TUM · Intern at NEURA Robotics</p>
-      <h1>Dingrui Wang</h1>
-      <p class="lede">I work on <em>world models</em> that let machines anticipate what happens next — and on benchmarks that test whether they can actually plan with them.</p>
-      <p>I am a PhD student in Computer Science at the <a href="https://www.mos.ed.tum.de/en/avs/team/dingrui-wang/">Autonomous Vehicle Systems Lab</a>, Technical University of Munich, advised by Prof. Johannes Betz. My research covers world models for autonomous driving: video generation for future prediction, multimodal large language models for reasoning about driving scenes, motion prediction and planning, and end-to-end driving. Since November 2026 I have been an AI engineering intern at NEURA Robotics, working on robot learning; earlier in 2026 I interned at ByteDance.</p>
-      <ul class="chips" aria-label="Links">
-        <li><a href="mailto:dingrui.wang@tum.de">Email</a></li>
-        <li><a href="https://github.com/Dingrui-Wang">GitHub</a></li>
-        <li><a href="https://scholar.google.com/citations?user=bgJda0gAAAAJ">Scholar</a></li>
-        <li><a href="https://www.linkedin.com/in/dingrui-wang/">LinkedIn</a></li>
-        <li><a href="https://orcid.org/0009-0003-7546-2226">ORCID</a></li>
-      </ul>
-    </div>
-    <a class="hero-card" href="https://target-bench.github.io/">
-      <video class="autoplay" src="assets/media/tb.mp4" poster="assets/media/tb.jpg" muted loop playsinline preload="metadata" aria-label="Target-Bench teaser"></video>
-      <span class="hero-cap"><b>Target-Bench</b> · ECCV 2026<br>Can video world models plan paths to semantic targets? <span class="arrow">→</span></span>
-    </a>
+<a href="#about" class="skip">Skip to profile</a>
+<main>
+<section class="sky" id="home" aria-label="Ask DR-42">
+ <header class="mast">
+  <a class="brand" href="#home"><svg class="logo" viewBox="0 0 52 32" aria-hidden="true"><path d="M1 29 15 3l10 19L35 3h7L28 29h-6l-7-13-7 13zM35 29l11-20 5 10-5-1-5 11Z"/></svg>Dingrui Wang</a>
+  <nav class="tabs" aria-label="Main"><a href="#about">About</a><a href="#publications">Research</a><a href="#experience">Experience</a></nav>
+  <div class="actions">
+   <button id="theme" class="round" type="button" aria-label="Switch to light mode" title="Switch theme"><svg class="icon sun" aria-hidden="true"><use href="#i-sun"/></svg> <svg class="icon moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+   <a class="reach" href="#contact"><svg class="icon mail" aria-hidden="true"><use href="#i-mail"/></svg> Contact</a>
+   <button id="hamburger" class="round" aria-haspopup="dialog" aria-label="Open menu"><svg class="icon menu" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+ </header>
+ <div class="console" id="console">
+  <div class="intro">
+   <div class="orb-shell" id="orb" aria-hidden="true"><canvas id="field"></canvas></div>
+   <h1>Hi, I’m <span>DR-42</span></h1>
+   <p class="tagline">Ask me about <strong>Dingrui Wang’s</strong> research, projects, and experience.</p>
+  </div>
+  <div id="chat" hidden>
+   <div class="chat-head"><a href="#home" id="back"><svg class="icon chevleft" aria-hidden="true"><use href="#i-chevleft"/></svg> <span>Home</span></a><h1 class="chat-title"><i class="pearl"></i> DR-42</h1><button id="reset" title="New chat"><svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg> New chat</button></div>
+   <div id="thread" role="log" aria-label="Conversation" aria-live="off" tabindex="0"></div>
+  </div>
+  <div class="composer">
+   <div id="voiceNotice" hidden>
+    <div class="voice-title"><svg class="icon mic" aria-hidden="true"><use href="#i-mic"/></svg> <b>Voice input</b><button type="button" class="round" aria-label="Dismiss voice input" id="voiceDismiss"><svg class="icon x" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <p>Record up to 20 seconds in English or Chinese. Audio goes to Dingrui’s server for transcription and isn’t saved. You can edit the text before sending.</p>
+    <button class="primary" id="record" type="button">Start recording</button>
+   </div>
+   <form id="questionForm" autocomplete="off">
+    <label class="sr" for="question">Ask a question about Dingrui Wang</label>
+    <textarea id="question" rows="1" autocomplete="off" spellcheck="true" maxlength="400" placeholder="What would you like to know?" enterkeyhint="send"></textarea>
+    <div class="recording" hidden id="recording"><button type="button" aria-label="Discard recording" class="round" id="discard"><svg class="icon x" aria-hidden="true"><use href="#i-x"/></svg></button><span id="clock">0:00</span><canvas aria-hidden="true" id="level" width="360" height="48"></canvas><span id="listening">Listening</span></div>
+    <button type="button" class="round" id="speak" title="Voice input" aria-label="Voice input"><svg class="icon mic" aria-hidden="true"><use href="#i-mic"/></svg></button>
+    <button type="submit" class="round" id="send" title="Send question" aria-label="Send question"><svg class="icon send" aria-hidden="true"><use href="#i-send"/></svg></button>
+    <button type="button" class="round" id="stop" aria-label="Stop generating" title="Stop generating" hidden><svg class="icon stop" aria-hidden="true"><use href="#i-stop"/></svg></button>
+    <button type="button" class="round" id="finish" aria-label="Finish recording and transcribe" title="Transcribe" hidden><svg class="icon check" aria-hidden="true"><use href="#i-check"/></svg></button>
+   </form>
+   <div id="hint" role="status" hidden></div>
+   <div class="examples" aria-label="Suggested questions">
+    <button type="button" data-ask="What does Dingrui research?"><svg class="icon orbit" aria-hidden="true"><use href="#i-orbit"/></svg> Research focus</button>
+    <button type="button" data-ask="What are Dingrui’s latest papers?"><svg class="icon paper" aria-hidden="true"><use href="#i-paper"/></svg> Latest papers</button>
+    <button type="button" data-ask="Tell me about Dingrui’s career path."><svg class="icon case" aria-hidden="true"><use href="#i-case"/></svg> Career path</button>
+   </div>
+   <div class="disclaimer" hidden>Answers can be inaccurate. Check the linked sources. <button data-panel="privacy">Privacy</button></div>
+  </div>
+  <div role="status" id="reader" class="sr"></div>
+ </div>
+ <div class="skybase">
+  <button type="button" class="inspect" data-panel="panel"><svg class="icon wave" aria-hidden="true"><use href="#i-wave"/></svg> Inside DR-42</button>
+  <a href="#about" class="explore">Explore profile <svg class="icon chevdown" aria-hidden="true"><use href="#i-chevdown"/></svg></a>
+  <div class="socials"><a href="https://github.com/Dingrui-Wang" title="GitHub" aria-label="GitHub"><svg class="icon github" aria-hidden="true"><use href="#i-github"/></svg></a><a href="https://scholar.google.com/citations?user=bgJda0gAAAAJ" aria-label="Google Scholar" title="Google Scholar"><svg class="icon scholar" aria-hidden="true"><use href="#i-scholar"/></svg></a><a href="https://www.linkedin.com/in/dingrui-wang/" aria-label="LinkedIn" title="LinkedIn"><svg class="icon linkedin" aria-hidden="true"><use href="#i-linkedin"/></svg></a></div>
+ </div>
+</section>
+<div class="below" id="profile">
+ <nav class="dock" aria-label="Profile navigation"><div class="wrap">
+  <a href="#home" class="brand">Dingrui Wang</a>
+  <div class="tabs"><a href="#about">About</a><a href="#publications">Research</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
+  <button class="reach" data-ask=""><svg class="icon wave" aria-hidden="true"><use href="#i-wave"/></svg> Ask DR-42</button>
+ </div></nav>
+ <div class="wrap">
+  <section id="about" class="bio">
+   <div class="bio-copy">
+    <span class="kicker">About</span>
+    <h2>Dingrui Wang</h2>
+    <p class="lead">I study how world models predict what happens next, and whether machines can use those predictions to plan.</p>
+    <p>I’m a Computer Science PhD student at the <a href="https://www.mos.ed.tum.de/en/avs/team/dingrui-wang/">Autonomous Vehicle Systems Lab</a>, Technical University of Munich, advised by Prof. Johannes Betz. I work on video generation, multimodal reasoning, motion prediction and planning for autonomous driving.</p>
+    <p>I joined NEURA Robotics in November 2026 as an AI engineering intern working on robot learning. Earlier in 2026 I interned at ByteDance.</p>
+    <div class="profile-links"><a href="mailto:dingrui.wang@tum.de"><svg class="icon mail" aria-hidden="true"><use href="#i-mail"/></svg> Email</a><a href="https://github.com/Dingrui-Wang"><svg class="icon github" aria-hidden="true"><use href="#i-github"/></svg> GitHub</a><a href="https://scholar.google.com/citations?user=bgJda0gAAAAJ"><svg class="icon scholar" aria-hidden="true"><use href="#i-scholar"/></svg> Scholar</a><a href="https://www.linkedin.com/in/dingrui-wang/"><svg class="icon linkedin" aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn</a><a href="https://orcid.org/0009-0003-7546-2226">ORCID</a></div>
+   </div>
+   <figure class="feature"><a href="https://target-bench.github.io/"><video data-src="assets/media/tb.mp4" data-poster="assets/media/tb.jpg" muted loop playsinline preload="none" aria-label="Target-Bench research demonstration"></video></a>
+    <figcaption><a href="https://target-bench.github.io/">Target-Bench <span>ECCV 2026</span></a><button type="button" class="round" aria-label="Play video" id="videoControl"><svg class="icon play" aria-hidden="true"><use href="#i-play"/></svg></button></figcaption>
+   </figure>
   </section>
-
-  <section id="news" class="reveal">
+  <section id="publications" class="profile-section">
+    <span class="kicker">Research</span><h2>Selected publications</h2>
+    <ol class="pubs">
+      <li class="pub">
+        <a class="thumb" href="https://target-bench.github.io/"><img data-src="assets/media/tb.jpg" alt="Target-Bench teaser" loading="lazy"></a>
+        <div class="body">
+          <p class="venue">ECCV 2026</p>
+          <h3>Target-Bench: Can Video World Models Achieve Mapless Path Planning with Semantic Targets?</h3>
+          <p class="authors"><b>Dingrui Wang</b>*, Zhihao Liang*, Hongyuan Ye*, Zhexiao Sun*, Zhaowei Lu, Yuchen Zhang, Yuyu Zhao, Yuan Gao, Marvin Seegert, Finn Schäfer, Haotong Qin, Wei Li, Luigi Palmieri, Felix Jahncke, Mattia Piccinini, Johannes Betz</p>
+          <p class="note">European Conference on Computer Vision, 2026 · * equal contribution</p>
+          <p class="plinks"><a href="https://arxiv.org/abs/2511.17792">arXiv</a><a href="https://github.com/TUM-AVS/target-bench">Code</a><a href="https://target-bench.github.io/">Project</a><a href="https://huggingface.co/datasets/target-bench/dataset">Dataset</a><button type="button" class="ask-small" data-ask="How does Target-Bench work?">Ask DR-42</button></p>
+        </div>
+      </li>
+      <li class="pub">
+        <a class="thumb" href="https://dualad.github.io/"><img data-src="assets/media/dualad.jpg" alt="DualAD overview" loading="lazy"></a>
+        <div class="body">
+          <p class="venue">IROS 2025</p>
+          <h3>DualAD: Dual-Layer Planning for Reasoning in Autonomous Driving</h3>
+          <p class="authors"><b>Dingrui Wang</b>, Marc Kaufeld, Johannes Betz</p>
+          <p class="note">IEEE/RSJ International Conference on Intelligent Robots and Systems, 2025</p>
+          <p class="plinks"><a href="https://arxiv.org/abs/2409.18053">arXiv</a><a href="https://github.com/TUM-AVS/DualAD">Code</a><a href="https://dualad.github.io/">Project</a><button type="button" class="ask-small" data-ask="How does DualAD work?">Ask DR-42</button></p>
+        </div>
+      </li>
+      <li class="pub">
+        <a class="thumb" href="https://esp-dataset.github.io/"><img data-src="assets/media/esp.jpg" alt="ESP teaser" loading="lazy"></a>
+        <div class="body">
+          <p class="venue">ICRA 2024 <span class="tag">Oral</span></p>
+          <h3>ESP: Extro-Spective Prediction for Long-term Behavior Reasoning in Emergency Scenarios</h3>
+          <p class="authors"><b>Dingrui Wang</b>, Zheyuan Lai, Yuda Li, Yi Wu, Yuexin Ma, Johannes Betz, Ruigang Yang, Wei Li</p>
+          <p class="note">IEEE International Conference on Robotics and Automation, 2024</p>
+          <p class="plinks"><a href="https://arxiv.org/abs/2405.04100">arXiv</a><a href="https://ieeexplore.ieee.org/document/10610002">IEEE</a><a href="https://github.com/Dingrui-Wang/ESP-Dataset">Code</a><a href="https://esp-dataset.github.io/">Project</a><button type="button" class="ask-small" data-ask="How does ESP work?">Ask DR-42</button></p>
+        </div>
+      </li>
+    </ol>
+  </section>
+  <section id="projects" class="profile-section">
+    <h2>Open source</h2>
+    <div class="cards">
+      <a class="card" href="https://target-bench.github.io/">
+        <h3>Target-Bench leaderboard</h3>
+        <p>An open benchmark for video world models: plan a path to a semantic target without a map. Submissions are processed automatically.</p>
+        <span class="more">target-bench.github.io </span>
+      </a>
+      <a class="card" href="https://esp-dataset.github.io/">
+        <h3>ESP dataset</h3>
+        <p>A dataset for long-term behavior prediction in emergency driving scenarios.</p>
+        <span class="more">esp-dataset.github.io </span>
+      </a>
+      <a class="card" href="https://github.com/TUM-AVS/DualAD">
+        <h3>DualAD</h3>
+        <p>A rule-based planner and a language model reasoning together in closed loop on nuPlan. Code and benchmarks.</p>
+        <span class="more">github.com/TUM-AVS/DualAD </span>
+      </a>
+    </div>
+  </section>
+  <section id="experience" class="profile-section">
+    <h2>Experience &amp; education</h2>
+    <ul class="timeline">
+      <li><img class="logo" data-src="assets/logos/neura.png" alt="" loading="lazy"><div><b>NEURA Robotics</b><span class="sub">AI engineering intern · robot learning</span></div><span class="when">2026 –</span></li>
+      <li><img class="logo" data-src="assets/logos/bytedance.png" alt="" loading="lazy"><div><b>ByteDance</b><span class="sub">Research intern</span></div><span class="when">2026</span></li>
+      <li><img class="logo" data-src="assets/logos/tum.png" alt="" loading="lazy"><div><b>Technical University of Munich</b><span class="sub">PhD in Computer Science · Autonomous Vehicle Systems Lab</span></div><span class="when">2023 –</span></li>
+      <li><img class="logo" data-src="assets/logos/inceptio.png" alt="" loading="lazy"><div><b>Inceptio Technology</b>, Shanghai<span class="sub">Research intern · motion prediction</span></div><span class="when">2023</span></li>
+      <li><img class="logo" data-src="assets/logos/hkustgz.png" alt="" loading="lazy"><div><b>HKUST (Guangzhou)</b><span class="sub">Research assistant · interpretable AI for driving</span></div><span class="when">2022 – 23</span></li>
+      <li><img class="logo" data-src="assets/logos/kuleuven.png" alt="" loading="lazy"><div><b>KU Leuven</b><span class="sub">MSc Electromechanical Engineering, with distinction</span></div><span class="when">2021 – 22</span></li>
+      <li><img class="logo" data-src="assets/logos/tju.png" alt="" loading="lazy"><div><b>Tianjin University</b><span class="sub">BSc Process Equipment and Control Engineering</span></div><span class="when">2017 – 21</span></li>
+    </ul>
+    <p class="small">China National Scholarship (2023) · Third place, Inceptio &amp; Tsinghua AIR Cup (2022) · Reviewer for IEEE TCSVT and ICRA</p>
+  </section>
+  <section id="news" class="profile-section">
     <h2>News</h2>
     <ul class="news">
       <li><span class="date">Dec 2026</span><span>The <a href="https://target-bench.github.io/">Target-Bench leaderboard</a> now processes submissions automatically, and the site is available in Chinese.</span></li>
@@ -70,116 +200,631 @@
       <li><span class="date">2024</span><span><b>ESP</b> accepted to <b>ICRA 2024</b> as an oral presentation; the ESP dataset is released.</span></li>
     </ul>
   </section>
-
-  <section id="publications" class="reveal">
-    <h2>Publications</h2>
-    <ol class="pubs">
-      <li class="pub">
-        <a class="thumb" href="https://target-bench.github.io/"><video class="autoplay" src="assets/media/tb.mp4" poster="assets/media/tb.jpg" muted loop playsinline preload="none" aria-label="Target-Bench teaser"></video></a>
-        <div class="body">
-          <p class="venue">ECCV 2026</p>
-          <h3>Target-Bench: Can Video World Models Achieve Mapless Path Planning with Semantic Targets?</h3>
-          <p class="authors"><b>Dingrui Wang</b>*, Zhihao Liang*, Hongyuan Ye*, Zhexiao Sun*, Zhaowei Lu, Yuchen Zhang, Yuyu Zhao, Yuan Gao, Marvin Seegert, Finn Schäfer, Haotong Qin, Wei Li, Luigi Palmieri, Felix Jahncke, Mattia Piccinini, Johannes Betz</p>
-          <p class="note">European Conference on Computer Vision, 2026 · * equal contribution</p>
-          <p class="plinks"><a href="https://arxiv.org/abs/2511.17792">arXiv</a><a href="https://github.com/TUM-AVS/target-bench">Code</a><a href="https://target-bench.github.io/">Project</a><a href="https://huggingface.co/datasets/target-bench/dataset">Dataset</a></p>
-        </div>
-      </li>
-      <li class="pub">
-        <a class="thumb" href="https://dualad.github.io/"><img src="assets/media/dualad.jpg" alt="DualAD overview" loading="lazy"></a>
-        <div class="body">
-          <p class="venue">IROS 2025</p>
-          <h3>DualAD: Dual-Layer Planning for Reasoning in Autonomous Driving</h3>
-          <p class="authors"><b>Dingrui Wang</b>, Marc Kaufeld, Johannes Betz</p>
-          <p class="note">IEEE/RSJ International Conference on Intelligent Robots and Systems, 2025</p>
-          <p class="plinks"><a href="https://arxiv.org/abs/2409.18053">arXiv</a><a href="https://github.com/TUM-AVS/DualAD">Code</a><a href="https://dualad.github.io/">Project</a></p>
-        </div>
-      </li>
-      <li class="pub">
-        <a class="thumb" href="https://esp-dataset.github.io/"><video class="autoplay" src="assets/media/esp.mp4" poster="assets/media/esp.jpg" muted loop playsinline preload="none" aria-label="ESP teaser"></video></a>
-        <div class="body">
-          <p class="venue">ICRA 2024 <span class="tag">Oral</span></p>
-          <h3>ESP: Extro-Spective Prediction for Long-term Behavior Reasoning in Emergency Scenarios</h3>
-          <p class="authors"><b>Dingrui Wang</b>, Zheyuan Lai, Yuda Li, Yi Wu, Yuexin Ma, Johannes Betz, Ruigang Yang, Wei Li</p>
-          <p class="note">IEEE International Conference on Robotics and Automation, 2024</p>
-          <p class="plinks"><a href="https://arxiv.org/abs/2405.04100">arXiv</a><a href="https://ieeexplore.ieee.org/document/10610002">IEEE</a><a href="https://github.com/Dingrui-Wang/ESP-Dataset">Code</a><a href="https://esp-dataset.github.io/">Project</a></p>
-        </div>
-      </li>
-    </ol>
+  <section id="contact">
+   <span class="kicker">Contact</span>
+   <h2>Let’s talk.</h2>
+   <p>For research collaborations or questions about world models, driving simulation and robot learning, email me directly.</p>
+   <a class="email" href="mailto:dingrui.wang@tum.de">dingrui.wang@tum.de</a>
   </section>
-
-  <section id="projects" class="reveal">
-    <h2>Open source</h2>
-    <div class="cards">
-      <a class="card" href="https://target-bench.github.io/">
-        <h3>Target-Bench leaderboard</h3>
-        <p>An open benchmark for video world models: plan a path to a semantic target without a map. Submissions are processed automatically.</p>
-        <span class="more">target-bench.github.io →</span>
-      </a>
-      <a class="card" href="https://esp-dataset.github.io/">
-        <h3>ESP dataset</h3>
-        <p>A dataset for long-term behavior prediction in emergency driving scenarios.</p>
-        <span class="more">esp-dataset.github.io →</span>
-      </a>
-      <a class="card" href="https://github.com/TUM-AVS/DualAD">
-        <h3>DualAD</h3>
-        <p>A rule-based planner and a language model reasoning together in closed loop on nuPlan. Code and benchmarks.</p>
-        <span class="more">github.com/TUM-AVS/DualAD →</span>
-      </a>
-    </div>
-  </section>
-
-  <section id="experience" class="reveal">
-    <h2>Experience &amp; education</h2>
-    <ul class="timeline">
-      <li><img class="logo" src="assets/logos/neura.png" alt="" loading="lazy"><div><b>NEURA Robotics</b><span class="sub">AI engineering intern · robot learning</span></div><span class="when">2026 –</span></li>
-      <li><img class="logo" src="assets/logos/bytedance.png" alt="" loading="lazy"><div><b>ByteDance</b><span class="sub">Research intern</span></div><span class="when">2026</span></li>
-      <li><img class="logo" src="assets/logos/tum.png" alt="" loading="lazy"><div><b>Technical University of Munich</b><span class="sub">PhD in Computer Science · Autonomous Vehicle Systems Lab</span></div><span class="when">2023 –</span></li>
-      <li><img class="logo" src="assets/logos/inceptio.png" alt="" loading="lazy"><div><b>Inceptio Technology</b>, Shanghai<span class="sub">Research intern · motion prediction</span></div><span class="when">2023</span></li>
-      <li><img class="logo" src="assets/logos/hkustgz.png" alt="" loading="lazy"><div><b>HKUST (Guangzhou)</b><span class="sub">Research assistant · interpretable AI for driving</span></div><span class="when">2022 – 23</span></li>
-      <li><img class="logo" src="assets/logos/kuleuven.png" alt="" loading="lazy"><div><b>KU Leuven</b><span class="sub">MSc Electromechanical Engineering, with distinction</span></div><span class="when">2021 – 22</span></li>
-      <li><img class="logo" src="assets/logos/tju.png" alt="" loading="lazy"><div><b>Tianjin University</b><span class="sub">BSc Process Equipment and Control Engineering</span></div><span class="when">2017 – 21</span></li>
-    </ul>
-    <p class="small">China National Scholarship (2023) · Third place, Inceptio &amp; Tsinghua AIR Cup (2022) · Reviewer for IEEE TCSVT and ICRA</p>
-  </section>
-
-  <section id="contact" class="reveal">
-    <h2>Contact</h2>
-    <p class="contact">Reach me at <a href="mailto:dingrui.wang@tum.de">dingrui.wang@tum.de</a>. Happy to talk about world models, driving simulation, robot learning and collaborations.</p>
-  </section>
+  <footer><span>© 2026 Dingrui Wang</span><button data-panel="privacy">Privacy</button><a href="#home">Back to top <svg class="icon chevup" aria-hidden="true"><use href="#i-chevup"/></svg></a></footer>
+ </div>
+</div>
 </main>
-
-<footer class="wrap foot">© 2026 Dingrui Wang · Logos belong to their respective institutions.</footer>
-
+<dialog id="menu" aria-label="Navigation"><button class="round close" aria-label="Close menu"><svg class="icon x" aria-hidden="true"><use href="#i-x"/></svg></button><a href="#about">About</a><a href="#publications">Research</a><a href="#experience">Experience</a><a href="#contact">Contact</a><button data-panel="panel"><svg class="icon wave" aria-hidden="true"><use href="#i-wave"/></svg> Inside DR-42</button><button data-panel="privacy">Privacy</button></dialog>
+<dialog id="panel" aria-labelledby="panelTitle">
+ <div class="bar"><h2 id="panelTitle"><svg class="icon wave" aria-hidden="true"><use href="#i-wave"/></svg> Inside DR-42</h2><button class="round close" aria-label="Close panel"><svg class="icon x" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+ <div class="detail">
+  <div class="system-blurb">DR-42 pairs a pretrained model with a small index of Dingrui’s public work. The model runs on his server, not on your device.</div>
+  <div class="model"><span id="engineState">Checking service…</span><b id="modelName">Qwen3.5-4B</b><span id="engineNote">llama.cpp · X-ASR voice input</span></div>
+  <div id="noTrace">
+   <h3>Follow a question</h3>
+   <p>Send a message to see its input tokens, selected sources, next-token probabilities and measured latency here.</p>
+   <button class="primary" data-ask="How does DualAD make driving decisions?">Try a research question</button>
+  </div>
+  <div id="trace" hidden>
+   <h3>Question</h3><div id="traceQ"></div>
+   <div class="meters"><div><span>First text</span><strong id="ttft">—</strong></div><div><span>Decode speed</span><strong id="speed">—</strong></div></div>
+   <p class="fine" id="timingDetail"></p>
+   <h3>Input tokens <small id="tokenCount"></small></h3>
+   <div id="pieces"></div><p class="fine" id="tokenHint">Select a piece to see its ID and UTF-8 bytes.</p>
+   <h3>Retrieved sources</h3><div id="citations"></div>
+   <div id="distribution" hidden><h3>Next token</h3><label for="step" class="fine" id="stepLabel">Generation step</label><input id="step" type="range" min="1" max="1" value="1"><div id="prob"></div><p class="fine">Top candidates at each sampled step. Move the slider to rewind the first 96 text chunks.</p></div>
+   <div id="stages" hidden>
+    <h3>Compute timeline</h3>
+    <div class="timeline-bar"><i id="prefillPart"></i><i id="decodePart"></i></div>
+    <div class="legend"><span id="preLabel"></span><span id="decLabel"></span></div>
+    <p class="fine">Prefill processes the prompt. Decode produces the answer one token at a time. This breakdown excludes network latency.</p>
+   </div>
+   <h3>Runtime</h3><dl id="measures"></dl>
+  </div>
+  <details><summary>Architecture &amp; credits</summary><p>Questions are matched to short bilingual notes from the profile and linked papers. <a href="https://huggingface.co/Qwen/Qwen3.5-4B">Qwen3.5-4B</a> generates text with <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a>. <a href="https://github.com/Gilgamesh-J/X-ASR">X-ASR</a> handles voice input. If inference is unavailable, the page displays a labeled extract from the profile.</p><p>The glowing orb responds to speech and text. It’s an illustration, not a map of model activations.</p></details>
+  <button data-panel="privacy" class="legal">How your data is handled</button>
+ </div>
+</dialog>
+<dialog id="privacy" aria-labelledby="privacyTitle">
+ <div class="bar"><h2 id="privacyTitle">Privacy</h2><button class="round close" aria-label="Close privacy"><svg class="icon x" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+ <div class="detail"><p>DR-42 is a public guide to Dingrui Wang’s work. Please leave out private and sensitive information.</p>
+ <h3>Questions</h3><p>When you send a message, the question and up to two previous questions go to Dingrui’s inference service for context. The app keeps the chat in this tab’s memory. Start a new chat or reload to clear it.</p>
+ <h3>Voice</h3><p>Voice recording starts only after you choose it and grant microphone access. Up to 20 seconds of audio are sent for transcription when you finish. Review and edit the transcript before sending it as a question. Discarding a recording before it finishes keeps it on your device.</p>
+ <h3>Storage</h3><p>The application doesn’t save recordings, transcripts or conversations to a database. Short-lived rate limits use your network address. Hosting and network providers may process connection metadata. Only your theme preference is stored in this browser.</p>
+ <p><a href="mailto:dingrui.wang@tum.de">Contact Dingrui</a></p></div>
+</dialog>
 <script>
-  document.getElementById('theme').addEventListener('click', function () {
-    var root = document.documentElement;
-    var cur = root.getAttribute('data-theme') ||
-      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    var next = cur === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('theme', next); } catch (e) {}
+(()=>{'use strict';
+const PROFILE=[{"id":"about","title":"TUM profile","url":"https://www.mos.ed.tum.de/en/avs/team/dingrui-wang/","match":"who is|introduc|about dingrui|about him|bio(graphy)?\\b|profile|summary|overview|background|who.s|who are|dingrui wang$|^dingrui[?! .]*$|tell me about (him|yourself|dingrui)|介绍|是谁|简介|个人资料|背景|你好|^hi[!. ]*$|^hello|ding ?rui$|\\bwang\\b|名字|姓名|认识一下","en":"Dingrui Wang is a Computer Science PhD student at the Technical University of Munich (TUM). He works with Prof. Johannes Betz in the Autonomous Vehicle Systems Lab. He studies how autonomous vehicles and robots can use world models to predict what happens next and plan their actions.","zh":"Dingrui Wang 是慕尼黑工业大学（TUM）计算机科学博士生，在 Autonomous Vehicle Systems Lab 跟随 Johannes Betz 教授研究世界模型。他关注自动驾驶汽车和机器人如何预测接下来会发生什么，并据此规划行动。"},{"id":"research","title":"Research interests","url":"#about","match":"research (interest|focus|area|direction|topic)|what (is|does|are).*(research|work|stud(y|ying)|focus)|focus|interests?|world models?|autonomous|driving|robot learning|video generation|motion prediction|simulation|^research|方向|研究|兴趣|自动驾驶|世界模型|机器人学习|做什么|做啥|视频生成|ai interests|autonomy|self.driving|future prediction|研究领域|研究重点","en":"Dingrui studies world models for autonomous driving and robot learning. He uses video generation to predict future scenes and multimodal language models to reason about driving decisions. One central question is whether a model that generates realistic video can also plan a path to a goal. His research includes motion prediction, planning and end-to-end driving.","zh":"Dingrui 研究自动驾驶与机器人学习中的世界模型。他用视频生成来预测未来场景，用多模态语言模型推理驾驶决策。一个核心问题是，能生成逼真视频的模型，能否也规划出通往目标的路径？他的研究还涉及运动预测、规划和端到端驾驶。"},{"id":"papers","title":"Publications","url":"#publications","match":"publications?|papers?|published|conference|recent work|pubs|latest work|list.*work|articles|wrote|written|publishing|论文|文章|发表|代表作|近作|成果|arxiv|research output|publications|journal|会议|期刊","en":"Three highlighted papers are Target-Bench (ECCV 2026), DualAD (IROS 2025) and ESP (ICRA 2024, oral). They test path planning with video world models, combine a rule-based planner with language reasoning, and study long-term prediction in emergency driving scenarios, respectively.","zh":"主页收录了三篇代表作。Target-Bench（ECCV 2026）评测视频世界模型的路径规划，DualAD（IROS 2025）把规则规划与语言模型推理结合，ESP（ICRA 2024 口头报告）研究紧急驾驶场景中的长期行为预测。"},{"id":"target","title":"Target-Bench · ECCV 2026","url":"https://target-bench.github.io/","match":"target[ -]?bench|semantic targets?|benchmark|leaderboard|mapless|robot-collected|path planning|eccv|most recent paper|latest paper|newest paper|450|语义目标|排行榜|评测|路径规划|最新论文|最新的论文|targetbench|target bench|target benchmark|地图|场景数量","en":"Target-Bench (ECCV 2026) asks whether video world models can plan a route to a named destination without a map. Its 450 robot-collected scenarios span 47 semantic categories. The benchmark evaluates semantic reasoning, spatial estimation and planning against reference motion from SLAM. Dingrui is one of four equal-contribution authors. The public project includes a dataset, code and an automated leaderboard.","zh":"Target-Bench（ECCV 2026）检验视频世界模型能否在没有地图时规划到达指定语义目标的路径。它包含机器人采集的 450 个场景，覆盖 47 个语义类别，使用 SLAM 轨迹作为运动参考，评估语义推理、空间估计和规划。Dingrui 是四位共同贡献作者之一。项目提供数据集、代码和自动排行榜。"},{"id":"dualad","title":"DualAD · IROS 2025","url":"https://dualad.github.io/","match":"dual[ -]?ad|iros|nuplan|rule.based|two.layer|dual.layer|motion planner|planner|双层|规则规划|分层规划","en":"DualAD (IROS 2025) studies driving decisions with two layers. A rule-based motion planner handles routine situations. A text encoder describes the scene for a language model that can reason about harder decisions. The layers are tested together in closed-loop driving on nuPlan. Authors are Dingrui Wang, Marc Kaufeld and Johannes Betz.","zh":"DualAD（IROS 2025）把驾驶规划分成两层。规则运动规划器处理日常场景，文本编码器把场景描述给语言模型，让它推理更复杂的驾驶决策。两层在 nuPlan 上进行闭环测试。作者为 Dingrui Wang、Marc Kaufeld 和 Johannes Betz。"},{"id":"esp","title":"ESP · ICRA 2024","url":"https://esp-dataset.github.io/","match":"\\besp\\b|icra|emergenc|emergent|long.term|extro.spective|oral|紧急|应急|长期行为|口头报告","en":"ESP is a dataset and paper on predicting long-term behavior in driving emergencies. It focuses on subtle changes in past motion that could signal an emergency before it becomes obvious. The paper was presented as an oral at ICRA 2024 and the dataset is public.","zh":"ESP 是面向紧急驾驶场景的长期行为预测论文和数据集。它关注历史运动中的细微变化能否在危险变得明显之前预示紧急事件。该论文入选 ICRA 2024 口头报告，数据集已公开。"},{"id":"projects","title":"Open projects","url":"#projects","match":"projects?|code|github|open.source|repos?|datasets?|demos?|software|build|开源|项目|代码|数据集|仓库","en":"You can explore the Target-Bench evaluation leaderboard and dataset, try DualAD’s planning code, or find the ESP emergency driving dataset. Dingrui’s public GitHub profile is Dingrui-Wang. The project and paper sections link to each release.","zh":"可以查看 Target-Bench 评测排行榜与数据集、DualAD 规划代码，以及 ESP 紧急驾驶数据集。Dingrui 的 GitHub 用户名是 Dingrui-Wang，主页的项目和论文区有各个公开版本的链接。"},{"id":"industry","title":"Experience","url":"#experience","match":"experience|career|industry|industr(y|ial)|intern|employer|where (has|did|does).*work|working (at|on)|robotics|neura|byte[ -]?dance|inceptio|job|companies|company|cv\\b|résumé|resume|now|current|work history|经历|经验|实习|工作|公司|现在|最近|字节|嬴彻|简历|任职|where did he intern|worked|past roles|employment|previous role|career|经历|干过|干什么|履历|在哪上班","en":"Dingrui interned at Inceptio Technology in Shanghai in 2023, working on motion prediction. In 2026 he was a research intern at ByteDance. In November 2026, he joined NEURA Robotics as an AI engineering intern working on robot learning.","zh":"Dingrui 于 2026 年 11 月加入 NEURA Robotics，担任 AI 工程实习生，研究机器人学习。2026 年早些时候他在字节跳动做研究实习。2023 年他在上海嬴彻科技实习，研究运动预测，同年开始在慕尼黑工业大学读博。"},{"id":"education","title":"Education & lab","url":"#experience","match":"educat|universit|studied|studies|studying|college|master|bachelor|degree|ph\\.?d|doctor|lab|supervisor|advis[eo]r|betz|munich|\\btum\\b|leuven|hkust|tianjin|where is|学校|博士|本科|导师|毕业|硕士|教育|学历|大学|实验室|哪里|school|his major|alumn|academic|degrees?|when did he start|what did he study|读博|研究生|专业|读书|读的|读过|在哪读|什么学历|学历","en":"Dingrui earned a BSc in Process Equipment and Control Engineering at Tianjin University (2017–21) and an MSc with distinction in Electromechanical Engineering at KU Leuven (2021–22). He worked on interpretable AI for driving at HKUST (Guangzhou) as a research assistant in 2022–23. Since 2023 he has been a Computer Science PhD student at the Technical University of Munich, supervised by Prof. Johannes Betz at the Autonomous Vehicle Systems Lab.","zh":"Dingrui 于 2023 年进入慕尼黑工业大学计算机科学博士项目，导师为 Autonomous Vehicle Systems Lab 的 Johannes Betz 教授。2022–23 年他在香港科技大学（广州）担任研究助理，研究可解释驾驶 AI。他在鲁汶大学以优异成绩取得机电工程硕士学位（2021–22），此前在天津大学取得过程装备与控制工程学士学位（2017–21）。"},{"id":"awards","title":"Recognition","url":"#experience","match":"awards?|prize|honou?r|scholarship|reviewer|competition|achievements?|获奖|奖学金|荣誉|竞赛|审稿","en":"Dingrui received the China National Scholarship in 2023 and placed third in the Inceptio & Tsinghua AIR Cup in 2022. He has reviewed for IEEE TCSVT and ICRA.","zh":"Dingrui 于 2023 年获得国家奖学金，2022 年在 Inceptio & Tsinghua AIR Cup 获得第三名。他也曾为 IEEE TCSVT 和 ICRA 审稿。"},{"id":"contact","title":"Contact Dingrui","url":"#contact","match":"contact|e-?mail|reach|message|collaborat|connect|hire|linkedin|scholar profile|social|orcid|联系方式|联系|邮箱|邮件|合作|招募|怎么找|get in touch|write to him|contact info|约谈|怎么找|合作方式|support (?:his|dingrui)|get involved|合作机会|参与研究","en":"Email Dingrui at dingrui.wang@tum.de about world models, driving simulation, robot learning or a potential collaboration. His public links include GitHub, Google Scholar, LinkedIn and ORCID. This assistant cannot send messages or arrange meetings on his behalf.","zh":"可以通过 dingrui.wang@tum.de 联系 Dingrui，讨论世界模型、驾驶仿真、机器人学习或合作。主页还提供 GitHub、Google Scholar、LinkedIn 和 ORCID 链接。助手无法代他发送消息或安排会议。"},{"id":"dr42","title":"Inside DR-42","url":"#system","match":"dr[ -]?42|how (do you work|are you built|does this work|does this site)|this (assistant|site|website|agent|model)|inference|qwen|tokeniz|pretrain|pre.train|gpu|cs[ -]?336|you powered|model are you|voice input|这个网站|推理系统|预训练|语音|你是什么|你是谁|用的什么模型|who built you|which llm|how were you trained|training data|training the model|llama.cpp|assistant|chatbot|speech input|asr|语音助手|网站|谁训练|训练模型|how.*trained|model weights|where.*model|portfolio assistant|你怎么|什么大模型","en":"DR-42 is Dingrui’s portfolio assistant. It matches questions to public biographical and research notes, then streams text generated by a pretrained Qwen model using llama.cpp. X-ASR handles English and Chinese voice input. The system panel displays tokenization, candidate probabilities and timings. Qwen supplied the pretrained weights. This version does not use a model trained from scratch by Dingrui.","zh":"DR-42 是 Dingrui 的个人主页助手。第一版从公开资料中检索相关内容，使用 llama.cpp 运行 Qwen 预训练模型并流式返回结果，通过 X-ASR 识别中英文语音。系统面板可查看真实分词、候选 token 和耗时。尚未使用 Dingrui 自己训练的模型。"},{"id":"bytedance","title":"ByteDance · 2026","url":"#experience","match":"byte[ -]?dance|字节","en":"Dingrui worked as a research intern at ByteDance earlier in 2026. His public profile does not specify the team, city, project or research topic there.","zh":"Dingrui 于 2026 年早些时候在字节跳动担任研究实习生。个人主页未披露团队、城市、项目或研究课题。"},{"id":"neura","title":"NEURA Robotics","url":"#experience","match":"\\bneura\\b|纽拉","en":"Dingrui joined NEURA Robotics in November 2026 as an AI engineering intern working on robot learning. Specific internal projects are not listed on his public profile.","zh":"Dingrui 于 2026 年 11 月加入 NEURA Robotics，担任 AI 工程实习生，研究机器人学习。个人主页没有披露具体内部项目。"},{"id":"inceptio","title":"Inceptio Technology","url":"#experience","match":"inceptio|嬴彻","en":"In 2023 Dingrui was a research intern at Inceptio Technology in Shanghai. His work there focused on motion prediction.","zh":"2023 年，Dingrui 在上海的嬴彻科技（Inceptio Technology）担任研究实习生，研究运动预测。"}];
+const $=id=>document.getElementById(id);
+const select=sel=>document.querySelector(sel);
+const all=sel=>[...document.querySelectorAll(sel)];
+const API='https://api.dingrui.dev/v1/';
+const docs=Object.fromEntries(PROFILE.map(d=>[d.id,d]));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const field=$('question'),sky=$('home'),thread=$('thread'),panel=$('panel');
+let active=null,previous=[],latest=null,noticeTimer,lastSpeech=null;
+function el(tag,cls='',content=''){
+ const e=document.createElement(tag);e.className=cls;e.textContent=content;return e;
+}
+function icon(name){
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),use=document.createElementNS(ns,'use');
+ svg.setAttribute('class','icon '+name);svg.setAttribute('aria-hidden','true');use.setAttribute('href','#i-'+name);svg.append(use);return svg;
+}
+function notice(text=''){
+ clearTimeout(noticeTimer);$('hint').textContent=text;$('hint').hidden=!text;
+ if(text)noticeTimer=setTimeout(()=>notice(),6500);
+}
+function themeState(){
+ const dark=document.documentElement.dataset.theme==='dark';
+ $('theme').setAttribute('aria-label','Switch to '+(dark?'light':'dark')+' mode');
+ select('[name=theme-color]').content=dark?'#03091a':'#a9c5fc';
+ document.dispatchEvent(new Event('dr-paint'));
+}
+themeState();
+$('theme').onclick=()=>{
+ const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
+ document.documentElement.dataset.theme=next;
+ try{localStorage.setItem('theme',next)}catch{}
+ themeState();
+};
+function showDialog(id){
+ const box=$(id);if(!box.open)box.showModal();
+ if(id==='panel'){showTrace(latest);refreshModel()}
+}
+function closeDialogs(){all('dialog[open]').forEach(b=>b.close())}
+$('hamburger').onclick=()=>showDialog('menu');
+all('[data-panel]').forEach(b=>b.onclick=()=>{if($('menu').open)$('menu').close();showDialog(b.dataset.panel)});
+all('dialog').forEach(box=>{
+ box.querySelector('.close').onclick=()=>box.close();
+ box.addEventListener('click',e=>{
+  if(e.target.closest('a[href^="#"]'))closeDialogs();
+  if(e.target!==box)return;
+  const r=box.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)box.close();
+ });
+});
+function sourceLink(id){
+ const d=docs[id];if(!d)return document.createTextNode('');
+ const a=el('a','source',d.title);a.href=d.url;
+ if(d.url==='#system'){a.onclick=e=>{e.preventDefault();showDialog('panel')}}
+ else if(!d.url.startsWith('#')){a.rel='noopener noreferrer';a.target='_blank'}
+ return a;
+}
+async function refreshModel(){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),5200);
+ try{
+  const result=await fetch(API+'status',{signal:controller.signal,credentials:'omit'});
+  if(!result.ok)throw Error('offline');
+  const data=await result.json();
+  $('engineState').textContent=data.live?'Inference online · '+data.device:'Profile extracts available';
+  $('modelName').textContent=data.model+' · '+data.quant;
+  $('engineNote').textContent='llama.cpp · '+(data.voice?'X-ASR voice input':'Voice unavailable');
+ }catch{$('engineState').textContent='Service status unavailable'}
+ finally{clearTimeout(timer)}
+}
+function labelMs(ms){return Number.isFinite(ms)?Math.round(ms)+' ms':'—'}
+let inspecting=null,stickToEnd=true;
+function plot(){
+ if(!inspecting)return;
+ const steps=inspecting.steps;
+ const idx=Math.min(steps.length,Math.max(1,Number($('step').value)));
+ if(!steps.length)return;
+ $('stepLabel').textContent='Step '+idx+' of '+steps.length+' · '+JSON.stringify(steps[idx-1].token);
+ $('prob').replaceChildren();
+ for(const [piece,p] of steps[idx-1].top){
+  const row=el('div',piece===steps[idx-1].token?'selected':''),word=el('span','',piece.replaceAll(' ','␣').replaceAll('\n','↵')),bar=el('i');
+  word.title=piece;bar.style.setProperty('--p',p*100+'%');
+  row.append(word,bar,el('span','',p>0&&p<.001?'<0.1%':(100*p).toFixed(1)+'%'));
+  $('prob').append(row);
+ }
+}
+$('step').oninput=()=>{stickToEnd=false;plot()};
+function showTrace(t){
+ if(!panel.open)return;
+ const same=t===inspecting;
+ inspecting=t;
+ $('noTrace').hidden=!!t;$('trace').hidden=!t;
+ if(!t)return;
+ if(!same){
+  panel.scrollTop=0;stickToEnd=true;
+  $('step').value=1;$('tokenHint').textContent='Select a piece to see its ID and UTF-8 bytes.';
+ }
+ const s=t.stats||{};
+ $('traceQ').textContent=t.question;
+ $('ttft').textContent=labelMs(t.first);
+ $('speed').textContent=s.rate?s.rate.toFixed(1)+' tok/s':'—';
+ $('timingDetail').textContent=s.checked?'First text includes a profile check and your connection. Decode speed is measured on the server.':'First text includes your connection. Decode speed is measured on the server.';
+ if(!same||$('pieces').childElementCount!==t.tokens.length){
+  $('pieces').replaceChildren();
+  $('tokenCount').textContent=t.input?(t.input>96?'First 96 of ':'')+t.input:'';
+  t.tokens.forEach(([id,piece,bytes],index)=>{
+   const b=el('button','',piece.replaceAll(' ','␣').replaceAll('\n','↵'));b.title='Token '+id;
+   b.onclick=()=>{
+    all('#pieces button').forEach(token=>token.removeAttribute('aria-pressed'));
+    b.setAttribute('aria-pressed','true');
+    const utf=bytes||[...new TextEncoder().encode(piece)].map(n=>n.toString(16).padStart(2,'0').toUpperCase()).join(' ');
+    $('tokenHint').textContent='Piece '+(index+1)+' · ID '+id+' · UTF-8 '+utf;
+   };
+   $('pieces').append(b);
   });
-  (function () {
-    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var reveals = document.querySelectorAll('.reveal');
-    if (still || !('IntersectionObserver' in window)) {
-      reveals.forEach(function (el) { el.classList.add('in'); });
-      return;
+ }
+ $('citations').replaceChildren(...t.sources.map(sourceLink));
+ $('distribution').hidden=!t.steps.length;
+ if(t.steps.length){
+  $('step').max=t.steps.length;if(stickToEnd)$('step').value=t.steps.length;plot();
+ }
+ $('stages').hidden=!(s.decode>0&&s.prefill>=0);
+ if(!$('stages').hidden){
+  $('prefillPart').style.flex=s.prefill;
+  $('decodePart').style.flex=s.decode;
+  $('preLabel').textContent='Prefill · '+labelMs(s.prefill);
+  $('decLabel').textContent='Decode · '+labelMs(s.decode);
+ }
+ $('measures').replaceChildren();
+ for(const [k,v] of Object.entries({'Model':t.model,'Device':t.device,'Quantization':t.quant,'Transcription':t.asr?labelMs(t.asr):null,'Prompt tokens':s.prompt,'Reused prompt tokens':s.cache,'Prefill':labelMs(s.prefill),'Gateway to first text':labelMs(s.first),'Generated tokens':s.generated,'Decode':labelMs(s.decode)})){
+  if(v!=null)$('measures').append(el('dt','',k),el('dd','',v));
+ }
+}
+function resize(){
+ field.style.height='0px';
+ field.style.height=Math.min(field.scrollHeight,parseFloat(getComputedStyle(field).maxHeight))+'px';
+}
+field.addEventListener('input',()=>{notice();resize()});
+field.onkeydown=e=>{
+ if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();$('questionForm').requestSubmit()}
+};
+function setPending(busy){
+ $('send').hidden=$('speak').hidden=busy;
+ $('stop').hidden=!busy;
+ sky.classList.toggle('thinking',busy);
+}
+function toggleChat(enabled){
+ sky.classList.toggle('chatting',enabled);
+ $('chat').hidden=!enabled;select('.disclaimer').hidden=!enabled;
+ updatePlaceholder();
+ if(!enabled)document.dispatchEvent(new Event('dr-paint'));
+}
+function updatePlaceholder(){
+ field.placeholder=sky.classList.contains('chatting')?'Ask a follow-up…':(innerWidth<380?'Ask about Dingrui…':'What would you like to know?');
+}
+window.addEventListener('resize',()=>{updatePlaceholder();if(field.value&&!field.hidden)resize()});
+toggleChat(false);
+function cancel(){
+ if(active){active.controller.abort();active=null}
+ setPending(false);
+}
+function reset(){
+ cancel();voiceCancel();notice();lastSpeech=null;previous=[];latest=null;inspecting=null;thread.replaceChildren();field.value='';resize();toggleChat(false);
+ for(const id of ['traceQ','pieces','citations','prob','stepLabel','tokenHint','measures'])$(id).replaceChildren();
+ $('reader').textContent='New conversation';
+}
+$('back').onclick=ev=>{ev.preventDefault();reset()};
+$('reset').onclick=()=>{reset();field.focus({preventScroll:true})};
+select('.mast .brand').addEventListener('click',reset);
+$('stop').onclick=()=>{if(active){active.stopped=true;active.controller.abort()}};
+function lookup(question){
+ const zh=/[\u3400-\u9fff]/.test(question);
+ const score=q=>PROFILE.map(d=>[d,(q.match(new RegExp(d.match,'gi'))||[]).length+(new RegExp(d.match,'i').test(q)&&['target','dualad','esp','contact','dr42'].includes(d.id)?4:0)]).filter(r=>r[1]>0).sort((a,b)=>b[1]-a[1]);
+ let result=score(question);
+ if(!result.length&&previous.length)result=score(previous.at(-1));
+ const item=result[0]?.[0];
+ return item?{text:item[zh?'zh':'en'],sources:[item.id]}:{text:zh?'暂时无法连接模型。你可以直接浏览下方的研究与经历。':'I couldn’t find that in the profile. You can browse Dingrui’s papers and experience below.',sources:['papers','industry']};
+}
+function tail(){thread.scrollTop=thread.scrollHeight}
+function addTools(answer,text,t,status){
+ const controls=el('div','tools');
+ controls.append(el('span','',status));
+ if(t){
+  const inspect=el('button','','View trace');inspect.prepend(icon('wave'));
+  inspect.onclick=()=>{showDialog('panel');showTrace(t)};
+  controls.append(inspect);
+ }
+ if(text){
+  const copy=el('button','','Copy');copy.prepend(icon('copy'));
+  copy.onclick=async()=>{
+   try{await navigator.clipboard.writeText(text);copy.replaceChildren(icon('check'),'Copied')}
+   catch{copy.textContent='Select text to copy'}
+   setTimeout(()=>copy.replaceChildren(icon('copy'),'Copy'),2000);
+  };
+  controls.append(copy);
+ }
+ answer.append(controls);
+}
+async function ask(question){
+ if(!question||active||voiceBusy())return;
+ closeDialogs();notice();$('voiceNotice').hidden=true;
+ if(location.hash&&location.hash!=='#home')history.replaceState(null,'',location.pathname+location.search+'#home');
+ toggleChat(true);
+ window.scrollTo({top:0,behavior:'instant'});
+ field.value='';resize();field.blur();
+ const turn={controller:new AbortController(),stopped:false};
+ const trace={question,steps:[],sources:[],tokens:[],asr:lastSpeech};
+ lastSpeech=null;latest=null;
+ active=turn;setPending(true);
+ const user=el('p','user',question),answer=el('article','answer'),head=el('div','head','DR-42'),body=el('p','text waiting','Reading the public profile…'),refs=el('ol');
+ head.prepend(el('span','pearl'));answer.append(head,body,refs);thread.append(user,answer);
+ while(thread.children.length>24){thread.firstChild.remove();thread.firstChild.remove()}
+ tail();$('reader').textContent='DR-42 is preparing an answer.';
+ const start=performance.now();
+ let text='',mode='',status='',done=false,code=0,paint=0;
+ const watch=setTimeout(()=>turn.controller.abort(),36000);
+ const connect=setTimeout(()=>turn.controller.abort(),9000);
+ const updateTrace=()=>{
+  if(mode==='live'&&inspectionIsCurrent()&&!paint)paint=requestAnimationFrame(()=>{paint=0;if(mode==='live'&&inspectionIsCurrent())showTrace(trace)});
+ };
+ function inspectionIsCurrent(){return panel.open&&(!inspecting||inspecting===trace)}
+ function receive(packet){
+  if(active!==turn)return;
+  if(packet.error)throw Error('stream');
+  if(packet.mode){
+   mode=packet.mode;trace.sources=packet.sources||[];
+   if(mode==='live'){
+    trace.model=packet.model;trace.device=packet.device;trace.quant=packet.quant;latest=trace;
+    body.textContent='Generating an answer…';
+   }
+  }
+  if(packet.mode==='verified'){
+   text=packet.extract;done=true;latest=null;
+   if(panel.open&&inspecting===trace)showTrace(null);
+   return;
+  }
+  if(packet.tokens){trace.tokens=packet.tokens;trace.input=packet.input}
+  if(packet.delta){
+   const follow=thread.scrollHeight-thread.scrollTop-thread.clientHeight<70;
+   if(!text){trace.first=performance.now()-start;body.className='text writing';body.textContent=''}
+   text+=packet.delta;
+   body.append(document.createTextNode(packet.delta));
+   if(packet.top?.length)trace.steps.push({token:packet.delta,top:packet.top});
+   if(follow)tail();
+  }
+  if(packet.done){done=true;trace.stats=packet.stats}
+  updateTrace();
+ }
+ try{
+  const r=await fetch(API+'ask',{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,previous:previous.slice(-2)}),signal:turn.controller.signal});
+  clearTimeout(connect);
+  code=r.status;
+  if(!r.ok)throw Error('request');
+  if(r.headers.get('content-type')?.includes('application/json')){
+   const answer=await r.json();mode=answer.mode;text=answer.text;trace.sources=answer.sources;done=true;
+  }else{
+   const reader=r.body.getReader(),decoder=new TextDecoder();
+   let pending='';
+   for(;;){
+    const chunk=await reader.read();
+    if(chunk.done)break;
+    pending+=decoder.decode(chunk.value,{stream:true});
+    const rows=pending.split('\n');pending=rows.pop();
+    for(const row of rows)if(row.trim())receive(JSON.parse(row));
+   }
+   if(!done||!text)throw Error('incomplete');
+  }
+  status=mode==='live'?(trace.stats.stop==='length'?'Output limit reached':trace.device+' · '+labelMs(trace.first)+' to first text'):mode==='verified'?'Profile extract':'Profile guide';
+ }catch{
+  if(active!==turn)return;
+  if(turn.stopped||text){status=turn.stopped?'Stopped':'Connection interrupted';if(!text)text='Generation stopped.'}
+  else{
+   const brief=lookup(question);text=brief.text;trace.sources=brief.sources;
+   mode='extract';latest=null;
+   status=code===429?'Busy · Profile extract':'Offline · Profile extract';
+  }
+ }finally{
+  clearTimeout(watch);clearTimeout(connect);
+  if(active===turn){
+   const follow=thread.scrollHeight-thread.scrollTop-thread.clientHeight<85;
+   text=text.replace(/\*\*/g,'').trim();
+   body.className='text';body.textContent=text;
+   for(const id of trace.sources){const li=el('li');li.append(sourceLink(id));refs.append(li)}
+   addTools(answer,text,mode==='live'&&trace.first?trace:null,status);
+   if(!turn.stopped&&mode!=='guide')previous=[...previous.slice(-1),question];
+   active=null;setPending(false);
+   if(follow)tail();$('reader').textContent=text;
+   if(panel.open&&inspecting===trace)showTrace(latest);
+  }
+ }
+}
+$('questionForm').onsubmit=e=>{
+ e.preventDefault();if(active||voiceBusy())return;
+ const q=field.value.trim();
+ if(!q){field.focus();notice('Type a question or choose the microphone.');return}
+ ask(q);
+};
+all('[data-ask]').forEach(button=>button.onclick=()=>{
+ const q=button.dataset.ask,preview=panel.contains(button);
+ closeDialogs();
+ if(active||voiceBusy())reset();
+ if(q){ask(q);if(preview&&innerWidth>=1050)showDialog('panel')}
+ else{window.scrollTo({top:0,behavior:'instant'});field.focus({preventScroll:true})}
+});
+// Defer all media in the academic archive until the visitor approaches it.
+const video=select('.feature video'),control=$('videoControl');
+let pausedByVisitor=false;
+function hydrate(node){
+ if(node.dataset.poster&&!node.poster)node.poster=node.dataset.poster;
+ if(node.dataset.src&&!node.getAttribute('src')&&node!==video)node.src=node.dataset.src;
+}
+function play(){
+ if(!video.src)video.src=video.dataset.src;
+ video.play().catch(()=>{});
+}
+function labelVideo(){
+ control.replaceChildren(icon(video.paused?'play':'pause'));
+ control.setAttribute('aria-label',video.paused?'Play video':'Pause video');
+}
+video.onplaying=video.onpause=labelVideo;
+control.onclick=()=>{pausedByVisitor=!video.paused;if(video.paused)play();else video.pause()};
+if('IntersectionObserver' in window){
+ const lazy=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   if(!entry.isIntersecting)continue;
+   hydrate(entry.target);lazy.unobserve(entry.target);
+  }
+ },{rootMargin:'70px 0px'});
+ all('[data-src]').forEach(n=>lazy.observe(n));
+ new IntersectionObserver(([entry])=>{
+  if(!entry.isIntersecting){video.pause();return}
+  if(!pausedByVisitor&&!reduced.matches&&!navigator.connection?.saveData)play();
+ },{threshold:.4}).observe(video);
+}else all('[data-src]').forEach(hydrate);
+if(location.hash==='#system')showDialog('panel');
+
+// Load microphone code only on an explicit gesture. Raw mono PCM, no codecs or trackers.
+let recording=null;
+function voiceBusy(){return !!recording}
+const promptBox=$('voiceNotice');
+$('speak').onclick=()=>{
+ if(!navigator.mediaDevices?.getUserMedia||!window.AudioContext){notice('Voice input needs a secure browser with microphone access. You can still type.');return}
+ promptBox.hidden=!promptBox.hidden;
+ if(!promptBox.hidden)$('record').focus({preventScroll:true});
+};
+$('voiceDismiss').onclick=()=>{promptBox.hidden=true;$('speak').focus({preventScroll:true})};
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){
+  if(recording)voiceCancel();
+  if(!promptBox.hidden){promptBox.hidden=true;$('speak').focus({preventScroll:true})}
+ }
+});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#voiceNotice,#speak'))promptBox.hidden=true});
+function releaseMic(v){
+ clearTimeout(v.limit);
+ if(v.input)v.input.disconnect();
+ if(v.processor){v.processor.disconnect();if(v.processor.port)v.processor.port.onmessage=null;else v.processor.onaudioprocess=null}
+ if(v.stream)v.stream.getTracks().forEach(track=>track.stop());
+ if(v.audio&&v.audio.state!=='closed')v.audio.close().catch(()=>{});
+ window.drEnergy=0;document.dispatchEvent(new Event("dr-paint"));
+}
+function voiceCancel(){
+ const v=recording;
+ if(v){recording=null;v.cancel.abort();releaseMic(v)}
+ $('recording').hidden=true;$('finish').hidden=true;$('finish').disabled=false;
+ field.hidden=false;$('send').hidden=$('speak').hidden=!!active;
+ all('.examples button').forEach(b=>b.disabled=false);promptBox.hidden=true;
+}
+window.addEventListener('pagehide',voiceCancel);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&recording&&!recording.uploading)voiceCancel()});
+$('discard').onclick=voiceCancel;
+function capture(v,data){
+ if(v!==recording||v.uploading)return;
+ const count=Math.min(data.length,v.sound.length-v.used);
+ if(count<1)return;
+ v.sound.set(data.subarray(0,count),v.used);v.used+=count;
+ const c=$('level'),p=c.getContext('2d');p.clearRect(0,0,c.width,c.height);
+ let energy=0;
+ for(let i=0;i<count;i++)energy+=data[i]*data[i];
+ window.drEnergy=Math.min(1,Math.sqrt(energy/count)*9);
+ document.dispatchEvent(new Event("dr-paint"));v.history.push(window.drEnergy);if(v.history.length>45)v.history.shift();
+ p.fillStyle=getComputedStyle($('clock')).color;
+ for(let i=0;i<v.history.length;i++){
+  const h=3+v.history[i]*42;
+  p.fillRect((45-v.history.length+i)*8,24-h/2,4,h);
+ }
+ $('clock').textContent='0:'+String(Math.floor(v.used/v.rate)).padStart(2,'0');
+ if(v.used>=v.sound.length)finishRecording();
+}
+$('record').onclick=async()=>{
+ if(active||recording)return;
+ notice();promptBox.hidden=true;field.hidden=true;$('send').hidden=$('speak').hidden=true;
+ $('recording').hidden=false;$('finish').hidden=false;$('finish').disabled=true;
+ $('clock').textContent='0:00';$('listening').textContent='Allow microphone';
+ all('.examples button').forEach(b=>b.disabled=true);
+ $('level').getContext('2d').clearRect(0,0,360,48);
+ const v=recording={used:0,history:[],cancel:new AbortController()};
+ try{
+  try{v.audio=new AudioContext({sampleRate:16000})}catch{v.audio=new AudioContext()}
+  await v.audio.resume();
+  if(recording!==v)return;
+  const stream=await navigator.mediaDevices.getUserMedia({video:false,audio:{channelCount:1,autoGainControl:true,noiseSuppression:true,echoCancellation:true}});
+  if(recording!==v){stream.getTracks().forEach(t=>t.stop());return}
+  v.stream=stream;v.rate=v.audio.sampleRate;v.sound=new Float32Array(v.rate*20);
+  v.input=v.audio.createMediaStreamSource(stream);
+  if(v.audio.audioWorklet){
+   const worklet='class PCM extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(1024);this.i=0}process(ins){const a=ins[0]?.[0];if(a)for(const x of a){this.b[this.i++]=x;if(this.i===1024){this.port.postMessage(this.b);this.i=0}}return true}}registerProcessor("voice-pcm",PCM)';
+   const url=URL.createObjectURL(new Blob([worklet],{type:'text/javascript'}));
+   try{await v.audio.audioWorklet.addModule(url)}finally{URL.revokeObjectURL(url)}
+   if(v!==recording)return;
+   v.processor=new AudioWorkletNode(v.audio,'voice-pcm');
+   v.processor.port.onmessage=({data})=>capture(v,data);
+  }else{
+   v.processor=v.audio.createScriptProcessor(2048,1,1);
+   v.processor.onaudioprocess=e=>capture(v,e.inputBuffer.getChannelData(0));
+  }
+  v.input.connect(v.processor);v.processor.connect(v.audio.destination);
+  $('listening').textContent='Listening';$('finish').disabled=false;
+  v.limit=setTimeout(finishRecording,20000);
+ }catch(e){
+  if(v!==recording)return;
+  voiceCancel();notice(e.name==='NotAllowedError'?'Microphone blocked. Allow access in your browser or type a question.':'No microphone available. You can type your question instead.');
+ }
+};
+async function finishRecording(){
+ const v=recording;if(!v||v.uploading||!v.sound)return;
+ v.uploading=true;releaseMic(v);
+ if(v.used<v.rate*.25){voiceCancel();notice('Recording too short. Try again.');return}
+ $('listening').textContent='Transcribing…';$('finish').hidden=true;
+ const ratio=v.rate/16000;
+ const out=new Int16Array(Math.min(320000,Math.floor(v.used/ratio)));
+ for(let i=0;i<out.length;i++){
+  const a=Math.floor(i*ratio),b=Math.max(a+1,Math.floor((i+1)*ratio));
+  let sample=0;for(let j=a;j<b;j++)sample+=v.sound[j];
+  out[i]=Math.round(32767*Math.min(1,Math.max(-1,sample/(b-a))));
+ }
+ v.sound=null;
+ const timer=setTimeout(()=>v.cancel.abort(),21000);
+ try{
+  const result=await fetch(API+'voice',{method:'POST',headers:{'Content-Type':'application/octet-stream'},credentials:'omit',body:out,signal:v.cancel.signal});
+  if(!result.ok)throw Error(String(result.status));
+  const data=await result.json();if(v!==recording)return;
+  let transcript=data.text.trim();
+  if(/^[A-Z ,.'?!0-9-]+$/.test(transcript))transcript=transcript[0]+transcript.slice(1).toLowerCase();
+  transcript=transcript.replace(/\bding\s*rui\b/gi,'Dingrui').replace(/\bdr[ -]?42\b/gi,'DR-42');
+  const joined=(field.value.trim()+' '+transcript).trim();
+  field.value=joined.slice(0,400);lastSpeech=data.ms;
+  voiceCancel();resize();field.focus({preventScroll:true});field.setSelectionRange(field.value.length,field.value.length);
+  notice(joined.length>400?'Transcript trimmed to 400 characters. Review before sending.':'Review the transcript, then send.');
+ }catch(e){
+  if(v!==recording)return;
+  voiceCancel();notice(e.message==='422'?'No speech detected. Try again closer to the mic.':e.message==='429'?'Voice input is busy. Please try again in a minute.':'Transcription unavailable. Please try again or type your question.');
+ }finally{clearTimeout(timer)}
+}
+$('finish').onclick=finishRecording;
+
+// The point field is rasterized to one small bitmap per frame. OffscreenCanvas
+// keeps all the trigonometry and pixel writes off the input thread when available.
+(()=>{
+ const shell=document.getElementById('orb'),canvas=document.getElementById('field');
+ function makeField(canvas,ready){
+  const ctx=canvas.getContext('2d',{alpha:true});
+  if(!ctx)return ()=>{};
+  const {sin,cos,PI,min,max,round}=Math;
+  const points=[],dust=[];
+  let seed=42,phase=.5,last=0,frame,first=true,buffer,pixels,n,raf=0,delay=48;
+  const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+  for(let j=0;j<98;j++){
+   const v=PI*2*j/98;
+   for(let i=0;i<107;i++){
+    const u=PI*((i+rnd()*.16)/107-.5),r=cos(u);
+    points.push([sin(u),r*cos(v),r*sin(v),.32+.68*rnd(),v]);
+   }
+  }
+  for(let i=0;i<1200;i++){
+   const a=rnd()*PI*2,r=.82+Math.pow(rnd(),2)*.6;
+   dust.push([cos(a)*r,sin(a)*r,rnd(),rnd()*6.28]);
+  }
+  // Bilinear splats in a reusable float buffer preserve subpixel motion.
+  function dot(x,y,light){
+   const u=x|0,v=y|0,f=x-u,g=y-v,i=v*n+u;
+   buffer[i]+=light*(1-f)*(1-g);buffer[i+1]+=light*f*(1-g);
+   buffer[i+n]+=light*(1-f)*g;buffer[i+n+1]+=light*f*g;
+  }
+  function draw(){
+   const {dark,width,energy,still}=frame;
+   const now=performance.now();
+   if(width!==n){
+    canvas.width=canvas.height=n=width;
+    pixels=ctx.createImageData(n,n);buffer=new Float32Array(n*n);
+   }
+   if(!still)phase+=min(.13,(now-last)/1000)*(.62+energy*1.6);
+   last=now;buffer.fill(0);
+   const t=phase,C=n*.5,R=n*.296*(1+.02*sin(t*1.6)+.09*energy);
+   const tilt=.18*sin(t*.4)+.065+frame.aim*.18,cs=cos(tilt),sn=sin(tilt),bend=.39*sin(t*.65);
+   const energyScale=R/(dark?42:52);
+   for(let i=0;i<points.length;i++){
+    const a=points[i],x=a[0],y=a[1],z=a[2];
+    const p=sin(3.8*x+1.9*y+1.4*z+t*.75), q=cos(2.6*x-3.1*y+z*2-t*.66);
+    const r=1+(.04+.1*energy)*p+.036*q+.025*sin(5*y-4*x+z+t*.76);
+    const X=x*r+.15*z*z*cos(3*y+t*.73)+.048*z*q;
+    const Y=y*r+z*z*(.48*sin(x*3.4+y*3+bend)+.28*q)+.07*z*p;
+    const strength=(.25+.75*a[3])*(.81+.36*cos(p*1.7+a[4]*1.7+t*.85))*(z<0?.29:1);
+    dot(C+R*(X*cs-Y*sn),C+R*(X*sn+Y*cs),strength*energyScale);
+   }
+   // A narrow wave crosses the shell. Its amplitude follows the microphone.
+   for(let j=0;j<22;j++){
+    const v=j/21-.5;
+    for(let i=0;i<134;i++){
+     const x=(i+.35*cos(j*3))/67-1,r=1-x*x;
+     const y=.18*x+r*((.25+energy*.46)*sin(3.2*x+t*.88+v*1.3)+v*.41+.14*cos(t+7*v+x*4));
+     dot(C+R*(x*cs-y*sn)*.96,C+R*(x*sn+y*cs),(.22+.68*r*r)*energyScale*(.9+.3*cos(j)));
     }
-    document.documentElement.classList.add('anim');
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    reveals.forEach(function (el) { io.observe(el); });
-    var vo = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        var v = e.target;
-        if (e.isIntersecting) { v.preload = 'auto'; var p = v.play(); if (p) p.catch(function () {}); }
-        else v.pause();
-      });
-    }, { threshold: 0.25 });
-    document.querySelectorAll('video.autoplay').forEach(function (v) { vo.observe(v); });
-  })();
+   }
+   for(let i=0;i<dust.length;i++){
+    const a=dust[i];
+    dot(C+R*(a[0]+.052*cos(a[3]+t*.8)),C+R*(a[1]+.06*sin(t+a[3])),energyScale*(.05+.6*a[2])*(.55+.45*sin(a[3]+t*1.2)));
+   }
+   const data=pixels.data;
+   for(let j=0;j<n;j++){
+    for(let i=0;i<n;i++){
+     const k=j*n+i,l=buffer[k],m=k*4;
+     if(l<.013){data[m+3]=0;continue}
+     const b=max(-1,min(1,(i-C+(j-C)*.44)/R));
+     if(dark){
+      const extra=max(0,l-.72)*68;
+      data[m]=97+max(0,b)*158+extra;data[m+1]=146+max(0,-b)*101+max(0,b)*22+extra;
+      data[m+2]=255;data[m+3]=l*250;
+     }else{
+      data[m]=24+max(0,b)*112;data[m+1]=67+max(0,-b)*83;data[m+2]=182;data[m+3]=l*210;
+     }
+    }
+   }
+   ctx.putImageData(pixels,0,0);
+   if(first){first=false;ready()}
+   const work=performance.now()-now;
+   delay=delay*.88+.12*min(160,max(44,work*6));
+   if(!still&&frame.play)raf=setTimeout(draw,max(12,delay-work));
+   else raf=0;
+  }
+  return state=>{
+   frame=state;
+   if(!frame.play){clearTimeout(raf);raf=0;return}
+   if(!raf)draw();
+  };
+ }
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const ready=()=>shell.classList.add('drawn');
+ let render,visible=true,aim=0,worker;
+ const state=()=>({play:visible&&!document.hidden&&shell.offsetWidth>0,width:Math.max(180,Math.min(542,Math.round(shell.clientWidth*1.65*Math.min(1.6,Math.max(1.35,devicePixelRatio))))),energy:window.drEnergy||0,still:motion.matches||!!navigator.connection?.saveData,dark:document.documentElement.dataset.theme!=='light',aim});
+ function start(){
+  try{
+   if(!canvas.transferControlToOffscreen||!window.Worker)throw Error();
+   const code='const make='+makeField.toString()+';let render;onmessage=({data})=>{if(data.canvas)render=make(data.canvas,()=>postMessage(1));else render(data)}';
+   const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
+   worker=new Worker(url);URL.revokeObjectURL(url);
+   const off=canvas.transferControlToOffscreen();
+   worker.onmessage=ready;worker.postMessage({canvas:off},[off]);render=v=>worker.postMessage(v);
+  }catch{worker?.terminate();render=makeField(canvas,ready)}
+  const send=()=>render(state());
+  document.addEventListener('visibilitychange',send);
+  window.addEventListener('resize',send);
+  motion.addEventListener('change',send);
+  document.addEventListener('dr-paint',send);
+  if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;send()}).observe(shell);
+  let move=0;
+  document.getElementById('home').addEventListener('pointermove',ev=>{
+   if(motion.matches||ev.pointerType==='touch'||ev.timeStamp-move<70)return;
+   move=ev.timeStamp;aim=2*ev.clientX/innerWidth-1;send();
+  },{passive:true});
+  send();
+ }
+ if('requestIdleCallback' in window)requestIdleCallback(start,{timeout:350});else setTimeout(start,60);
+})();
+
+})();
 </script>
 </body>
 </html>
