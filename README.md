@@ -6,7 +6,7 @@ My research homepage and a conversational guide to my work in autonomous driving
 
 Drag the particle sphere to rotate it, or focus it and use the arrow keys. Press Home to reset its orientation. Scroll to reveal the navigation and browse the full academic profile. The profile is also readable without JavaScript.
 
-The page uses static HTML, CSS and JavaScript. The browser builds the landscape from SVG paths and projects a 3D point cloud onto a canvas. The sphere slowly turns in 3D at up to 10 idle frames per second. Its inner strands pulse gently and nearby points follow the pointer. It pauses out of view. The page respects reduced motion and loads research videos as they approach the viewport. The sun and moon control saves a theme preference. Use `?theme=light` or `?theme=dark` to preview either version.
+The page uses static HTML, CSS and JavaScript. The browser builds the landscape from SVG paths and projects a 3D point cloud onto a canvas. The sphere slowly turns in 3D with a target of 30 frames per second on accelerated WebGL and 20 on low-core devices or Canvas 2D. Its inner strands pulse gently and nearby points follow the pointer. It pauses out of view. The page respects reduced motion and loads research videos as they approach the viewport. The sun and moon control saves a theme preference. Use `?theme=light` or `?theme=dark` to preview either version.
 
 The three suggested questions open prepared answers locally, even if the inference service is busy. For custom questions, DR-42 retrieves public profile notes and streams answers from a separate server. Some answers appear sentence by sentence while the server checks profile details. A labeled extract is available if the service is busy or unreachable.
 
