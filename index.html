@@ -15,13 +15,13 @@
 <meta property="og:description" content="Explore Dingrui’s research on world models, autonomous driving and robot learning through a conversation with DR-42.">
 <meta property="og:url" content="https://dingrui.dev/">
 <meta property="og:image" content="https://dingrui.dev/assets/media/overview.jpg">
-<link rel="preload" href="style.css?v=c10afe16f4ed" as="style">
+<link rel="preload" href="style.css?v=6a2ec631c9ef" as="style">
 <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 if(!location.hash&& !matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.dataset.welcome='start';
 try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme');if(theme==="light"||theme==="dark")document.documentElement.dataset.theme=theme}catch{}
 </script>
-<link rel="stylesheet" href="style.css?v=c10afe16f4ed">
+<link rel="stylesheet" href="style.css?v=6a2ec631c9ef">
 <noscript><style>.composer,.intro,.actions button,.scroll-cue,.ask-small,footer button,.feature,.loader{display:none!important}.sky{display:none}.bio{display:block}.mast{position:static;opacity:1;visibility:visible;transform:none;pointer-events:auto}.mast .tabs{display:flex;flex-wrap:wrap}.mast{flex-wrap:wrap}</style></noscript>
 </head>
 <body>
@@ -97,6 +97,11 @@ try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.
     <button type="button" class="round" id="stop" aria-label="Stop generating" title="Stop generating" hidden><svg class="icon stop" aria-hidden="true"><use href="#i-stop"/></svg></button>
     <button type="button" class="round" id="finish" aria-label="Finish recording and transcribe" title="Transcribe" hidden><svg class="icon check" aria-hidden="true"><use href="#i-check"/></svg></button>
    </form>
+   <div id="starters" role="group" aria-label="Suggested questions with prepared answers">
+    <button type="button" data-note="about">Who is Dingrui?</button>
+    <button type="button" data-note="target">What is Target-Bench?</button>
+    <button type="button" data-note="dr42">How does DR-42 work?</button>
+   </div>
    <div id="hint" role="status" hidden></div>
    <div class="disclaimer" hidden>Answers can be inaccurate. Check the linked sources. <button data-panel="privacy">Privacy</button></div>
   </div>
@@ -297,7 +302,7 @@ try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.
 <dialog id="privacy" aria-labelledby="privacyTitle">
  <div class="bar"><h2 id="privacyTitle">Privacy</h2><button class="round close" aria-label="Close privacy"><svg class="icon x" aria-hidden="true"><use href="#i-x"/></svg></button></div>
  <div class="detail"><p>DR-42 is a public guide to Dingrui Wang’s work. Please leave out private and sensitive information.</p>
- <h3>Questions</h3><p>When you send a message, the question and up to two previous questions go to Dingrui’s inference service for context. The app keeps the chat in this tab’s memory. Start a new chat or reload to clear it.</p>
+ <h3>Questions</h3><p>Suggested questions open prepared answers on your device. When you send a custom message, the question and up to two previous questions go to Dingrui’s inference service for context. The app keeps the chat in this tab’s memory. Start a new chat or reload to clear it.</p>
  <h3>Voice</h3><p>Voice recording starts only after you choose it and grant microphone access. Up to 20 seconds of audio are sent for transcription when you finish. Review and edit the transcript before sending it as a question. Discarding a recording before it finishes keeps it on your device.</p>
  <h3>Storage</h3><p>The application doesn’t save recordings, transcripts or conversations to a database. Short-lived rate limits use your network address. Hosting and network providers may process connection metadata. Only your theme preference is stored in this browser.</p>
  <p><a href="mailto:dingrui.wang@tum.de">Contact Dingrui</a></p></div>
@@ -565,7 +570,7 @@ function beginChat(from,user,answer){
  };
  run(user,[{opacity:.15,transform:'translateY(14px)'},{opacity:1,transform:'none'}],340,from?95:0);
  run(answer,[{opacity:.22,transform:'translateY(6px)'},{opacity:1,transform:'none'}],330,from?180:0);
- run($('flow'),[{opacity:.36,transform:'translate3d(20px,12px,0) scale(.978)'},{opacity:1,transform:'none'}],470);
+ if(!$('flow').hidden)run($('flow'),[{opacity:.36,transform:'translate3d(20px,12px,0) scale(.978)'},{opacity:1,transform:'none'}],470);
  if(!from){
   const done=()=>motion.forEach(m=>m.cancel());dismissFlight=done;
   motion.at(-1).onfinish=done;return;
@@ -593,18 +598,25 @@ function beginChat(from,user,answer){
  dismissFlight=done;fly.onfinish=done;
 }
 
+const starters=all('#starters button');
+for(const button of starters)button.onclick=()=>ask(button.textContent);
 async function ask(question){
  if(!question||active||voiceBusy())return;
  finishGreeting();closeDialogs();notice();$('voiceNotice').hidden=true;
  if(location.hash&&location.hash!=='#home')history.replaceState(null,'',location.pathname+location.search+'#home');
  const start=performance.now(),turn={controller:new AbortController(),stopped:false};
- const request=fetch(API+'ask',{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,previous:previous.slice(-2)}),signal:turn.controller.signal});
+ const saved=starters.find(b=>b.textContent.toLowerCase()===question.toLowerCase());
+ const note=saved&&docs[saved.dataset.note];
+ const request=note?null:fetch(API+'ask',{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,previous:previous.slice(-2)}),signal:turn.controller.signal});
  const scrolled=scrollY>0,from=beforeChat();
  toggleChat(true);
  field.value='';field.style.removeProperty('height');field.blur();
  const trace={question,steps:[],sources:[],tokens:[],asr:lastSpeech,zh:/[\u3400-\u9fff]/.test(question)};
  lastSpeech=null;latest=null;
- active=turn;setPending(true);flow.start(trace);
+ active=turn;
+ if(note){
+  flow.reset();select('.workspace').classList.add('compact');
+ }else{setPending(true);flow.start(trace)}
  const user=el('p','user',question),answer=el('article','answer'),head=el('div','head','DR-42'),body=el('p','text waiting',trace.zh?'正在检索公开资料…':'Finding relevant sources…'),refs=el('ol');
  head.prepend(el('span','pearl'));answer.append(head,body,refs);thread.append(user,answer);
  while(thread.children.length>24){thread.firstChild.remove();thread.firstChild.remove()}
@@ -668,9 +680,17 @@ async function ask(question){
   updateTrace();
  }
  try{
+  if(note){
+   mode='prepared';status='Prepared answer';text=note.en;trace.sources=[note.id];done=true;
+   return;
+  }
   const r=await request;
   clearTimeout(connect);
   code=r.status;
+  if(code===429){
+   const wait=Number(r.headers.get('Retry-After'))||2;
+   notice(trace.zh?'请求过于频繁，请在 '+wait+' 秒后重试。':'Please try again in '+wait+'s.');
+  }
   if(!r.ok)throw Error('request');
   if(r.headers.get('content-type')?.includes('application/json')){
    const answer=await r.json();mode=answer.mode;text=answer.text;trace.sources=answer.sources;done=true;
@@ -1359,7 +1379,7 @@ $('finish').onclick=finishRecording;
   if(drag||!e.isPrimary||e.button!==0)return;
   stopSpin();moved=false;
   drag={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp,vx:0,vy:0,ratio:Math.PI/shell.clientWidth,distance:0};
-  shell.setPointerCapture(e.pointerId);shell.classList.add('held','touched');refresh();
+  shell.setPointerCapture(e.pointerId);shell.classList.add('held');refresh();
  });
  shell.addEventListener('pointermove',e=>{
   if(drag?.id!==e.pointerId)return;
@@ -1387,7 +1407,7 @@ $('finish').onclick=finishRecording;
  shell.addEventListener('keydown',e=>{
   const delta={ArrowLeft:[-.29,0],ArrowRight:[.29,0],ArrowUp:[0,-.29],ArrowDown:[0,.29]}[e.key];
   if(e.key==='Home'){e.preventDefault();center()}
-  if(delta){e.preventDefault();shell.classList.add('touched');stopSpin();turn(...delta)}
+  if(delta){e.preventDefault();stopSpin();turn(...delta)}
  });
  function state(){
   const energy=still()?0:Math.round((window.drEnergy||0)*25)/25;
@@ -1411,12 +1431,31 @@ $('finish').onclick=finishRecording;
    render=v=>{if(busy){pending=v;return}busy=true;worker.postMessage(v)};
   }catch{worker?.terminate();const draw=makeField(canvas);render=v=>{draw(v);ready()}}
 
-  document.addEventListener('visibilitychange',send);
+  // Shift only the cached canvas. Keep idle composition below 10 Hz even
+  // on a high-refresh display. Drag and voice still use the real 3D field.
+  let timer=0,phase=0;
+  function drift(){
+   if(!drag&&!spin){
+    phase+=.044;
+    const angle=8*Math.sin(phase),rise=1.1*Math.sin(phase*2);
+    canvas.style.transform='translate3d(-50%,'+(-50-rise)+'%,0) rotate('+angle+'deg) scale('+(1+.018*Math.sin(phase*2))+')';
+   }
+   timer=setTimeout(drift,100);
+  }
+  function activity(){
+   const pause=!visible||document.hidden||still();
+   shell.classList.toggle('rest',pause);
+   clearTimeout(timer);
+   if(!pause)drift();
+   else if(still())canvas.style.removeProperty('transform');
+   send();
+  }
+  document.addEventListener('visibilitychange',activity);
   window.addEventListener('resize',send);
-  motion.addEventListener('change',send);
+  motion.addEventListener('change',activity);
   document.addEventListener('dr-paint',send);
-  if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;send()}).observe(shell);
-  send();
+  if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;activity()}).observe(shell);
+  activity();
  }
  if('requestIdleCallback' in window)requestIdleCallback(start,{timeout:350});else setTimeout(start,60);
 })();
