@@ -442,24 +442,35 @@ footer a{margin-left:auto}
 .thinking #vector.pending i{animation:anticipate 1.52s var(--delay) infinite}
 @keyframes anticipate{0%,55%,100%{opacity:.42;transform:scaleY(.13)}21%{opacity:.9;transform:scaleY(.7)}}
 #vector.unavailable i{opacity:.2}
-#network{height:clamp(68px,11.8dvh,112px);margin-top:6px;position:relative;transition:opacity .3s}
+#network{height:clamp(68px,11.8dvh,112px);margin-top:6px;position:relative;contain:paint;transition:opacity .3s}
 #network svg{width:100%;height:100%;overflow:visible}
 #network.idle{opacity:.55}
 #network.unknown{visibility:hidden}
-#network .circuit,#network .spark{fill:none;stroke-width:1;stroke:var(--cyan);stroke-opacity:.33}
-#network .spark{stroke:var(--tint);stroke-opacity:0;stroke-width:1.4;stroke-dasharray:3 97;stroke-linecap:round}
+#network .circuit{fill:none;stroke-width:1;stroke:var(--cyan);stroke-opacity:.33}
 #network .port{fill:var(--cyan)}
 #network .node-end{fill:var(--violet)}
 #network .node-halo{fill:var(--purple);opacity:.25}
-.layer{color:var(--cyan)}
-.layer.full{color:var(--purple)}
-.layer .pane{stroke:currentColor;fill:currentColor;fill-opacity:.16;stroke-opacity:.68;stroke-width:.9}
-.layer.full .pane{fill-opacity:.41;stroke-opacity:1;stroke-width:1.25}
-.layer .pulse{fill:currentColor;opacity:0}
-:is(.thinking,.playing) #network .spark{animation:current 1.85s linear var(--d) infinite;stroke-opacity:1}
-:is(.thinking,.playing) #network .pulse{animation:scan 2.25s var(--d) infinite}
-@keyframes current{to{stroke-dashoffset:-100}}
-@keyframes scan{0%,14%,100%{opacity:0}6%{opacity:.66}}
+.layer{stroke:var(--cyan);fill:var(--cyan);fill-opacity:.16;stroke-opacity:.68;stroke-width:.9}
+.layer.full{stroke:var(--purple);fill:var(--purple);fill-opacity:.41;stroke-opacity:1;stroke-width:1.25}
+/* The topology stays fixed. Two short light trails move over it, without
+   animating separate strokes on every connection and every layer. */
+@media(prefers-reduced-motion:no-preference){
+ :is(.thinking,.playing) #network:before,:is(.thinking,.playing) #network:after{
+  content:'';position:absolute;inset:0 auto 0 0;width:24%;pointer-events:none;
+  animation:signal 2.15s linear infinite both;
+  background:radial-gradient(ellipse 32% 51% at 63% 50%,#75dfff9c,transparent),
+   radial-gradient(ellipse 8% 42% at 64% 50%,#d1ffffec,transparent);
+ }
+ :is(.thinking,.playing) #network:after{
+  background:radial-gradient(ellipse 5% 1.8% at 18% 44%,var(--tint),transparent),
+   radial-gradient(ellipse 8% 2.1% at 40% 54%,var(--tint),transparent),
+   radial-gradient(ellipse 9% 1.8% at 60% 35%,var(--violet),transparent),
+   radial-gradient(ellipse 9% 1.8% at 74% 63%,var(--violet),transparent),
+   radial-gradient(ellipse 13% 2% at 88% 49%,var(--text),transparent);
+  animation-duration:1.54s;animation-delay:-.64s;
+ }
+}
+@keyframes signal{from{transform:translate3d(-100%,0,0);opacity:0}20%,80%{opacity:1}to{transform:translate3d(420%,0,0);opacity:0}}
 .map-note{margin-top:3px;font-size:.735rem}
 .prompt-track{background:var(--line);height:3px;border-radius:4px;overflow:hidden;margin-top:8px}
 #progressBar{display:block;border-radius:inherit;height:100%;background:linear-gradient(90deg,var(--cyan),var(--purple));transition:width .2s}

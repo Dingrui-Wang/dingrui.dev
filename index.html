@@ -15,13 +15,13 @@
 <meta property="og:description" content="Explore Dingrui’s research on world models, autonomous driving and robot learning through a conversation with DR-42.">
 <meta property="og:url" content="https://dingrui.dev/">
 <meta property="og:image" content="https://dingrui.dev/assets/media/overview.jpg">
-<link rel="preload" href="style.css?v=0b915f18f27c" as="style">
+<link rel="preload" href="style.css?v=c10afe16f4ed" as="style">
 <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 if(!location.hash&& !matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.dataset.welcome='start';
 try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme');if(theme==="light"||theme==="dark")document.documentElement.dataset.theme=theme}catch{}
 </script>
-<link rel="stylesheet" href="style.css?v=0b915f18f27c">
+<link rel="stylesheet" href="style.css?v=c10afe16f4ed">
 <noscript><style>.composer,.intro,.actions button,.scroll-cue,.ask-small,footer button,.feature,.loader{display:none!important}.sky{display:none}.bio{display:block}.mast{position:static;opacity:1;visibility:visible;transform:none;pointer-events:auto}.mast .tabs{display:flex;flex-wrap:wrap}.mast{flex-wrap:wrap}</style></noscript>
 </head>
 <body>
@@ -599,19 +599,25 @@ async function ask(question){
  if(location.hash&&location.hash!=='#home')history.replaceState(null,'',location.pathname+location.search+'#home');
  const start=performance.now(),turn={controller:new AbortController(),stopped:false};
  const request=fetch(API+'ask',{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,previous:previous.slice(-2)}),signal:turn.controller.signal});
- const from=beforeChat();
+ const scrolled=scrollY>0,from=beforeChat();
  toggleChat(true);
- window.scrollTo({top:0,behavior:'instant'});
- field.value='';resize();field.blur();
+ field.value='';field.style.removeProperty('height');field.blur();
  const trace={question,steps:[],sources:[],tokens:[],asr:lastSpeech,zh:/[\u3400-\u9fff]/.test(question)};
  lastSpeech=null;latest=null;
  active=turn;setPending(true);flow.start(trace);
  const user=el('p','user',question),answer=el('article','answer'),head=el('div','head','DR-42'),body=el('p','text waiting',trace.zh?'正在检索公开资料…':'Finding relevant sources…'),refs=el('ol');
  head.prepend(el('span','pearl'));answer.append(head,body,refs);thread.append(user,answer);
  while(thread.children.length>24){thread.firstChild.remove();thread.firstChild.remove()}
- tail();$('reader').textContent='DR-42 is preparing an answer.';
+ if(scrolled)window.scrollTo({top:0,behavior:'instant'});
+ if(thread.childElementCount>2||question.length>120)tail();
+ $('reader').textContent='DR-42 is preparing an answer.';
  beginChat(from,user,answer);
- let paintedText=0;
+ // Text follows network delivery, even if a busy compositor defers animation
+ // frames. Only scroll measurements and chart work depend on a paint frame.
+ const writing=document.createTextNode('');
+ let alignLatest=true,scrollPending=false;
+ function followReader(){alignLatest=thread.scrollHeight-thread.scrollTop-thread.clientHeight<70}
+ thread.addEventListener('scroll',followReader,{passive:true});
  let text='',mode='',status='',done=false,code=0,paint=0;
  const watch=setTimeout(()=>turn.controller.abort(),36000);
  const connect=setTimeout(()=>turn.controller.abort(),9000);
@@ -619,12 +625,8 @@ async function ask(question){
   if(mode==='live'&&!paint)paint=requestAnimationFrame(()=>{
    paint=0;
    if(active!==turn||mode!=='live')return;
-   if(paintedText<text.length){
-    const follow=thread.scrollHeight-thread.scrollTop-thread.clientHeight<70;
-    if(!paintedText){body.className='text writing';body.textContent=''}
-    body.append(document.createTextNode(text.slice(paintedText)));paintedText=text.length;
-    if(follow)tail();
-   }
+   if(scrollPending&&alignLatest)tail();
+   scrollPending=false;
    flow.update(trace);if(inspectionIsCurrent())showTrace(trace);
   });
  };
@@ -655,8 +657,11 @@ async function ask(question){
   }
   if(packet.rate)trace.rate=packet.rate;
   if(packet.delta){
-   if(!text)trace.first=performance.now()-start;
-   text+=packet.delta;
+   if(!text){
+    trace.first=performance.now()-start;
+    body.className='text writing';body.replaceChildren(writing);
+   }
+   text+=packet.delta;writing.appendData(packet.delta);scrollPending=true;
    if(packet.top?.length)trace.steps.push({token:packet.delta,top:packet.top,n:packet.n,id:packet.id});
   }
   if(packet.done){done=true;trace.stats=packet.stats}
@@ -694,8 +699,8 @@ async function ask(question){
   }
  }finally{
   clearTimeout(watch);clearTimeout(connect);
+  thread.removeEventListener('scroll',followReader);
   if(active===turn){
-   const follow=thread.scrollHeight-thread.scrollTop-thread.clientHeight<85;
    text=text.replace(/\*\*/g,'').trim();
    body.className='text';body.textContent=text;
    for(const id of trace.sources){const li=el('li');li.append(sourceLink(id));refs.append(li)}
@@ -705,7 +710,7 @@ async function ask(question){
    if(!text||!trace.first)latest=null;
    flow.finish(trace,turn.stopped?'stopped':!done&&trace.first?'interrupted':mode,status);
    active=null;setPending(false);
-   if(follow)tail();$('reader').textContent=text;
+   if(alignLatest)tail();$('reader').textContent=text;
    if(panel.open&&inspecting===trace)showTrace(latest);
   }
  }
@@ -780,7 +785,6 @@ const flow=(()=>{
    const y=13+i*10.5,end=34+i*5.25;
    const route='M 6 '+y+' C 41 '+y+' 42 '+end+' 86 '+end+' S 262 '+end+' 330 '+end+' C 356 '+end+' 375 '+(55+(i-4)*9)+' 411 55';
    svg('path',{d:route,class:'circuit'},scene);
-   svg('path',{d:route,class:'spark',pathLength:100,style:'--d:'+(-i*.183)+'s'},scene);
    svg('circle',{cx:6,cy:y,r:1.75,class:'port'},scene);
   }
   // Eight groups of three linear-attention blocks and a full-attention block.
@@ -788,9 +792,7 @@ const flow=(()=>{
    const x=58+i*8.6+Math.floor(i/4)*4;
    const h=46+Math.sin(i/31*Math.PI)*29;
    const shape='M'+x+' '+(55-h/2+8)+' l12 -16 v'+h+' l-12 16 Z';
-   const group=svg('g',{class:'layer'+(i%4===3?' full':'')},scene);
-   svg('path',{d:shape,class:'pane'},group);
-   svg('path',{d:shape,class:'pulse',style:'--d:'+(-2.2+i*.064)+'s'},group);
+   svg('path',{d:shape,class:'layer'+(i%4===3?' full':'')},scene);
   }
   svg('circle',{cx:411,cy:55,r:7,class:'node-halo'},scene);
   svg('circle',{cx:411,cy:55,r:3,class:'node-end'},scene);
@@ -886,6 +888,7 @@ const flow=(()=>{
    bar.style.setProperty('--chance',p);prob.textContent=pct(p);
   }
   set('stepMeta','#'+(step.n||index+1)+' → '+safeToken(step.token));
+  if(replay.hidden)return;
   scrub.value=index+1;set('replayCount',(index+1)+' / '+now.steps.length);
   scrub.setAttribute('aria-valuetext','Step '+(index+1)+' · '+step.token);
   scrub.style.setProperty('--fraction',(100*index/Math.max(1,now.steps.length-1))+'%');
