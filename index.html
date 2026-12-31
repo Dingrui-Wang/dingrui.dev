@@ -15,13 +15,14 @@
 <meta property="og:description" content="Explore Dingrui’s research on world models, autonomous driving and robot learning through a conversation with DR-42.">
 <meta property="og:url" content="https://dingrui.dev/">
 <meta property="og:image" content="https://dingrui.dev/assets/media/overview.jpg">
-<link rel="preload" href="style.css?v=2bc9dced72a3" as="style">
+<link rel="preload" href="style.css?v=0b915f18f27c" as="style">
 <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <script>
+if(!location.hash&& !matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.dataset.welcome='start';
 try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme');if(theme==="light"||theme==="dark")document.documentElement.dataset.theme=theme}catch{}
 </script>
-<link rel="stylesheet" href="style.css?v=2bc9dced72a3">
-<noscript><style>.composer,.inspect,.intro,.actions button,.dock .reach,.ask-small,.legal,footer button,.feature,.skybase,.below .dock{display:none!important}.sky{min-height:110px}.bio{display:block}.mast .tabs{display:flex;flex-wrap:wrap}.mast{flex-wrap:wrap}.sky:before{display:none}</style></noscript>
+<link rel="stylesheet" href="style.css?v=0b915f18f27c">
+<noscript><style>.composer,.intro,.actions button,.scroll-cue,.ask-small,footer button,.feature,.loader{display:none!important}.sky{display:none}.bio{display:block}.mast{position:static;opacity:1;visibility:visible;transform:none;pointer-events:auto}.mast .tabs{display:flex;flex-wrap:wrap}.mast{flex-wrap:wrap}</style></noscript>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -48,25 +49,34 @@ try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.
 <symbol id="i-scholar" viewBox="0 0 24 24"><path d="m1 9 11-6 11 6-11 6zM5 11.5v5c3.3 3.3 10.7 3.3 14 0v-5M22.4 9.6V17"/></symbol>
 <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm1.2 7.4h3V19h-3zm1.5-4.9a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5zM10.2 9.4H13v1.3h.04c.4-.74 1.36-1.55 2.84-1.55 3 0 3.52 1.92 3.52 4.48V19h-3v-4.75c0-1.15-.01-2.6-1.6-2.6-1.6 0-1.66 1.23-1.66 2.52V19h-2.94z"/></symbol>
 <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15.5 4.5a2 2 0 0 0-2-2h-9a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-6.7 6.7M10 20H4v-6m0 6 6.7-6.7"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></symbol>
+<symbol id="i-replay" viewBox="0 0 24 24"><path d="M4.6 9a8 8 0 11-.1 6M4 4v5.5h5.5"/></symbol>
 </svg>
 
 <a href="#about" class="skip">Skip to profile</a>
-<main>
-<section class="sky" id="home" aria-label="Ask DR-42">
- <header class="mast">
+<header class="mast" id="mast">
   <a class="brand" href="#home"><svg class="logo" viewBox="0 0 52 32" aria-hidden="true"><path d="M1 29 15 3l10 19L35 3h7L28 29h-6l-7-13-7 13zM35 29l11-20 5 10-5-1-5 11Z"/></svg>Dingrui Wang</a>
   <nav class="tabs" aria-label="Main"><a href="#about">About</a><a href="#publications">Research</a><a href="#experience">Experience</a></nav>
   <div class="actions">
+   <button type="button" class="round about-model" data-panel="panel" title="Inside DR-42" aria-label="Inside DR-42"><svg class="icon wave" aria-hidden="true"><use href="#i-wave"/></svg></button>
    <button id="theme" class="round" type="button" aria-label="Switch to light mode" title="Switch theme"><svg class="icon sun" aria-hidden="true"><use href="#i-sun"/></svg> <svg class="icon moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
    <a class="reach" href="#contact"><svg class="icon mail" aria-hidden="true"><use href="#i-mail"/></svg> Contact</a>
    <button id="hamburger" class="round" aria-haspopup="dialog" aria-label="Open menu"><svg class="icon menu" aria-hidden="true"><use href="#i-menu"/></svg></button>
   </div>
- </header>
+</header>
+<main>
+<section class="sky" id="home" aria-label="Ask DR-42">
+ <div id="terrain" aria-hidden="true"></div>
+ <div class="workspace">
  <div class="console" id="console">
   <div class="intro">
-   <div class="orb-shell" id="orb" aria-hidden="true"><canvas id="field"></canvas></div>
-   <h1>Hi, I’m <span>DR-42</span></h1>
-   <p class="tagline">Ask me about <strong>Dingrui Wang’s</strong> research, projects, and experience.</p>
+   <button class="orb-shell" id="orb" type="button" aria-label="Rotate the particle sphere" aria-describedby="gesture"><canvas id="field" aria-hidden="true"></canvas></button>
+   <span class="sr" id="gesture">Drag, swipe or use arrow keys to rotate. Press Home to reset the view.</span>
+   <div class="greeting">
+    <div id="welcome" aria-hidden="true" data-line="Welcome to Dingrui’s homepage"><span id="typed">W</span></div>
+    <h1 id="hello">Hi, I’m <span>DR-42</span></h1>
+   </div>
   </div>
   <div id="chat" hidden>
    <div class="chat-head"><a href="#home" id="back"><svg class="icon chevleft" aria-hidden="true"><use href="#i-chevleft"/></svg> <span>Home</span></a><h1 class="chat-title"><i class="pearl"></i> DR-42</h1><button id="reset" title="New chat"><svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg> New chat</button></div>
@@ -88,27 +98,64 @@ try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.
     <button type="button" class="round" id="finish" aria-label="Finish recording and transcribe" title="Transcribe" hidden><svg class="icon check" aria-hidden="true"><use href="#i-check"/></svg></button>
    </form>
    <div id="hint" role="status" hidden></div>
-   <div class="examples" aria-label="Suggested questions">
-    <button type="button" data-ask="What does Dingrui research?"><svg class="icon orbit" aria-hidden="true"><use href="#i-orbit"/></svg> Research focus</button>
-    <button type="button" data-ask="What are Dingrui’s latest papers?"><svg class="icon paper" aria-hidden="true"><use href="#i-paper"/></svg> Latest papers</button>
-    <button type="button" data-ask="Tell me about Dingrui’s career path."><svg class="icon case" aria-hidden="true"><use href="#i-case"/></svg> Career path</button>
-   </div>
    <div class="disclaimer" hidden>Answers can be inaccurate. Check the linked sources. <button data-panel="privacy">Privacy</button></div>
   </div>
   <div role="status" id="reader" class="sr"></div>
  </div>
- <div class="skybase">
-  <button type="button" class="inspect" data-panel="panel"><svg class="icon wave" aria-hidden="true"><use href="#i-wave"/></svg> Inside DR-42</button>
-  <a href="#about" class="explore">Explore profile <svg class="icon chevdown" aria-hidden="true"><use href="#i-chevdown"/></svg></a>
-  <div class="socials"><a href="https://github.com/Dingrui-Wang" title="GitHub" aria-label="GitHub"><svg class="icon github" aria-hidden="true"><use href="#i-github"/></svg></a><a href="https://scholar.google.com/citations?user=bgJda0gAAAAJ" aria-label="Google Scholar" title="Google Scholar"><svg class="icon scholar" aria-hidden="true"><use href="#i-scholar"/></svg></a><a href="https://www.linkedin.com/in/dingrui-wang/" aria-label="LinkedIn" title="LinkedIn"><svg class="icon linkedin" aria-hidden="true"><use href="#i-linkedin"/></svg></a></div>
+ <aside id="flow" class="flow" aria-label="Inference visualization" hidden>
+ <div class="flow-head">
+  <h2><svg class="icon wave" aria-hidden="true"><use href="#i-wave"/></svg> Inference</h2>
+  <span id="phase" role="status">Preparing</span>
+  <button type="button" class="round" id="moreTrace" title="Inspect runtime" aria-label="Inspect runtime"><svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></button>
+  <button type="button" class="round" id="foldTrace" title="Collapse" aria-label="Collapse visualization" aria-expanded="true" aria-controls="flowBody"><svg class="icon chevdown" aria-hidden="true"><use href="#i-chevdown"/></svg></button>
  </div>
+ <div id="flowBody">
+  <div class="live-stage tokenizer">
+   <div class="stage-head">
+    <button class="how" data-step="tokens" type="button"><span>01</span>Tokenization <svg class="icon info" aria-hidden="true"><use href="#i-info"/></svg></button>
+    <span id="inputMeta"></span>
+   </div>
+   <div id="chips" aria-label="Question token IDs"></div>
+  </div>
+  <div class="live-stage embedding">
+   <div class="stage-head">
+    <button class="how" data-step="embedding" type="button"><span>02</span>Embedding <svg class="icon info" aria-hidden="true"><use href="#i-info"/></svg></button>
+    <span id="vectorMeta"></span>
+   </div>
+   <div id="vector" role="img"></div>
+  </div>
+  <div class="live-stage model-map">
+   <div class="stage-head">
+    <button class="how" data-step="layers" type="button"><span>03</span>Transformer <svg class="icon info" aria-hidden="true"><use href="#i-info"/></svg></button>
+    <span id="modelMeta"></span>
+   </div>
+   <div id="network" role="img"></div>
+   <div class="map-note"><span id="mapLabel"></span><span id="prefillText"></span></div>
+   <div class="prompt-track"><i id="progressBar"></i></div>
+  </div>
+  <div class="live-stage sampling">
+   <div class="stage-head">
+    <button class="how" data-step="next" type="button"><span>04</span>Next token <svg class="icon info" aria-hidden="true"><use href="#i-info"/></svg></button>
+    <span id="stepMeta"></span>
+   </div>
+   <div id="choices"></div>
+   <div class="replay" hidden>
+    <button type="button" class="round" id="playback" title="Replay generation" aria-label="Replay generation"><svg class="icon replay" aria-hidden="true"><use href="#i-replay"/></svg></button>
+    <input id="scrub" aria-label="Generation step" type="range" min="1" value="1" max="1">
+    <span id="replayCount"></span>
+   </div>
+  </div>
+  <div id="flowFoot"><span id="runtimeModel"></span><span id="throughput"></span></div>
+ </div>
+ <div id="explain" hidden>
+  <div><h3 id="explainTitle"></h3><button class="round" aria-label="Close explanation" type="button" id="explainClose"><svg class="icon x" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <p id="explainText"></p><div id="explainDetail"></div>
+ </div>
+</aside>
+ </div>
+ <a href="#about" class="scroll-cue" aria-label="Scroll to Dingrui’s profile"><svg class="icon chevdown" aria-hidden="true"><use href="#i-chevdown"/></svg></a>
 </section>
 <div class="below" id="profile">
- <nav class="dock" aria-label="Profile navigation"><div class="wrap">
-  <a href="#home" class="brand">Dingrui Wang</a>
-  <div class="tabs"><a href="#about">About</a><a href="#publications">Research</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
-  <button class="reach" data-ask=""><svg class="icon wave" aria-hidden="true"><use href="#i-wave"/></svg> Ask DR-42</button>
- </div></nav>
  <div class="wrap">
   <section id="about" class="bio">
    <div class="bio-copy">
@@ -207,7 +254,7 @@ try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.
    <p>For research collaborations or questions about world models, driving simulation and robot learning, email me directly.</p>
    <a class="email" href="mailto:dingrui.wang@tum.de">dingrui.wang@tum.de</a>
   </section>
-  <footer><span>© 2026 Dingrui Wang</span><button data-panel="privacy">Privacy</button><a href="#home">Back to top <svg class="icon chevup" aria-hidden="true"><use href="#i-chevup"/></svg></a></footer>
+  <footer><span>© 2026 Dingrui Wang</span><button data-panel="panel">Inside DR-42</button><button data-panel="privacy">Privacy</button><a href="#home">Back to top <svg class="icon chevup" aria-hidden="true"><use href="#i-chevup"/></svg></a></footer>
  </div>
 </div>
 </main>
@@ -229,7 +276,7 @@ try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.
    <h3>Input tokens <small id="tokenCount"></small></h3>
    <div id="pieces"></div><p class="fine" id="tokenHint">Select a piece to see its ID and UTF-8 bytes.</p>
    <h3>Retrieved sources</h3><div id="citations"></div>
-   <div id="distribution" hidden><h3>Next token</h3><label for="step" class="fine" id="stepLabel">Generation step</label><input id="step" type="range" min="1" max="1" value="1"><div id="prob"></div><p class="fine">Top candidates at each sampled step. Move the slider to rewind the first 96 text chunks.</p></div>
+   <div id="distribution" hidden><h3>Next token</h3><label for="step" class="fine" id="stepLabel">Generation step</label><input id="step" type="range" min="1" max="1" value="1"><div id="prob"></div><p class="fine">Top candidates at each sampled step. Move the slider to review the sampled pieces.</p></div>
    <div id="stages" hidden>
     <h3>Compute timeline</h3>
     <div class="timeline-bar"><i id="prefillPart"></i><i id="decodePart"></i></div>
@@ -241,6 +288,7 @@ try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.
   <details><summary>How the model runs</summary>
    <p><a href="https://cs336.stanford.edu/">Stanford CS336</a> inspired this look inside a language model. DR-42 uses <a href="https://huggingface.co/Qwen/Qwen3.5-4B">Qwen’s pretrained weights</a>. It adds relevant profile notes to each prompt while keeping those weights fixed.</p>
    <p><a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> runs inference. Each slot can handle one request. Separate requests can run in parallel, while each answer builds on its own previous tokens.</p>
+   <p>The trace shows the first 32 components of each available input embedding, read from the quantized weights and rounded for display. The <a href="https://huggingface.co/Qwen/Qwen3.5-4B/blob/main/config.json">32-layer diagram</a> illustrates the model’s structure. We measure progress in tokens, without observing individual layer activations.</p>
    <p><a href="https://github.com/Gilgamesh-J/X-ASR">X-ASR</a> transcribes voice input. The orb visualizes microphone volume. If inference is unavailable, the page displays a labeled profile extract.</p>
   </details>
   <button data-panel="privacy" class="legal">How your data is handled</button>
@@ -289,6 +337,47 @@ $('theme').onclick=()=>{
  try{localStorage.setItem('theme',next)}catch{}
  themeState();
 };
+// The intro never owns focus or gates input. Only play once per document.
+const root=document.documentElement;
+let greetingTimer;
+function finishGreeting(){
+ clearTimeout(greetingTimer);delete root.dataset.welcome;
+}
+function greet(){
+ if(!root.dataset.welcome)return;
+ const label=$('typed'),text=$('welcome').dataset.line,start=performance.now();
+ const interval=36,hold=(text.length-1)*interval+660,end=hold+260;
+ function type(){
+  const t=performance.now()-start;
+  if(reduced.matches||t>=end){finishGreeting();return}
+  const n=Math.min(text.length,1+Math.floor(t/interval));
+  if(label.textContent.length!==n)label.textContent=text.slice(0,n);
+  if(t>=hold)root.dataset.welcome='leaving';
+  const next=n<text.length?n*interval:t<hold?hold:end;
+  greetingTimer=setTimeout(type,Math.max(1,next-t));
+ }
+ type();
+}
+greet();
+field.addEventListener('focus',finishGreeting);
+$('speak').addEventListener('click',finishGreeting);
+// One navigation bar across the profile. It is absent from both focus order and
+// pointer hit-testing at the top, then follows the visitor's scroll distance.
+const mast=$('mast');
+let navFrame=0;
+function updateNav(){
+ navFrame=0;
+ const ratio=Math.max(0,Math.min(1,(scrollY-6)/Math.max(120,innerHeight*.32)));
+ const p=reduced.matches?Number(ratio>0):ratio*ratio*(3-2*ratio);
+ mast.style.setProperty('--reveal',p.toFixed(3));
+ mast.classList.toggle('revealed',p>0);
+ mast.inert=p<.28;
+ if(p>.2&&root.dataset.welcome)finishGreeting();
+}
+function requestNav(){if(!navFrame)navFrame=requestAnimationFrame(updateNav)}
+for(const e of ['pageshow','scroll','resize','hashchange'])window.addEventListener(e,requestNav,{passive:true});
+updateNav();
+
 function showDialog(id){
  const box=$(id);if(!box.open)box.showModal();
  if(id==='panel'){showTrace(latest);refreshModel()}
@@ -419,7 +508,7 @@ function cancel(){
  setPending(false);
 }
 function reset(){
- cancel();voiceCancel();notice();lastSpeech=null;previous=[];latest=null;inspecting=null;thread.replaceChildren();field.value='';resize();toggleChat(false);
+ dismissFlight();cancel();flow.reset();voiceCancel();notice();lastSpeech=null;previous=[];latest=null;inspecting=null;thread.replaceChildren();field.value='';resize();toggleChat(false);
  for(const id of ['traceQ','pieces','citations','prob','stepLabel','tokenHint','measures'])$(id).replaceChildren();
  $('reader').textContent='New conversation';
 }
@@ -455,27 +544,89 @@ function addTools(answer,text,t,status){
  }
  answer.append(controls);
 }
+// Map the hero and composer to their chat positions, without delaying fetch.
+let dismissFlight=()=>{};
+function beforeChat(){
+ dismissFlight();
+ if(sky.classList.contains('chatting')||reduced.matches||!Element.prototype.animate||scrollY>innerHeight*.45)return;
+ const intro=select('.intro');
+ const rect=intro.getBoundingClientRect();
+ const orb=$('orb').getBoundingClientRect(),form=$('questionForm').getBoundingClientRect();
+ intro.classList.add('departing');intro.inert=true;
+ Object.assign(intro.style,{left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px'});
+ return {intro,orb,form};
+}
+function beginChat(from,user,answer){
+ if(reduced.matches||!Element.prototype.animate)return;
+ const motion=[];
+ const run=(node,frames,duration,delay=0)=>{
+  const animation=node.animate(frames,{duration,delay,easing:'cubic-bezier(.22,.74,.18,1)',fill:'both'});
+  motion.push(animation);return animation;
+ };
+ run(user,[{opacity:.15,transform:'translateY(14px)'},{opacity:1,transform:'none'}],340,from?95:0);
+ run(answer,[{opacity:.22,transform:'translateY(6px)'},{opacity:1,transform:'none'}],330,from?180:0);
+ run($('flow'),[{opacity:.36,transform:'translate3d(20px,12px,0) scale(.978)'},{opacity:1,transform:'none'}],470);
+ if(!from){
+  const done=()=>motion.forEach(m=>m.cancel());dismissFlight=done;
+  motion.at(-1).onfinish=done;return;
+ }
+ const {orb,form,intro}=from;
+ const target=select('.chat-title .pearl'),to=target.getBoundingClientRect();
+ const offset=(start,end)=>[end.left+end.width/2-start.left-start.width/2,end.top+end.height/2-start.top-start.height/2];
+ const [ox,oy]=offset(orb,to),[dx,dy]=offset($('questionForm').getBoundingClientRect(),form);
+ const scale=form.width/$('questionForm').getBoundingClientRect().width;
+ const base='translate3d(0,0,0) scale(1)';
+ run(select('.greeting'),[{opacity:1,transform:base},{opacity:0,transform:'translateY(-16px) scale(.975)'}],180);
+ run($('questionForm'),[{transform:'translate3d('+dx+'px,'+dy+'px,0) scaleX('+scale+')'},{transform:base}],580);
+ run(target,[{opacity:0},{opacity:1}],220,385);
+ const fly=run($('orb'),[
+  {transform:base,opacity:1},
+  {transform:'translate3d('+ox*.46+'px,'+(oy*.58-28)+'px,0) scale(.4) rotate(-17deg)',opacity:.91,offset:.46},
+  {transform:'translate3d('+ox+'px,'+oy+'px,0) scale('+(to.width/orb.width)+') rotate(-30deg)',opacity:0}
+ ],650);
+ const done=()=>{
+  fly.onfinish=null;
+  intro.classList.remove('departing');intro.inert=false;
+  for(const key of ['left','top','width','height'])intro.style.removeProperty(key);
+  motion.forEach(m=>m.cancel());dismissFlight=()=>{};
+ };
+ dismissFlight=done;fly.onfinish=done;
+}
+
 async function ask(question){
  if(!question||active||voiceBusy())return;
- closeDialogs();notice();$('voiceNotice').hidden=true;
+ finishGreeting();closeDialogs();notice();$('voiceNotice').hidden=true;
  if(location.hash&&location.hash!=='#home')history.replaceState(null,'',location.pathname+location.search+'#home');
+ const start=performance.now(),turn={controller:new AbortController(),stopped:false};
+ const request=fetch(API+'ask',{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,previous:previous.slice(-2)}),signal:turn.controller.signal});
+ const from=beforeChat();
  toggleChat(true);
  window.scrollTo({top:0,behavior:'instant'});
  field.value='';resize();field.blur();
- const turn={controller:new AbortController(),stopped:false};
- const trace={question,steps:[],sources:[],tokens:[],asr:lastSpeech};
+ const trace={question,steps:[],sources:[],tokens:[],asr:lastSpeech,zh:/[\u3400-\u9fff]/.test(question)};
  lastSpeech=null;latest=null;
- active=turn;setPending(true);
- const user=el('p','user',question),answer=el('article','answer'),head=el('div','head','DR-42'),body=el('p','text waiting','Reading the public profile…'),refs=el('ol');
+ active=turn;setPending(true);flow.start(trace);
+ const user=el('p','user',question),answer=el('article','answer'),head=el('div','head','DR-42'),body=el('p','text waiting',trace.zh?'正在检索公开资料…':'Finding relevant sources…'),refs=el('ol');
  head.prepend(el('span','pearl'));answer.append(head,body,refs);thread.append(user,answer);
  while(thread.children.length>24){thread.firstChild.remove();thread.firstChild.remove()}
  tail();$('reader').textContent='DR-42 is preparing an answer.';
- const start=performance.now();
+ beginChat(from,user,answer);
+ let paintedText=0;
  let text='',mode='',status='',done=false,code=0,paint=0;
  const watch=setTimeout(()=>turn.controller.abort(),36000);
  const connect=setTimeout(()=>turn.controller.abort(),9000);
  const updateTrace=()=>{
-  if(mode==='live'&&inspectionIsCurrent()&&!paint)paint=requestAnimationFrame(()=>{paint=0;if(mode==='live'&&inspectionIsCurrent())showTrace(trace)});
+  if(mode==='live'&&!paint)paint=requestAnimationFrame(()=>{
+   paint=0;
+   if(active!==turn||mode!=='live')return;
+   if(paintedText<text.length){
+    const follow=thread.scrollHeight-thread.scrollTop-thread.clientHeight<70;
+    if(!paintedText){body.className='text writing';body.textContent=''}
+    body.append(document.createTextNode(text.slice(paintedText)));paintedText=text.length;
+    if(follow)tail();
+   }
+   flow.update(trace);if(inspectionIsCurrent())showTrace(trace);
+  });
  };
  function inspectionIsCurrent(){return panel.open&&(!inspecting||inspecting===trace)}
  function receive(packet){
@@ -485,7 +636,8 @@ async function ask(question){
    mode=packet.mode;trace.sources=packet.sources||[];
    if(mode==='live'){
     trace.model=packet.model;trace.device=packet.device;trace.quant=packet.quant;latest=trace;
-    body.textContent='Generating an answer…';
+    trace.review=packet.review;
+    body.textContent=trace.zh?'正在处理输入…':'Processing the prompt…';
    }
   }
   if(packet.mode==='verified'){
@@ -493,20 +645,25 @@ async function ask(question){
    if(panel.open&&inspecting===trace)showTrace(null);
    return;
   }
-  if(packet.tokens){trace.tokens=packet.tokens;trace.input=packet.input}
+  if(packet.tokens){
+   trace.tokens=packet.tokens;trace.input=packet.input;trace.width=packet.width;trace.vectors=packet.vectors;
+  }
+  if(packet.prefill)trace.prefill=packet.prefill;
+  if(packet.draft){
+   if(!trace.draft&&!text)body.textContent=trace.zh?'正在生成回答，核对资料后显示…':'Generating and checking the answer…';
+   trace.draft=packet.draft;
+  }
+  if(packet.rate)trace.rate=packet.rate;
   if(packet.delta){
-   const follow=thread.scrollHeight-thread.scrollTop-thread.clientHeight<70;
-   if(!text){trace.first=performance.now()-start;body.className='text writing';body.textContent=''}
+   if(!text)trace.first=performance.now()-start;
    text+=packet.delta;
-   body.append(document.createTextNode(packet.delta));
-   if(packet.top?.length)trace.steps.push({token:packet.delta,top:packet.top});
-   if(follow)tail();
+   if(packet.top?.length)trace.steps.push({token:packet.delta,top:packet.top,n:packet.n,id:packet.id});
   }
   if(packet.done){done=true;trace.stats=packet.stats}
   updateTrace();
  }
  try{
-  const r=await fetch(API+'ask',{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,previous:previous.slice(-2)}),signal:turn.controller.signal});
+  const r=await request;
   clearTimeout(connect);
   code=r.status;
   if(!r.ok)throw Error('request');
@@ -522,6 +679,8 @@ async function ask(question){
     const rows=pending.split('\n');pending=rows.pop();
     for(const row of rows)if(row.trim())receive(JSON.parse(row));
    }
+   pending+=decoder.decode();
+   if(pending.trim())receive(JSON.parse(pending));
    if(!done||!text)throw Error('incomplete');
   }
   status=mode==='live'?(trace.stats.stop==='length'?'Output limit reached':trace.device+' · '+labelMs(trace.first)+' to first text'):mode==='verified'?'Profile extract':'Profile guide';
@@ -542,6 +701,9 @@ async function ask(question){
    for(const id of trace.sources){const li=el('li');li.append(sourceLink(id));refs.append(li)}
    addTools(answer,text,mode==='live'&&trace.first?trace:null,status);
    if(!turn.stopped&&mode!=='guide')previous=[...previous.slice(-1),question];
+   cancelAnimationFrame(paint);
+   if(!text||!trace.first)latest=null;
+   flow.finish(trace,turn.stopped?'stopped':!done&&trace.first?'interrupted':mode,status);
    active=null;setPending(false);
    if(follow)tail();$('reader').textContent=text;
    if(panel.open&&inspecting===trace)showTrace(latest);
@@ -555,10 +717,10 @@ $('questionForm').onsubmit=e=>{
  ask(q);
 };
 all('[data-ask]').forEach(button=>button.onclick=()=>{
- const q=button.dataset.ask,preview=panel.contains(button);
+ const q=button.dataset.ask;
  closeDialogs();
  if(active||voiceBusy())reset();
- if(q){ask(q);if(preview&&innerWidth>=1050)showDialog('panel')}
+ if(q)ask(q);
  else{window.scrollTo({top:0,behavior:'instant'});field.focus({preventScroll:true})}
 });
 // Defer all media in the academic archive until the visitor approaches it.
@@ -593,6 +755,303 @@ if('IntersectionObserver' in window){
 }else all('[data-src]').forEach(hydrate);
 if(location.hash==='#system')showDialog('panel');
 
+// Public, measured inference events. The moving layer diagram explains topology,
+// never a claim about a particular activation or the current layer in execution.
+const flow=(()=>{
+ const box=$('flow'),body=$('flowBody'),chips=$('chips'),network=$('network'),vector=$('vector');
+ const preview=$('choices'),replay=select('.replay'),scrub=$('scrub'),more=$('moreTrace'),fold=$('foldTrace');
+ const workspace=select('.workspace'),explain=$('explain');
+ const set=(id,value)=>{const node=$(id);if(node.textContent!==value)node.textContent=value};
+ const safeToken=word=>word.replaceAll(' ','␣').replaceAll('\n','↵').replaceAll('\t','⇥');
+ const bytes=text=>[...new TextEncoder().encode(text)].map(x=>x.toString(16).padStart(2,'0').toUpperCase());
+ const pct=p=>p&&p<.001?'<0.1%':(100*p).toFixed(1)+'%';
+ let now=null,tokenIndex=0,lastTokens,explanation,playing=0,painted=-1,mode='',paused=false;
+ let bars=[],slots=[];
+ const lang=(en,zh)=>now?.zh?zh:en;
+ function createMap(){
+  const ns='http://www.w3.org/2000/svg';
+  function svg(tag,attributes,parent){
+   const e=document.createElementNS(ns,tag);
+   for(const [k,v] of Object.entries(attributes))e.setAttribute(k,v);
+   parent.append(e);return e;
+  }
+  const scene=svg('svg',{viewBox:'0 0 420 110','preserveAspectRatio':'none','aria-hidden':'true'},network);
+  for(let i=0;i<9;i++){
+   const y=13+i*10.5,end=34+i*5.25;
+   const route='M 6 '+y+' C 41 '+y+' 42 '+end+' 86 '+end+' S 262 '+end+' 330 '+end+' C 356 '+end+' 375 '+(55+(i-4)*9)+' 411 55';
+   svg('path',{d:route,class:'circuit'},scene);
+   svg('path',{d:route,class:'spark',pathLength:100,style:'--d:'+(-i*.183)+'s'},scene);
+   svg('circle',{cx:6,cy:y,r:1.75,class:'port'},scene);
+  }
+  // Eight groups of three linear-attention blocks and a full-attention block.
+  for(let i=0;i<32;i++){
+   const x=58+i*8.6+Math.floor(i/4)*4;
+   const h=46+Math.sin(i/31*Math.PI)*29;
+   const shape='M'+x+' '+(55-h/2+8)+' l12 -16 v'+h+' l-12 16 Z';
+   const group=svg('g',{class:'layer'+(i%4===3?' full':'')},scene);
+   svg('path',{d:shape,class:'pane'},group);
+   svg('path',{d:shape,class:'pulse',style:'--d:'+(-2.2+i*.064)+'s'},group);
+  }
+  svg('circle',{cx:411,cy:55,r:7,class:'node-halo'},scene);
+  svg('circle',{cx:411,cy:55,r:3,class:'node-end'},scene);
+ }
+ function prepareQuestion(t){
+  const values=bytes(t.question);
+  chips.classList.add('byte-preview');
+  set('inputMeta',values.length+' UTF-8 bytes');
+  chips.replaceChildren(...values.slice(0,20).map((b,i)=>{
+   const tag=el('span','byte',b);tag.style.setProperty('--delay',i*25+'ms');return tag;
+  }));
+  set('vectorMeta','Awaiting token IDs');
+  vector.className='pending';
+  vector.setAttribute('aria-label','Waiting for input embeddings');
+  bars=Array.from({length:32},(_,i)=>{
+   const bar=el('i');bar.style.setProperty('--delay',(-1.6+i*.044)+'s');return bar;
+  });
+  vector.replaceChildren(...bars);
+  if(!network.firstChild)createMap();
+  network.className='idle';
+  network.setAttribute('aria-label','Preparing the model diagram');
+  set('modelMeta','Prompt assembly');
+  set('mapLabel','Question + profile context');
+  set('prefillText','');
+  $('progressBar').style.width='0%';
+ }
+ function chooseToken(index){
+  if(!now?.tokens[index])return;
+  tokenIndex=index;
+  [...chips.children].forEach((el,i)=>el.setAttribute('aria-pressed',String(i===index)));
+  const [id,word]=now.tokens[index],row=now.vectors?.[id];
+  const shown=word.trim().slice(0,14)||safeToken(word);
+  if(!row){
+   vector.className='unavailable';vector.setAttribute('aria-label','No vector preview');
+   set('vectorMeta','No preview for ID '+id);return;
+  }
+  vector.className='ready';
+  set('vectorMeta',shown+' · '+row.length+' of '+now.width.toLocaleString('en-US'));
+  vector.setAttribute('aria-label','First '+row.length+' embedding values for token '+id+'. Positive values point up, negative values point down.');
+  const largest=Math.max(.001,...row.map(Math.abs));
+  bars.forEach((bar,i)=>{
+   const value=row[i]||0,extent=Math.abs(value)/largest;
+   bar.classList.toggle('negative',value<0);
+   bar.style.setProperty('--extent',Math.max(.055,extent));
+   bar.style.setProperty('--alpha',(.46+extent*.54).toFixed(2));
+   bar.title='E['+id+', '+i+'] = '+value.toFixed(5);
+  });
+ }
+ function renderInput(t){
+  if(lastTokens===t.tokens)return;
+  if(!t.tokens.length){
+   if(t.input===null||t.stats){
+    lastTokens=t.tokens;
+    set('vectorMeta','Preview unavailable');
+    vector.className='unavailable';vector.setAttribute('aria-label','No vector preview');
+   }
+   return;
+  }
+  lastTokens=t.tokens;chips.classList.remove('byte-preview');
+  const list=t.tokens.slice(0,16);
+  set('inputMeta',(t.input>list.length?'16 of ':'')+t.input+' tokens');
+  chips.replaceChildren(...list.map(([id,text],i)=>{
+   const chip=el('button','piece');chip.type='button';
+   chip.style.setProperty('--delay',i*30+'ms');
+   chip.title='ID '+id+' · '+(list[i][2]||bytes(text).join(' '));
+   chip.append(el('span','',safeToken(text)),el('small','',String(id)));
+   chip.onclick=()=>{
+    chooseToken(i);
+    chip.scrollIntoView({behavior:reduced.matches?'instant':'smooth',inline:'nearest',block:'nearest'});
+   };
+   return chip;
+  }));
+  chips.scrollLeft=0;chooseToken(0);
+ }
+ function drawStep(index){
+  if(!now||!now.steps[index]||index===painted)return;
+  painted=index;
+  const step=now.steps[index];
+  if(!slots.length){
+   preview.replaceChildren();preview.className='ranked';
+   slots=Array.from({length:4},()=>{
+    const row=el('div','candidate'),word=el('span'),bar=el('i'),prob=el('span');
+    row.append(word,bar,prob);preview.append(row);return {row,word,bar,prob};
+   });
+  }
+  for(const [i,{row,word,bar,prob}] of slots.entries()){
+   const value=step.top[i];row.hidden=!value;
+   if(!value)continue;
+   const [piece,p,id]=value;
+   const selected=id!=null&&step.id!=null?id===step.id:step.token===piece;
+   row.classList.toggle('chosen',selected);
+   word.textContent=safeToken(piece);word.title=piece+(id!=null?' · ID '+id:'');
+   bar.style.setProperty('--chance',p);prob.textContent=pct(p);
+  }
+  set('stepMeta','#'+(step.n||index+1)+' → '+safeToken(step.token));
+  scrub.value=index+1;set('replayCount',(index+1)+' / '+now.steps.length);
+  scrub.setAttribute('aria-valuetext','Step '+(index+1)+' · '+step.token);
+  scrub.style.setProperty('--fraction',(100*index/Math.max(1,now.steps.length-1))+'%');
+ }
+ function waiting(message){
+  if(preview.dataset.description===message)return;
+  preview.className='sampling-wait';preview.dataset.description=message;
+  const dots=el('span','pending-wave');
+  for(let i=0;i<15;i++){
+   const pip=el('i');pip.style.setProperty('--delay',i*-.082+'s');dots.append(pip);
+  }
+  preview.replaceChildren(dots,el('span','',message));
+ }
+ function showPhase(name,label){
+  if(mode===name)return;
+  mode=name;box.dataset.phase=name;set('phase',label);
+ }
+ function update(t){
+  if(now!==t)return;
+  const p=t.prefill,s=t.stats||{},hasModel=t.model==='Qwen3.5-4B';
+  if(t.model&&network.className==='idle'){
+   set('runtimeModel',t.model+' · '+t.device);
+   set('modelMeta',hasModel?'32 layers':'Model pass');
+   network.className=hasModel?'mapped':'unknown';
+   network.setAttribute('aria-label',hasModel?'Model diagram. Eight groups of three Gated DeltaNet layers and one full attention layer.':'Model diagram unavailable');
+   set('mapLabel',hasModel?'24 DeltaNet · 8 attention':'Transformer');
+   if(!t.draft&&!t.steps.length&&!p)showPhase('context','Tokenizing');
+  }
+  renderInput(t);
+  if(t.tokens.length&&!t.draft&&!t.steps.length&&!p&&!s.prompt)showPhase('prompt','Preparing');
+  const total=s.prompt||p?.total;
+  if(total){
+   const done=t.draft||t.steps.length||t.stats?total:Math.min(total,(p?.processed||0)+(p?.cache||0));
+   $('progressBar').style.width=100*done/total+'%';
+   set('prefillText',s.prefill?'Prefill '+labelMs(s.prefill):done+' / '+total+' tokens');
+   if(!t.draft&&!t.steps.length)showPhase('prefill','Prefill');
+  }
+  if(t.steps.length){
+   showPhase('decode','Decoding');drawStep(t.steps.length-1);
+  }else if(t.draft){
+   showPhase('review','Verifying');
+   set('stepMeta',t.draft+' generated');
+   waiting(lang('Checking the draft against the profile','核对资料后显示回答'));
+  }else if(p){
+   waiting(lang('Processing the prompt','正在处理提示词'));
+  }else if(t.sources.length){
+   waiting(lang('Adding public profile context','正在加入公开资料'));
+  }
+  const rate=s.rate||t.rate;
+  const references=t.sources.length;
+  set('throughput',rate?rate.toFixed(1)+' tok/s':references?references+' source'+(references===1?'':'s'):t.asr?'Voice · '+labelMs(t.asr):'Text input');
+ }
+ function halt(){
+  clearInterval(playing);playing=0;box.classList.remove('playing');
+  const button=$('playback');
+  button.replaceChildren(icon('replay'));button.title='Replay generation';button.setAttribute('aria-label',button.title);
+ }
+ $('playback').onclick=()=>{
+  if(playing){halt();return}
+  if(!now?.steps.length)return;
+  let i=painted;if(i>=now.steps.length-1||!paused)i=0;
+  paused=false;drawStep(i);
+  box.classList.add('playing');
+  const button=$('playback');
+  button.replaceChildren(icon('pause'));button.title='Pause replay';button.setAttribute('aria-label',button.title);
+  playing=setInterval(()=>{
+   if(!now||i>=now.steps.length-1){halt();return}
+   drawStep(++i);
+  },195);
+ };
+ $('playback').addEventListener('click',()=>{if(!playing)paused=true});
+ scrub.oninput=()=>{halt();paused=true;drawStep(Number(scrub.value)-1)};
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)halt()});
+ function closeExplanation(focus=false){
+  explain.hidden=true;body.inert=false;
+  if(focus)explanation?.focus({preventScroll:true});
+  explanation=null;
+ }
+ function compact(collapsed){
+  closeExplanation();if(playing)halt();
+  body.hidden=collapsed;box.classList.toggle('folded',collapsed);
+  workspace.classList.toggle('compact',collapsed);
+  fold.setAttribute('aria-expanded',String(!collapsed));
+  fold.title=collapsed?'Expand visualization':'Collapse visualization';fold.setAttribute('aria-label',fold.title);
+ }
+ fold.onclick=()=>compact(!body.hidden);
+ more.onclick=()=>{halt();closeExplanation();showDialog('panel')};
+ function reset(){
+  halt();compact(false);box.hidden=true;now=null;lastTokens=null;mode='';paused=false;
+  chips.replaceChildren();vector.replaceChildren();preview.replaceChildren();slots=[];bars=[];painted=-1;
+  $('explainDetail').replaceChildren();$('explainText').textContent='';
+  set('stepMeta','');set('vectorMeta','');set('replayCount','');
+  scrub.setAttribute('aria-valuetext','No generation');
+  delete preview.dataset.description;
+ }
+ function start(t){
+  reset();now=t;tokenIndex=0;box.hidden=false;replay.hidden=true;fold.hidden=false;
+  prepareQuestion(t);
+  set('runtimeModel','DR-42');set('stepMeta','');set('throughput',t.asr?'Voice · '+labelMs(t.asr):'Text input');
+  showPhase('start','Preparing');waiting(lang('Waiting for the model','等待模型响应'));
+ }
+ function finish(t,state,status){
+  if(now!==t)return;
+  if(state==='live'||state==='interrupted'){
+   update(t);
+   if(t.steps.length){
+    scrub.max=t.steps.length;replay.hidden=t.steps.length<2;
+    // Leave a real word visible instead of ending every replay preview on punctuation.
+    let sample=t.steps.length-1,lowest=Infinity;
+    t.steps.forEach((s,i)=>{
+     if(/[\p{L}\p{N}]/u.test(s.token)&&s.top[0][1]<lowest){sample=i;lowest=s.top[0][1]}
+    });
+    painted=-1;drawStep(sample);
+   }else waiting(lang('No candidate data','没有候选词数据'));
+   showPhase('done',state==='interrupted'?'Interrupted':'Complete');
+  }else{
+   const paused=state==='stopped';
+   showPhase('static',paused?'Stopped':state==='guide'?'Profile guide':'Profile extract');
+   compact(true);fold.hidden=true;now=null;lastTokens=null;
+  }
+ }
+ // Stage explanations use this request's values, with the visitor's language.
+ function explainStage(button){
+  if(!now)return;
+  const t=now,[id,word,hex]=t.tokens[tokenIndex]||[],vec=t.vectors?.[id];
+  const prompt=t.stats?.prompt||t.prefill?.total;
+  const count=t.steps[painted];
+  const detail=$('explainDetail');
+  detail.replaceChildren();
+  const line=text=>detail.append(el('div','',text));
+  if(button.dataset.step==='tokens'){
+   set('explainTitle',lang('From bytes to token IDs','从字节到 token ID'));
+   set('explainText',lang('A byte-level tokenizer groups common byte sequences into vocabulary entries. Each entry has an integer ID. Select a piece in the strip to inspect its bytes and vector.','分词器把常见的字节序列合成词表中的片段，每个片段有一个整数 ID。点选不同片段，可以查看对应的字节和向量。'));
+   line(id==null?'UTF-8 · '+bytes(t.question).slice(0,20).join(' '):JSON.stringify(word)+' → '+(hex||bytes(word).join(' '))+' → ID '+id);
+   if(t.input)line(lang('Question only','仅问题')+' · '+t.input+' tokens');
+  }else if(button.dataset.step==='embedding'){
+   set('explainTitle',lang('Looking up a vector','查找输入向量'));
+   set('explainText',lang('The token ID selects a row in the model’s learned embedding table. The chart shows its first 32 components, rounded from the quantized weights. Cyan bars are positive and purple bars are negative. Each row is scaled to its largest visible magnitude.','模型用 token ID 查询嵌入矩阵的一行。这里展示量化权重解码后的前 32 个值，青色为正，紫色为负。每行按可见分量的最大绝对值缩放。'));
+   if(vec){
+    line('E['+id+'] ∈ ℝ²⁵⁶⁰');
+    line('['+vec.slice(0,5).map(v=>v.toFixed(5)).join(', ')+', …]');
+   }else line(lang('Waiting for a matching embedding row.','等待对应的嵌入向量。'));
+  }else if(button.dataset.step==='layers'){
+   set('explainTitle',lang('Processing the prompt','处理完整提示词'));
+   set('explainText',lang('During prefill the model reads the question, selected notes and instructions together. Each group in this diagram has three Gated DeltaNet layers and one full attention layer. Decoding reuses recurrent state and cached keys and values. The moving light illustrates the architecture.','预填充阶段会一起处理问题、检索资料和指令。图中每组有三层 Gated DeltaNet 和一层全注意力。解码会复用递归状态和键值缓存。流动光线是结构示意。'));
+   if(t.model==='Qwen3.5-4B')line('8 × (3 + 1) = 32 · softmax(QKᵀ / √d + mask) V');
+   if(prompt)line(lang('Full prompt','完整提示词')+' · '+prompt+' tokens');
+   if(t.sources.length)line(t.sources.map(k=>docs[k]?.title).filter(Boolean).join(' · '));
+  }else{
+   set('explainTitle',lang('Choosing what comes next','如何选出下一个 token'));
+   set('explainText',lang('The output head scores possible continuations. Softmax turns the scores into probabilities. The selected token joins the context for the next step. When decoding finishes, the slider highlights a step with a relatively low top probability. Replay to follow each choice.','输出层给候选词元打分，softmax 将分数转换为概率。选出的片段加入上下文，用于预测下一步。完成后，滑块会定位到一个首选项概率相对低的步骤。点回放可以逐步查看。'));
+   line('p(xₜ | x₁ … xₜ₋₁) = softmax(logits)');
+   if(count)line('#'+(count.n||painted+1)+' → '+JSON.stringify(count.token)+(count.id!=null?' · ID '+count.id:''));
+  }
+  explanation=button;
+  explain.hidden=false;
+  $('explainClose').focus({preventScroll:true});body.inert=true;
+ }
+ explain.setAttribute('role','dialog');explain.setAttribute('aria-labelledby','explainTitle');
+ all('.how').forEach(button=>button.onclick=()=>explainStage(button));
+ $('explainClose').onclick=()=>closeExplanation(true);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!explain.hidden)closeExplanation(true)});
+ document.addEventListener('pointerdown',e=>{if(!explain.hidden&&!explain.contains(e.target))closeExplanation()});
+ return {start,update,finish,reset};
+})();
+
 // Load microphone code only on an explicit gesture. Raw mono PCM, no codecs or trackers.
 let recording=null;
 function voiceBusy(){return !!recording}
@@ -623,7 +1082,7 @@ function voiceCancel(){
  if(v){recording=null;v.cancel.abort();releaseMic(v)}
  $('recording').hidden=true;$('finish').hidden=true;$('finish').disabled=false;
  field.hidden=false;$('send').hidden=$('speak').hidden=!!active;
- all('.examples button').forEach(b=>b.disabled=false);promptBox.hidden=true;
+ promptBox.hidden=true;
 }
 window.addEventListener('pagehide',voiceCancel);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&recording&&!recording.uploading)voiceCancel()});
@@ -651,7 +1110,7 @@ $('record').onclick=async()=>{
  notice();promptBox.hidden=true;field.hidden=true;$('send').hidden=$('speak').hidden=true;
  $('recording').hidden=false;$('finish').hidden=false;$('finish').disabled=true;
  $('clock').textContent='0:00';$('listening').textContent='Allow microphone';
- all('.examples button').forEach(b=>b.disabled=true);
+
  $('level').getContext('2d').clearRect(0,0,360,48);
  const v=recording={used:0,history:[],cancel:new AbortController()};
  try{
@@ -713,120 +1172,247 @@ async function finishRecording(){
 }
 $('finish').onclick=finishRecording;
 
-// The point field is rasterized to one small bitmap per frame. OffscreenCanvas
-// keeps all the trigonometry and pixel writes off the input thread when available.
+// Draw the landscape once. Rotating the orb never repaints the horizon.
+(()=>{
+ const svg='http://www.w3.org/2000/svg',skyline=$('terrain');
+ const make=(tag,attrs,parent)=>{
+  const node=document.createElementNS(svg,tag);
+  for(const [key,val] of Object.entries(attrs))node.setAttribute(key,val);
+  parent.append(node);return node;
+ };
+ const {sin,cos,exp,round}=Math;
+ let seed=92;
+ const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+ const stars=make('svg',{viewBox:'0 0 1600 900',preserveAspectRatio:'none',class:'starlight','aria-hidden':'true'},skyline);
+ let specks='';
+ for(let i=0;i<125;i++){
+  const x=round(random()*1600),y=round(random()*740);
+  if(x>500&&x<1100&&y>95)continue;
+  specks+='M'+x+' '+y+'h'+(.1+random()).toFixed(1);
+ }
+ make('path',{d:specks},stars);
+ for(let i=0;i<10;i++)make('circle',{cx:round(random()*1600),cy:round(random()*680),r:1.35},stars);
+ const bump=(u,m,s)=>exp(-((u-m)**2)/(s*s));
+ function profile(u,z,near){
+  if(near){
+   return 276+199*z+48*cos(6.6*u-3.35+z*2)
+    -(143+32*sin(z*5))*bump(u,.085-.14*z,.155+.04*z)
+    -(122+14*cos(z*4))*bump(u,.94+.15*z,.21)
+    +23*sin(13*u+5*z)+8*sin(19*u-5*z);
+  }
+  return 236+120*z-155*bump(u,.07+.21*z,.126+.07*z)
+   -144*bump(u,.915-.148*z,.146+.05*z)
+   +17*cos(14*u-6*z)+23*sin(9*u+5*z)+14*sin(23*u+4*z);
+ }
+ function sheet(near){
+  const scene=make('svg',{class:near?'ridge near':'ridge far',viewBox:'0 0 1600 400',preserveAspectRatio:'none'},skyline);
+  const defs=make('defs',{},scene);
+  const gradient=make('linearGradient',{id:near?'near-ink':'far-ink',x1:'0%',x2:'100%',y1:'0%',y2:'0%'},defs);
+  for(const [i,tone] of ['a','b','c','d','e'].entries()){
+   make('stop',{offset:(i*25)+'%','stop-color':'var(--ridge-'+tone+')'},gradient);
+  }
+  const lines=near?36:31,band=make('g',{stroke:'url(#'+gradient.id+')',fill:'none'},scene);
+  for(let i=0;i<lines;i++){
+   const z=i/(lines-1);
+   // Smooth uniform quadratic splines. Increase spacing in the foreground.
+   let x=-64,y=round(profile(x/1600,z,near)),path='M'+x+' '+y;
+   for(let j=0;j<=27;j++){
+    const xx=j*64,yy=round(profile(xx/1600,z,near));
+    path+='Q'+x+' '+y+' '+((xx+x)/2)+' '+((yy+y)/2);x=xx;y=yy;
+   }
+   make('path',{d:path,'stroke-opacity':(.22+.64*(1-z)**2).toFixed(2)},band);
+  }
+ }
+ sheet(false);sheet(true);
+})();
+
+// The field is real 3D geometry. Build a reusable mesh once and project it only
+// when rotation, sound, size or palette actually changes. No idle render loop.
 (()=>{
  const shell=document.getElementById('orb'),canvas=document.getElementById('field');
- function makeField(canvas,ready){
+ function makeField(canvas){
   const ctx=canvas.getContext('2d',{alpha:true});
   if(!ctx)return ()=>{};
-  const {sin,cos,PI,min,max,round}=Math;
-  const points=[],dust=[];
-  let seed=42,phase=.5,last=0,frame,first=true,buffer,pixels,n,raf=0,delay=48;
+  const {sin,cos,PI,min,max}=Math;
+  const mesh=new Float32Array((98*107+22*134+1200)*8);
+  let seed=42,j=0;
   const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
-  for(let j=0;j<98;j++){
-   const v=PI*2*j/98;
+  // xyz, intensity, three microphone displacement terms and depth shading.
+  function point(x,y,z,light,dx,dy,dz,shade){
+   mesh[j++]=x;mesh[j++]=y;mesh[j++]=z;mesh[j++]=light;
+   mesh[j++]=dx;mesh[j++]=dy;mesh[j++]=dz;mesh[j++]=shade;
+  }
+  const t=.81,bend=.39*sin(t*.65),tilt=.18*sin(t*.4)+.065;
+  for(let m=0;m<98;m++){
+   const v=PI*2*m/98;
    for(let i=0;i<107;i++){
-    const u=PI*((i+rnd()*.16)/107-.5),r=cos(u);
-    points.push([sin(u),r*cos(v),r*sin(v),.32+.68*rnd(),v]);
+    const u=PI*((i+rnd()*.16)/107-.5),x=sin(u),y=cos(u)*cos(v),z=cos(u)*sin(v);
+    const p=sin(3.8*x+1.9*y+1.4*z+t*.75),q=cos(2.6*x-3.1*y+z*2-t*.66);
+    const r=1+.04*p+.036*q+.025*sin(5*y-4*x+z+t*.76);
+    const X=x*r+.15*z*z*cos(3*y+t*.73)+.048*z*q;
+    const Y=y*r+z*z*(.48*sin(x*3.4+y*3+bend)+.28*q)+.07*z*p;
+    const Z=z*r+.065*sin(3*x+t)*cos(3*y+t*.73);
+    const strength=(.25+.75*(.32+.68*rnd()))*(.81+.36*cos(p*1.7+v*1.7+t*.85));
+    point(X,Y,Z,strength,x*p*.1,y*p*.1,z*p*.1,1);
+   }
+  }
+  for(let m=0;m<22;m++){
+   const v=m/21-.5;
+   for(let i=0;i<134;i++){
+    const x=(i+.35*cos(m*3))/67-1,r=1-x*x;
+    const sine=sin(3.2*x+t*.88+v*1.3);
+    const y=.18*x+r*(.25*sine+v*.41+.14*cos(t+7*v+x*4));
+    const z=r*(.25*cos(3.2*x+t*.88+v*1.3)+.12*sin(5*x-t)+.3*v);
+    point(x*.96,y,z,(.22+.68*r*r)*(.9+.3*cos(m)),0,r*sine*.46,0,0);
    }
   }
   for(let i=0;i<1200;i++){
-   const a=rnd()*PI*2,r=.82+Math.pow(rnd(),2)*.6;
-   dust.push([cos(a)*r,sin(a)*r,rnd(),rnd()*6.28]);
+   const a=rnd()*PI*2,r=.82+rnd()**2*.6,f=rnd(),b=rnd()*6.28;
+   point(cos(a)*r+.052*cos(b+t*.8),sin(a)*r+.06*sin(t+b),rnd()*1.5-.75,(.05+.6*f)*(.55+.45*sin(b+t*1.2)),0,0,0,0);
   }
-  // Bilinear splats in a reusable float buffer preserve subpixel motion.
-  function dot(x,y,light){
-   const u=x|0,v=y|0,f=x-u,g=y-v,i=v*n+u;
-   buffer[i]+=light*(1-f)*(1-g);buffer[i+1]+=light*f*(1-g);
-   buffer[i+n]+=light*(1-f)*g;buffer[i+n+1]+=light*f*g;
+  const cs=cos(tilt),sn=sin(tilt);
+  let pixels,n,buffer;
+  // Sparse splatting avoids scanning the empty space around the sphere.
+  const changed=new Uint32Array(mesh.length/2);
+  let size=0;
+  function add(i,value){
+   if(value<.001)return;
+   if(buffer[i]===0)changed[size++]=i;
+   buffer[i]+=value;
   }
-  function draw(){
-   const {dark,width,energy,still}=frame;
-   const now=performance.now();
+  return ({width,dark,rotation,energy})=>{
    if(width!==n){
     canvas.width=canvas.height=n=width;
     pixels=ctx.createImageData(n,n);buffer=new Float32Array(n*n);
    }
-   if(!still)phase+=min(.13,(now-last)/1000)*(.62+energy*1.6);
-   last=now;buffer.fill(0);
-   const t=phase,C=n*.5,R=n*.296*(1+.02*sin(t*1.6)+.09*energy);
-   const tilt=.18*sin(t*.4)+.065+frame.aim*.18,cs=cos(tilt),sn=sin(tilt),bend=.39*sin(t*.65);
-   const energyScale=R/(dark?42:52);
-   for(let i=0;i<points.length;i++){
-    const a=points[i],x=a[0],y=a[1],z=a[2];
-    const p=sin(3.8*x+1.9*y+1.4*z+t*.75), q=cos(2.6*x-3.1*y+z*2-t*.66);
-    const r=1+(.04+.1*energy)*p+.036*q+.025*sin(5*y-4*x+z+t*.76);
-    const X=x*r+.15*z*z*cos(3*y+t*.73)+.048*z*q;
-    const Y=y*r+z*z*(.48*sin(x*3.4+y*3+bend)+.28*q)+.07*z*p;
-    const strength=(.25+.75*a[3])*(.81+.36*cos(p*1.7+a[4]*1.7+t*.85))*(z<0?.29:1);
-    dot(C+R*(X*cs-Y*sn),C+R*(X*sn+Y*cs),strength*energyScale);
+   const C=n*.5,R=n*.296*(1+.02*sin(t*1.6)+.09*energy),light=R/(dark?42:52);
+   const [u,v,w,h]=rotation;
+   const a=1-2*(v*v+w*w),b=2*(u*v-h*w),c=2*(u*w+h*v);
+   const d=2*(u*v+h*w),e=1-2*(u*u+w*w),f=2*(v*w-h*u);
+   const g=2*(u*w-h*v),k=2*(v*w+h*u),l=1-2*(u*u+v*v);
+   const ax=a*cs+b*sn,ay=b*cs-a*sn,bx=d*cs+e*sn,by=e*cs-d*sn,zx=g*cs+k*sn,zy=k*cs-g*sn;
+   const data=pixels.data;data.fill(0);size=0;
+   for(let j=0;j<mesh.length;j+=8){
+    const x=mesh[j]+energy*mesh[j+4],y=mesh[j+1]+energy*mesh[j+5],z=mesh[j+2]+energy*mesh[j+6];
+    const px=C+R*(ax*x+ay*y+c*z),py=C+R*(bx*x+by*y+f*z);
+    if(px<0||py<0||px>=n-1||py>=n-1)continue;
+    const ink=light*mesh[j+3]*(mesh[j+7]?(.29+.71*min(1,max(0,(zx*x+zy*y+l*z)*8+.5))):1);
+    const m=px|0,o=py|0,A=px-m,B=py-o,i=o*n+m;
+    add(i,ink*(1-A)*(1-B));add(i+1,ink*A*(1-B));add(i+n,ink*(1-A)*B);add(i+n+1,ink*A*B);
    }
-   // A narrow wave crosses the shell. Its amplitude follows the microphone.
-   for(let j=0;j<22;j++){
-    const v=j/21-.5;
-    for(let i=0;i<134;i++){
-     const x=(i+.35*cos(j*3))/67-1,r=1-x*x;
-     const y=.18*x+r*((.25+energy*.46)*sin(3.2*x+t*.88+v*1.3)+v*.41+.14*cos(t+7*v+x*4));
-     dot(C+R*(x*cs-y*sn)*.96,C+R*(x*sn+y*cs),(.22+.68*r*r)*energyScale*(.9+.3*cos(j)));
-    }
-   }
-   for(let i=0;i<dust.length;i++){
-    const a=dust[i];
-    dot(C+R*(a[0]+.052*cos(a[3]+t*.8)),C+R*(a[1]+.06*sin(t+a[3])),energyScale*(.05+.6*a[2])*(.55+.45*sin(a[3]+t*1.2)));
-   }
-   const data=pixels.data;
-   for(let j=0;j<n;j++){
-    for(let i=0;i<n;i++){
-     const k=j*n+i,l=buffer[k],m=k*4;
-     if(l<.013){data[m+3]=0;continue}
-     const b=max(-1,min(1,(i-C+(j-C)*.44)/R));
-     if(dark){
-      const extra=max(0,l-.72)*68;
-      data[m]=97+max(0,b)*158+extra;data[m+1]=146+max(0,-b)*101+max(0,b)*22+extra;
-      data[m+2]=255;data[m+3]=l*250;
-     }else{
-      data[m]=24+max(0,b)*112;data[m+1]=67+max(0,-b)*83;data[m+2]=182;data[m+3]=l*210;
-     }
+   for(let i=0;i<size;i++){
+    const key=changed[i],m=key*4,s=buffer[key];buffer[key]=0;
+    if(s<.013)continue;
+    const b=max(-1,min(1,(key%n-C+((key/n|0)-C)*.44)/R));
+    if(dark){
+     const extra=max(0,s-.72)*68;
+     data[m]=97+max(0,b)*158+extra;data[m+1]=146+max(0,-b)*101+max(0,b)*22+extra;
+     data[m+2]=255;data[m+3]=s*250;
+    }else{
+     data[m]=24+max(0,b)*112;data[m+1]=67+max(0,-b)*83;data[m+2]=182;data[m+3]=s*210;
     }
    }
    ctx.putImageData(pixels,0,0);
-   if(first){first=false;ready()}
-   const work=performance.now()-now;
-   delay=delay*.88+.12*min(160,max(44,work*6));
-   if(!still&&frame.play)raf=setTimeout(draw,max(12,delay-work));
-   else raf=0;
-  }
-  return state=>{
-   frame=state;
-   if(!frame.play){clearTimeout(raf);raf=0;return}
-   if(!raf)draw();
   };
  }
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
  const ready=()=>shell.classList.add('drawn');
- let render,visible=true,aim=0,worker;
- const state=()=>({play:visible&&!document.hidden&&shell.offsetWidth>0,width:Math.max(180,Math.min(542,Math.round(shell.clientWidth*1.65*Math.min(1.6,Math.max(1.35,devicePixelRatio))))),energy:window.drEnergy||0,still:motion.matches||!!navigator.connection?.saveData,dark:document.documentElement.dataset.theme!=='light',aim});
+ let render,visible=true,worker,drag=null,spin=0,rotation=[0,0,0,1],drawRequest=0;
+ const still=()=>motion.matches||!!navigator.connection?.saveData;
+ let prior,scheduled=0,produced=0;
+ function send(){
+  if(!render||!visible||document.hidden||!shell.offsetWidth)return;
+  const wait=(navigator.hardwareConcurrency<=2||still()?42:32)-(performance.now()-produced);
+  if(wait>1){if(!scheduled)scheduled=setTimeout(()=>{scheduled=0;send()},wait);return}
+  const frame=state();
+  if(prior&&prior.width===frame.width&&prior.dark===frame.dark&&prior.rotation===rotation&&prior.energy===frame.energy)return;
+  prior=frame;produced=performance.now();render(frame);
+ }
+ function refresh(){if(!drawRequest)drawRequest=requestAnimationFrame(()=>{drawRequest=0;send()})}
+ // Screen-space angular displacement. A unit quaternion avoids poles and gimbal lock.
+ function turn(dx,dy){
+  const angle=Math.hypot(dx,dy);if(!angle)return;
+  const r=Math.sin(angle/2)/angle,X=-dy*r,Y=dx*r,W=Math.cos(angle/2),[x,y,z,w]=rotation;
+  const next=[W*x+X*w+Y*z,W*y+Y*w-X*z,W*z+X*y-Y*x,W*w-X*x-Y*y],scale=1/Math.hypot(...next);
+  rotation=next.map(v=>v*scale);
+  refresh();
+ }
+ function stopSpin(){cancelAnimationFrame(spin);spin=0}
+ function coast(vx,vy){
+  stopSpin();if(still())return;
+  let at=performance.now();
+  function next(now){
+   const dt=Math.max(0,Math.min(48,now-at));at=now;
+   const friction=Math.exp(-dt/245);
+   turn(vx*dt,vy*dt);vx*=friction;vy*=friction;
+   spin=visible&&!document.hidden&&!still()&&Math.hypot(vx,vy)>.00017?requestAnimationFrame(next):0;
+   if(!spin)refresh();
+  }
+  spin=requestAnimationFrame(next);
+ }
+ function center(){stopSpin();rotation=[0,0,0,1];refresh()}
+ let moved=false;
+ shell.addEventListener('pointerdown',e=>{
+  if(drag||!e.isPrimary||e.button!==0)return;
+  stopSpin();moved=false;
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp,vx:0,vy:0,ratio:Math.PI/shell.clientWidth,distance:0};
+  shell.setPointerCapture(e.pointerId);shell.classList.add('held','touched');refresh();
+ });
+ shell.addEventListener('pointermove',e=>{
+  if(drag?.id!==e.pointerId)return;
+  const x=e.clientX-drag.x,y=e.clientY-drag.y,dt=Math.max(6,e.timeStamp-drag.t);
+  drag.distance+=Math.hypot(x,y);if(drag.distance>3)moved=true;
+  const vx=x*drag.ratio,vy=y*drag.ratio;
+  const speed=v=>Math.max(-.008,Math.min(.008,v/dt));
+  drag.vx=.45*drag.vx+.55*speed(vx);drag.vy=.45*drag.vy+.55*speed(vy);
+  drag.x=e.clientX;drag.y=e.clientY;drag.t=e.timeStamp;
+  turn(vx,vy);
+ });
+ function release(e){
+  if(e.pointerId!==drag?.id)return;
+  const end=drag;drag=null;shell.classList.remove('held');
+  if(shell.hasPointerCapture(e.pointerId))shell.releasePointerCapture(e.pointerId);
+  if(e.type==='pointerup'&&moved&&e.timeStamp-end.t<90)coast(end.vx,end.vy);
+  refresh();
+ }
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])shell.addEventListener(type,release);
+ shell.onclick=e=>{
+  if(e.detail&&moved)return;
+  if(e.detail>1){center();return}
+  turn(still() ? .42 : .085,0);coast(.0026,-.0003);
+ };
+ shell.addEventListener('keydown',e=>{
+  const delta={ArrowLeft:[-.29,0],ArrowRight:[.29,0],ArrowUp:[0,-.29],ArrowDown:[0,.29]}[e.key];
+  if(e.key==='Home'){e.preventDefault();center()}
+  if(delta){e.preventDefault();shell.classList.add('touched');stopSpin();turn(...delta)}
+ });
+ function state(){
+  const energy=still()?0:Math.round((window.drEnergy||0)*25)/25;
+  // Bound pixel traffic in motion. Always return to the higher-density still
+  // image after inertia ends, including on high-DPI phones.
+  const moving=(drag&&moved)||spin;
+  const scale=moving?1.12:Math.min(1.6,Math.max(1.35,devicePixelRatio));
+  const width=Math.max(180,Math.min(moving?392:510,Math.round(shell.clientWidth*1.65*scale)));
+  return {width,energy,dark:document.documentElement.dataset.theme!=='light',rotation};
+ }
  function start(){
   try{
    if(!canvas.transferControlToOffscreen||!window.Worker)throw Error();
-   const code='const make='+makeField.toString()+';let render;onmessage=({data})=>{if(data.canvas)render=make(data.canvas,()=>postMessage(1));else render(data)}';
+   const code='const make='+makeField.toString()+';let draw;onmessage=({data})=>{if(data.canvas)draw=make(data.canvas);else{draw(data);postMessage(1)}}';
    const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
    worker=new Worker(url);URL.revokeObjectURL(url);
    const off=canvas.transferControlToOffscreen();
-   worker.onmessage=ready;worker.postMessage({canvas:off},[off]);render=v=>worker.postMessage(v);
-  }catch{worker?.terminate();render=makeField(canvas,ready)}
-  const send=()=>render(state());
+   let busy=false,pending;
+   worker.onmessage=()=>{ready();busy=false;if(pending){const next=pending;pending=null;render(next)}};
+   worker.postMessage({canvas:off},[off]);
+   render=v=>{if(busy){pending=v;return}busy=true;worker.postMessage(v)};
+  }catch{worker?.terminate();const draw=makeField(canvas);render=v=>{draw(v);ready()}}
+
   document.addEventListener('visibilitychange',send);
   window.addEventListener('resize',send);
   motion.addEventListener('change',send);
   document.addEventListener('dr-paint',send);
   if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;send()}).observe(shell);
-  let move=0;
-  document.getElementById('home').addEventListener('pointermove',ev=>{
-   if(motion.matches||ev.pointerType==='touch'||ev.timeStamp-move<70)return;
-   move=ev.timeStamp;aim=2*ev.clientX/innerWidth-1;send();
-  },{passive:true});
   send();
  }
  if('requestIdleCallback' in window)requestIdleCallback(start,{timeout:350});else setTimeout(start,60);

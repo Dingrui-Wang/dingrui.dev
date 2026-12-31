@@ -4,9 +4,13 @@ My research homepage and a conversational guide to my work in autonomous driving
 
 ## How it works
 
-The page ships as static HTML, CSS and JavaScript. The browser draws the animated point cloud, respects reduced motion and loads research videos as they approach the viewport. The full academic profile is readable without JavaScript. The sun and moon control saves a theme preference. Use `?theme=light` or `?theme=dark` to preview either version.
+Drag the particle sphere to rotate it, or focus it and use the arrow keys. Press Home to reset its orientation. Scroll to reveal the navigation and browse the full academic profile. The profile is also readable without JavaScript.
 
-DR-42 retrieves public profile notes and generates answers on a separate server. Open **Inside DR-42** to see the model and device in use. After a live answer, **View trace** shows input tokens, sources, candidate tokens and measured inference timings. A labeled profile extract remains available when the service is busy or unreachable.
+The page uses static HTML, CSS and JavaScript. The browser builds the landscape from SVG paths and projects a 3D point cloud onto a canvas. The renderer reuses the geometry and stops drawing when idle. The page respects reduced motion and loads research videos as they approach the viewport. The sun and moon control saves a theme preference. Use `?theme=light` or `?theme=dark` to preview either version.
+
+DR-42 retrieves public profile notes and streams answers from a separate server. Some answers appear sentence by sentence while the server checks profile details. A labeled extract is available if the service is busy or unreachable.
+
+During generation, select an input token to inspect its ID and a sample of its embedding. The layer animation illustrates the [model architecture](https://huggingface.co/Qwen/Qwen3.5-4B/blob/main/config.json). The progress, token probabilities and timings come from the running model. Open a stage for an explanation, replay the next-token choices, or use **View trace** for the sources and timing breakdown.
 
 Voice input is optional. Start recording explicitly, then review the transcription before sending your question. The app keeps the conversation in tab memory. Its Privacy panel explains what is sent to the server.
 
