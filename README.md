@@ -10,13 +10,15 @@ Blazy Brain projects three folded ribbons from four dimensions. A worker draws u
 
 ## Research demonstrations
 
-- [Target-Bench](https://target-bench.github.io/) uses the project’s public [Veo video](https://target-bench.github.io/resources/evaluation_pipeline/sample_291_vggt_veo.mp4) and [VGGT reconstruction](https://target-bench.github.io/resources/evaluation_pipeline/sample_291_vggt_veo.glb) for sample 291. The page loads a silent transcode and a 24,000-point subset on demand. A marker follows eight interpolated camera positions in relative coordinates. Playback approximates the timing and does not run inference.
+- [Target-Bench](https://target-bench.github.io/) uses the project’s public [Veo video](https://target-bench.github.io/resources/evaluation_pipeline/sample_291_vggt_veo.mp4) and [VGGT reconstruction](https://target-bench.github.io/resources/evaluation_pipeline/sample_291_vggt_veo.glb) for sample 291. The page loads a silent transcode and a 24,000-point subset on demand. An articulated robot dog follows eight interpolated camera positions in relative coordinates. Playback approximates the timing and does not run inference.
 - [DualAD](https://arxiv.org/abs/2409.18053) illustrates the speed intervention in Eq. 9 with a user-controlled cap and a 10 m/s baseline.
 - [ESP](https://arxiv.org/abs/2405.04100) illustrates one forecast and one agent. The demonstration uses a 2 s clamp and compares the onset of a lane crossing over five seconds following three seconds of history. Both driving scenes use synthetic examples. Drag the 3D scenes or use the arrow keys to change the view.
 
 ## Journey and contact
 
-The quadruped follows the reader through the page margins and section breaks. On compact screens it uses the space in the navigation bar. Reduced motion disables the animation. The seven city buttons and the timeline share a route over a simplified [Natural Earth land map](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/). Nearby pins are offset for legibility.
+Drag the dog along the right edge to scroll. It travels into the Target-Bench reconstruction when the scene comes into view. The progress control remains available there and supports arrow keys, Page Up, Page Down, Home and End. On desktop, hover over the name or theme control to call the dog to the navigation bar when it is on the rail.
+
+The [journey](https://dingrui.dev/#experience) loops through eight stops in seven cities, including two visits to Shanghai. Selecting a timeline entry lights up its location. The map uses a compact land mask derived from [Natural Earth](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/). It pauses offscreen. With reduced motion enabled, the route stays still and research demos wait for playback.
 
 The coffee chat button loads the public Calendly page on demand. Availability, time zones, meeting details and booking confirmation are handled by Calendly.
 
