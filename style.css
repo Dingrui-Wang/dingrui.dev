@@ -652,8 +652,8 @@ footer a{margin-left:auto}
 .experiment{min-width:0;margin:0}
 .viewport{position:relative;background:radial-gradient(ellipse at 60% 55%,#142e4b,#070f22 76%);color:#e8f5ff;border:1px solid #728cba40;border-radius:20px;overflow:hidden;isolation:isolate}
 .viewport canvas{display:block;width:100%;height:auto}
-[data-lab=target] canvas{cursor:grab;touch-action:pan-y}
-[data-lab=target] canvas:active{cursor:grabbing}
+.viewport canvas{cursor:grab;touch-action:pan-y}
+.viewport canvas:active{cursor:grabbing}
 .viewport video{position:absolute;left:3%;top:5%;width:30%;border-radius:8px;border:1px solid #c2daff5c;aspect-ratio:16/9;background:#071328;pointer-events:none}
 .scene-label,.view-reset{position:absolute;font:500 clamp(10px,1vw,12px)/1.4 var(--mono);text-shadow:0 1px 5px #000;top:5%;left:4%;pointer-events:none}
 [data-lab=target] .scene-label{left:auto;right:3%}
@@ -685,3 +685,80 @@ footer a{margin-left:auto}
  .bio-copy .profile-links{font-size:.78rem;gap:8px 11px}
  .bio-copy .profile-links a{gap:4px}
 }
+
+.experiment:not([data-lab=target]) .view-reset{bottom:25%;right:2%;padding:0;font:20px/1 Manrope;width:32px;height:32px}
+
+/* Journey */
+.journey{display:grid;grid-template-columns:1.08fr 1fr;align-items:start;gap:4%;margin-top:42px}
+.atlas{position:sticky;top:max(86px,calc(50svh - 200px));padding-bottom:18px;border:1px solid #759adb38;border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 68% 28%,#142e53,#08142a 82%);color:#eaf4ff}
+.map{position:relative;isolation:isolate}
+.map canvas{display:block;width:100%;height:auto;pointer-events:none}
+.pin{position:absolute;transform:translate(-50%,-50%);background:#0b1c36e8;line-height:1.2;font-size:clamp(11px,1vw,13px);padding:5px 8px;border-radius:7px;letter-spacing:-.02em;color:#dcecff}
+.pin[aria-pressed=true],.pin:hover{color:#031625;background:#7ff6db}
+.destination{padding:0 110px 0 24px;line-height:1.35}
+.destination strong{display:block;font-size:clamp(22px,2.1vw,30px);letter-spacing:-.035em;margin:4px 0}
+#stop-count,#stop-year{display:block;font:500 12px/1.45 var(--mono);letter-spacing:.04em;color:#98c4f7}
+#stop-year{min-height:2.9em}
+.route-controls{position:absolute;right:18px;bottom:32px;display:flex;gap:6px}
+.route-controls button{border:1px solid #91b6eb5c;border-radius:50%;width:36px;height:36px;font-size:19px}
+.route-controls button:hover{background:#a2d8ff26}
+.journey .timeline{position:relative;margin:0}
+.journey .timeline li{display:block;padding:0;border:0;position:relative}
+.journey .timeline li:not(:last-child):before{content:'';position:absolute;left:5px;top:50%;width:1px;height:100%;background:var(--line)}
+.journey .timeline button{position:relative;width:100%;display:grid;grid-template-columns:12px 42px 1fr auto;gap:14px;align-items:center;text-align:left;line-height:1.38;padding:14px 0}
+.journey .timeline button:before{content:'';width:8px;height:8px;border:2px solid var(--muted);background:var(--base);border-radius:50%}
+.journey .timeline button:is([aria-pressed=true],:hover):before{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 5px var(--glass2)}
+.journey .timeline button[aria-pressed=true] b{color:var(--accent)}
+.journey .timeline .logo{width:39px;height:38px;grid-row:auto}
+.journey .timeline .when{align-self:start;grid-column:auto;margin:2px 0 0;font:500 12px var(--mono);color:var(--muted)}
+.journey .sub,.journey .place{display:block;color:var(--secondary);font-size:.84rem;margin-top:3px}
+.journey .place{font-size:.8rem;color:var(--muted)}
+#contact{display:flex;justify-content:space-between;align-items:center;gap:20px}
+#contact p{margin:12px 0 24px;font-size:1rem}
+.book,.by-mail{display:inline-flex;align-items:center;gap:10px;font-size:.95rem;font-weight:650}
+.book{background:var(--button);color:var(--ink);border-radius:42px;padding:12px 21px}
+.book span{font-size:1.25rem;transition:transform .25s}
+.book:hover span{transform:translate(2px,-2px)}
+.by-mail{margin-left:18px;color:var(--accent)}
+#booking{width:min(1060px,96vw);max-width:100vw;height:min(810px,94dvh);max-height:100dvh;overflow:hidden}
+#booking .bar{height:60px;font-size:.88rem}
+#booking iframe{display:block;border:0;width:100%;height:calc(100% - 60px);background:white}
+.coffee{text-align:center;margin-right:8%;color:var(--accent)}
+.coffee svg{width:160px;margin:auto}
+.coffee span{font:500 .84rem var(--mono);color:var(--secondary)}
+.steam path{stroke-dasharray:20 22;animation:steam 3s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:-1s}.steam path:nth-child(3){animation-delay:-1.6s}
+@keyframes steam{from{stroke-dashoffset:20;opacity:0}50%{opacity:1}to{stroke-dashoffset:-22;opacity:0}}
+#rover{position:fixed;left:0;top:0;width:88px;height:auto;pointer-events:none;z-index:6;visibility:hidden}
+@media(min-width:901px){
+ .wrap{width:min(1100px,calc(100% - 164px))}
+ .pub,.pub+.pub{padding-block:52px}
+ .pub:last-child{padding-bottom:52px}
+}
+@media(max-width:900px){
+ .journey{display:block;margin-top:26px}
+ .atlas{position:relative;top:auto;margin:0 auto 20px;max-width:570px}
+ .timeline{max-width:600px;margin:auto!important}
+ .coffee{margin-right:0}
+ .mast .about-model{display:none}
+}
+@media(max-width:650px){
+ .journey .timeline button{gap:9px;grid-template-columns:12px 31px 1fr auto;font-size:.88rem}
+ .journey .timeline .logo{width:30px}
+ .journey .timeline .when{font-size:10px}
+ .journey .sub{font-size:.8rem}
+ .pin{font-size:10px;padding:4px}
+ .destination{padding-left:16px}
+ #contact{display:block;position:relative}
+ #contact h2{font-size:clamp(1.5rem,5.6vw,2rem)}
+ #contact p{font-size:.85rem}
+ .book,.by-mail{font-size:.84rem;gap:5px}
+ .by-mail{margin-left:8px}
+ .book{padding:10px 14px}
+ .coffee{position:absolute;right:0;top:52px}
+ .coffee svg{width:86px}.coffee span{font-size:.64rem}
+ #booking{width:100vw;height:100dvh;border:0;border-radius:0}
+ .mast .reach{display:none}
+}
+@media(max-width:366px){.coffee svg{width:62px}.coffee span{font-size:.55rem}.mast .brand .logo{display:none}}
+@media(prefers-reduced-motion:reduce){.steam path{animation:none}#rover{display:none}}

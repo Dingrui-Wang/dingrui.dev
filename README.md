@@ -10,9 +10,17 @@ Blazy Brain projects three folded ribbons from four dimensions. A worker draws u
 
 ## Research demonstrations
 
-- [Target-Bench](https://target-bench.github.io/) uses the project’s public [Veo video](https://target-bench.github.io/resources/evaluation_pipeline/sample_291_vggt_veo.mp4) and [VGGT reconstruction](https://target-bench.github.io/resources/evaluation_pipeline/sample_291_vggt_veo.glb) for sample 291. The page loads a silent transcode and a 24,000-point subset on demand. An illustrated quadruped follows eight interpolated camera positions in relative coordinates. Playback approximates the timing and does not run inference.
+- [Target-Bench](https://target-bench.github.io/) uses the project’s public [Veo video](https://target-bench.github.io/resources/evaluation_pipeline/sample_291_vggt_veo.mp4) and [VGGT reconstruction](https://target-bench.github.io/resources/evaluation_pipeline/sample_291_vggt_veo.glb) for sample 291. The page loads a silent transcode and a 24,000-point subset on demand. A marker follows eight interpolated camera positions in relative coordinates. Playback approximates the timing and does not run inference.
 - [DualAD](https://arxiv.org/abs/2409.18053) illustrates the speed intervention in Eq. 9 with a user-controlled cap and a 10 m/s baseline.
-- [ESP](https://arxiv.org/abs/2405.04100) illustrates one forecast and one agent. The demonstration uses a 2 s clamp and compares the onset of a lane crossing over five seconds following three seconds of history. Both driving scenes use synthetic examples.
+- [ESP](https://arxiv.org/abs/2405.04100) illustrates one forecast and one agent. The demonstration uses a 2 s clamp and compares the onset of a lane crossing over five seconds following three seconds of history. Both driving scenes use synthetic examples. Drag the 3D scenes or use the arrow keys to change the view.
+
+## Journey and contact
+
+The quadruped follows the reader through the page margins and section breaks. On compact screens it uses the space in the navigation bar. Reduced motion disables the animation. The seven city buttons and the timeline share a route over a simplified [Natural Earth land map](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/). Nearby pins are offset for legibility.
+
+The coffee chat button loads the public Calendly page on demand. Availability, time zones, meeting details and booking confirmation are handled by Calendly.
+
+## Chat
 
 The three suggested questions open prepared answers locally, even if the inference service is busy. For custom questions, DR-42 retrieves public profile notes and streams answers from a separate server. Some answers appear sentence by sentence while the server checks profile details. A labeled extract is available if the service is busy or unreachable.
 
