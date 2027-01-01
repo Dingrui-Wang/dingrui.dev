@@ -15,13 +15,13 @@
 <meta property="og:description" content="Explore Dingrui’s research on world models, autonomous driving and robot learning through a conversation with DR-42.">
 <meta property="og:url" content="https://dingrui.dev/">
 <meta property="og:image" content="https://dingrui.dev/assets/media/overview.jpg">
-<link rel="preload" href="style.css?v=5e70b60596ac" as="style">
+<link rel="preload" href="style.css?v=2213a1c25d1d" as="style">
 <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 if((!location.hash||location.hash==="#home")&& !matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.dataset.welcome='start';
 try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme');if(theme==="light"||theme==="dark")document.documentElement.dataset.theme=theme}catch{}
 </script>
-<link rel="stylesheet" href="style.css?v=5e70b60596ac">
+<link rel="stylesheet" href="style.css?v=2213a1c25d1d">
 <noscript><style>.composer,.intro,.actions button,.scroll-cue,footer button,.experiment,.loader,.atlas,.coffee{display:none!important}.sky{display:none}.portrait{content:url(assets/media/dingrui.jpg)}.poster img{content:url(assets/media/animation-math.jpg)}.bio,.journey{display:block!important}.reel .timeline li{min-height:110px;height:auto;padding-block:10px}.mast{position:static;opacity:1;visibility:visible;transform:none;pointer-events:auto}.mast .tabs{display:flex;flex-wrap:wrap}.mast{flex-wrap:wrap}</style></noscript>
 </head>
 <body>
@@ -31,6 +31,7 @@ try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.
 <linearGradient id="prism" x1="0" x2="24" y1="0" y2="18" gradientUnits="userSpaceOnUse"><stop stop-color="#ff527d"/><stop offset=".27" stop-color="#ffac46"/><stop offset=".46" stop-color="#f8e874"/><stop offset=".66" stop-color="#32d7bc"/><stop offset=".84" stop-color="#659cff"/><stop offset="1" stop-color="#e578ff"/></linearGradient></defs>
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 1.7v2.2m0 16.2v2.2M1.7 12h2.2m16.2 0h2.2M4.7 4.7l1.5 1.5m11.6 11.6 1.5 1.5m0-14.6-1.5 1.5M6.2 17.8l-1.5 1.5"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.9 14.2A9.1 9.1 0 0 1 9.8 3.1a9.1 9.1 0 1 0 11.1 11.1z"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18m-12 5 2 2 4-4"/></symbol>
 <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.2" y="4.7" width="19.6" height="14.6" rx="3"/><path d="m3.3 6.5 7.3 5.7a2.3 2.3 0 0 0 2.8 0l7.3-5.7"/></symbol>
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
@@ -63,7 +64,7 @@ try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.
 <a href="#about" class="skip">Skip to profile</a>
 <header class="mast" id="mast">
   <a class="brand" href="#home">Dingrui Wang</a>
-  <nav class="tabs" aria-label="Main"><a href="#about"><span>About</span></a><a href="#experience"><span>Experience</span></a><a href="#publications"><span>Research</span></a><a href="#videos"><span>For fun</span></a></nav>
+  <nav class="tabs" aria-label="Main"><a href="#about"><span>About</span></a><a href="#experience"><span>Experience</span></a><a href="#publications"><span>Research</span></a><a href="#videos"><span>Projects for Fun</span></a></nav>
   <div class="actions">
    <button id="theme" class="round" type="button" aria-label="Switch to light mode" title="Switch theme"><svg class="icon sun" aria-hidden="true"><use href="#i-sun"/></svg> <svg class="icon moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
    <button id="hamburger" class="round" aria-haspopup="dialog" aria-label="Open menu"><svg class="icon menu" aria-hidden="true"><use href="#i-menu"/></svg></button>
@@ -180,7 +181,7 @@ try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.
       <a href="https://x.com/dingrui_wang42" target="_blank" rel="noopener noreferrer" title="X" aria-label="X"><svg class="icon xbrand" aria-hidden="true"><use href="#i-xbrand"/></svg></a>
      </div>
     </div>
-    <p class="lead">I’m a PhD candidate in <a href="https://www.mos.ed.tum.de/en/avs/team/dingrui-wang/">TUM’s AVS Lab</a>, advised by Prof. Johannes Betz and mentored by Prof. Dr. Wei Li. My work in physical AI explores how robots learn about the world through interaction and predict the effects of their actions. I work closely with Sebastian Schmidt and have received guidance from Luigi Palmieri at Bosch Research. <span data-nosnippet>I also live with severe ADHD.</span></p>
+    <p class="lead">I’m a PhD candidate in <a href="https://www.mos.ed.tum.de/en/avs/team/dingrui-wang/">TUM’s AVS Lab</a>, advised by Prof. <a href="https://www.mos.ed.tum.de/en/avs/team/prof-dr-ing-johannes-betz/">Johannes Betz</a> and mentored by Prof. Dr. <a href="https://scholar.google.com/citations?user=i8jP6q8AAAAJ">Wei Li</a>. My work in physical AI explores how robots learn about the world through interaction and predict the effects of their actions. I work closely with <a href="https://scholar.google.com/citations?user=fWCpyNcAAAAJ">Sebastian Schmidt</a> and have received guidance from Luigi Palmieri at Bosch Research. <span data-nosnippet>I also live with severe ADHD.</span></p>
    </div>
   </section>
   <section id="experience" class="profile-section">
@@ -199,7 +200,7 @@ try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.
     <ol class="timeline" aria-label="Experience from newest to oldest">
     <li><button type="button"><img class="logo" data-src="assets/logos/neura.png" alt="" loading="lazy"><span><b>NEURA Robotics</b><span class="sub">AI engineering intern · robot learning</span><span class="place">Metzingen</span><span class="when">2026 –</span></span></button></li>
     <li><button type="button"><img class="logo" data-src="assets/logos/bytedance.png" alt="" loading="lazy"><span><b>ByteDance</b><span class="sub">Research intern</span><span class="place">Beijing</span><span class="when">2026</span></span></button></li>
-    <li><button type="button"><img class="logo" data-src="assets/logos/tum.png" alt="" loading="lazy"><span><b>Technical University of Munich</b><span class="sub">Computer Science PhD · Autonomous Vehicle Systems Lab</span><span class="place">Munich</span><span class="when">2023 –</span></span></button></li>
+    <li><button type="button"><img class="logo" data-src="assets/logos/tum.png" alt="" loading="lazy"><span><b>Technical University of Munich</b><span class="sub">Computer Science PhD · Autonomous Vehicle Systems Lab</span><span class="place">Munich</span><span class="when">Mid-2024 –</span></span></button></li>
     <li><button type="button"><img class="logo" data-src="assets/logos/inceptio.png" alt="" loading="lazy"><span><b>Inceptio Technology</b><span class="sub">Research intern · motion prediction</span><span class="place">Shanghai</span><span class="when">2023</span></span></button></li>
     <li><button type="button"><img class="logo" data-src="assets/logos/hkustgz.png" alt="" loading="lazy"><span><b>HKUST (Guangzhou)</b><span class="sub">Research assistant · interpretable AI for driving</span><span class="place">Guangzhou</span><span class="when">2022 – 23</span></span></button></li>
     <li><button type="button"><img class="logo" data-src="assets/logos/kuleuven.png" alt="" loading="lazy"><span><b>KU Leuven</b><span class="sub">MSc Electromechanical Engineering, with distinction</span><span class="place">Leuven</span><span class="when">2021 – 22</span></span></button></li>
@@ -310,7 +311,7 @@ try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.
     </ol>
   </section>
   <section id="videos" aria-labelledby="personal-title">
-   <h2 class="chapter" id="personal-title">For fun</h2>
+   <h2 class="chapter" id="personal-title">Projects for Fun</h2>
    <div class="fun-grid">
     <article class="fun-project">
      <h3><a href="https://www.bilibili.com/video/BV1seaz6NEDV/" target="_blank" rel="noopener noreferrer"><svg class="icon bilibili" aria-hidden="true"><use href="#i-bilibili"/></svg> Stick Figure vs. Math<span class="sr"> on Bilibili</span></a></h3>
@@ -328,9 +329,9 @@ try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.
   <section id="contact">
    <div>
     <h2>Let’s have coffee.</h2>
-    <p>Send me a topic and a couple of times that work for you. If I can make it, I’ll confirm with a 30-minute Google Meet invite.</p>
+    <p>Pick a time for a 30-minute Google Meet and tell me what you’d like to discuss. I’ll review your request. You’ll get an invitation if I confirm.</p>
     <div class="contact-actions">
-     <a class="request" href="mailto:dingrui.wang@tum.de?subject=Coffee%20chat%20request&amp;body=Hi%20Dingrui%2C%0D%0A%0D%0AI%E2%80%99d%20love%20to%20chat%20about%20%5Btopic%5D.%0D%0A%0D%0ATwo%20times%20that%20work%20for%20me%20are%20%5Bdate%20and%20time%5D%20and%20%5Bdate%20and%20time%5D.%20My%20time%20zone%20is%20%5Btime%20zone%5D.%0D%0A%0D%0ABest%2C%0D%0A%5Bname%5D"><svg class="icon mail" aria-hidden="true"><use href="#i-mail"/></svg> Request a coffee chat</a>
+     <a class="request" href="https://cal.com/dingrui-wang-3ruhz9/coffee-chat" target="_blank" rel="noopener noreferrer"><svg class="icon calendar" aria-hidden="true"><use href="#i-calendar"/></svg> Request a time slot<span class="sr"> on Cal.com (opens in a new tab)</span></a>
      <button id="copyEmail" type="button" aria-live="polite" hidden><svg class="icon copy" aria-hidden="true"><use href="#i-copy"/></svg> Copy email</button>
     </div>
    </div>
@@ -370,7 +371,7 @@ try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.
  </div>
 </dialog>
 <dialog id="theater" aria-label="Expanded research demo"><button class="close round" aria-label="Close demo"><svg class="icon x" aria-hidden="true"><use href="#i-x"/></svg></button></dialog>
-<dialog id="menu" aria-label="Navigation"><button class="round close" aria-label="Close menu"><svg class="icon x" aria-hidden="true"><use href="#i-x"/></svg></button><a href="#about">About</a><a href="#experience">Experience</a><a href="#publications">Research</a><a href="#videos">For fun</a><a href="#contact">Contact</a></dialog>
+<dialog id="menu" aria-label="Navigation"><button class="round close" aria-label="Close menu"><svg class="icon x" aria-hidden="true"><use href="#i-x"/></svg></button><a href="#about">About</a><a href="#experience">Experience</a><a href="#publications">Research</a><a href="#videos">Projects for Fun</a><a href="#contact">Contact</a></dialog>
 <dialog id="panel" aria-labelledby="panelTitle">
  <div class="bar"><h2 id="panelTitle"><svg class="icon wave" aria-hidden="true"><use href="#i-wave"/></svg> Inside DR-42</h2><button class="round close" aria-label="Close panel"><svg class="icon x" aria-hidden="true"><use href="#i-x"/></svg></button></div>
  <div class="detail">
@@ -408,16 +409,20 @@ try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.
 <dialog id="privacy" aria-labelledby="privacyTitle">
  <div class="bar"><h2 id="privacyTitle">Privacy</h2><button class="round close" aria-label="Close privacy"><svg class="icon x" aria-hidden="true"><use href="#i-x"/></svg></button></div>
  <div class="detail"><p>DR-42 is a public guide to Dingrui Wang’s work. Please leave out private and sensitive information.</p>
+ <h3>Page views</h3>
+ <p>This site counts page views to understand its audience. The server estimates the country or region from the network address locally. It keeps separate daily totals by region and device type for 30 days. The counter stores no IP addresses, browser identifiers, precise locations or chat content. <a href="https://db-ip.com/" rel="noreferrer">IP Geolocation by DB-IP</a> (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a>).</p>
+ <label class="skip-counting"><input type="checkbox" id="skipCounting"> Skip page counts on this browser</label>
+ <p class="fine" id="countingStatus" role="status">This preference is saved locally. We also honor Do Not Track and Global Privacy Control.</p>
  <h3>Questions</h3><p>Suggested questions open prepared answers on your device. When you send a custom message, the question and up to two previous questions go to Dingrui’s inference service for context. The app keeps the chat in this tab’s memory. Start a new chat or reload to clear it.</p>
  <h3>Voice</h3><p>Voice recording starts only after you choose it and grant microphone access. Up to 20 seconds of audio are sent for transcription when you finish. Review and edit the transcript before sending it as a question. Discarding a recording before it finishes keeps it on your device.</p>
  <h3>Video</h3><p>Playing the featured animation connects your browser to Bilibili.</p>
- <h3>Coffee chats</h3><p>The coffee chat link opens a draft in your email app. You choose whether to send it. A meeting is confirmed only when Dingrui sends an invitation.</p>
+ <h3>Coffee chats</h3><p>The coffee chat link opens Cal.com in a new tab. Cal.com processes your time request and contact details. Dingrui reviews each request before a meeting is added to his calendar.</p>
  <h3>Storage</h3><p>The application doesn’t save recordings, transcripts or conversations to a database. Short-lived rate limits use your network address. Hosting and network providers may process connection metadata. This site stores your theme preference locally.</p>
  <p><a href="mailto:dingrui.wang@tum.de">Contact Dingrui</a></p></div>
 </dialog>
 <script type="module">
 (()=>{
-const PROFILE=[{"id":"about","title":"TUM profile","url":"https://www.mos.ed.tum.de/en/avs/team/dingrui-wang/","match":"who is|introduc|about dingrui|about him|bio(graphy)?\\b|profile|summary|overview|background|who.s|who are|dingrui wang$|^dingrui[?! .]*$|tell me about (him|yourself|dingrui)|介绍|是谁|简介|个人资料|背景|你好|^hi[!. ]*$|^hello|ding ?rui$|\\bwang\\b|名字|姓名|认识一下","en":"Dingrui Wang is a Computer Science PhD candidate in the Autonomous Vehicle Systems Lab at the Technical University of Munich (TUM). He studies how AI learns about the physical world through interaction. His work uses world models to help robots and self-driving cars predict what will happen before they act.","zh":"Dingrui Wang 是慕尼黑工业大学（TUM）自动驾驶系统实验室（AVS Lab）的计算机科学博士候选人。他研究 AI 如何通过与物理世界交互来理解世界，并用世界模型帮助机器人和自动驾驶汽车在行动前预测结果。"},{"id":"research","title":"Research interests","url":"#about","match":"research (interest|focus|area|direction|topic)|what (is|does|are).*(research|work|stud(y|ying)|focus)|focus|interests?|world models?|autonomous|driving|robot learning|video generation|motion prediction|simulation|^research|方向|研究|兴趣|自动驾驶|世界模型|机器人学习|做什么|做啥|视频生成|ai interests|autonomy|self.driving|future prediction|研究领域|研究重点|physical ai|embodied (?:ai|intelligence)|具身智能|物理世界","en":"Dingrui studies world models for autonomous driving and robot learning. He uses video generation to predict future scenes and multimodal language models to reason about driving decisions. One central question is whether a model that generates realistic video can also plan a path to a goal. His research includes motion prediction, planning and end-to-end driving.","zh":"Dingrui 研究自动驾驶与机器人学习中的世界模型。他用视频生成来预测未来场景，用多模态语言模型推理驾驶决策。一个核心问题是，能生成逼真视频的模型，能否也规划出通往目标的路径？他的研究还涉及运动预测、规划和端到端驾驶。"},{"id":"papers","title":"Publications","url":"#publications","match":"publications?|papers?|published|conference|recent work|pubs|latest work|list.*work|articles|wrote|written|publishing|论文|文章|发表|代表作|近作|成果|arxiv|research output|publications|journal|会议|期刊","en":"Three highlighted papers are Target-Bench (ECCV 2026), DualAD (IROS 2025) and ESP (ICRA 2024). They test path planning with video world models, combine a rule-based planner with language reasoning, and study long-term prediction in emergency driving scenarios, respectively.","zh":"主页收录了三篇代表作。Target-Bench（ECCV 2026）评测视频世界模型的路径规划，DualAD（IROS 2025）把规则规划与语言模型推理结合，ESP（ICRA 2024）研究紧急驾驶场景中的长期行为预测。"},{"id":"target","title":"Target-Bench · ECCV 2026","url":"https://target-bench.github.io/","match":"target[ -]?bench|world models in the l(?:oo|∞)p|best paper|最佳论文|semantic targets?|benchmark|leaderboard|mapless|robot-collected|path planning|eccv|most recent paper|latest paper|newest paper|450|语义目标|排行榜|评测|路径规划|最新论文|最新的论文|targetbench|target bench|target benchmark|地图|场景数量","en":"Target-Bench (ECCV 2026) asks whether video world models can plan a route to a named destination without a map. Its 450 robot-collected scenarios span 47 semantic categories. The benchmark evaluates semantic reasoning, spatial estimation and planning against reference motion from SLAM. It also won the Best Paper Award at the ECCV World Models in the L∞p. The public project includes a dataset, code and an automated leaderboard.","zh":"Target-Bench（ECCV 2026）检验视频世界模型能否在没有地图时规划到达指定语义目标的路径。它包含机器人采集的 450 个场景，覆盖 47 个语义类别，使用 SLAM 轨迹作为运动参考，评估语义推理、空间估计和规划。该论文还获得了 ECCV World Models in the L∞p 最佳论文奖。项目提供数据集、代码和自动排行榜。"},{"id":"dualad","title":"DualAD · IROS 2025","url":"https://dualad.github.io/","match":"dual[ -]?ad|llm harness|iros|nuplan|rule.based|two.layer|dual.layer|motion planner|planner|双层|规则规划|分层规划","en":"Dingrui describes DualAD (IROS 2025) as an early LLM harness for autonomous driving. A rule-based motion planner handles routine situations. A text encoder describes the scene for a language model that can reason about harder decisions. The layers are tested together in closed-loop driving on nuPlan. Authors are Dingrui Wang, Marc Kaufeld and Johannes Betz.","zh":"Dingrui 将 DualAD（IROS 2025）视为在自动驾驶中构建 LLM harness 的早期尝试之一。它把驾驶规划分成两层。规则运动规划器处理日常场景，文本编码器把场景描述给语言模型，让它推理更复杂的驾驶决策。两层在 nuPlan 上进行闭环测试。作者为 Dingrui Wang、Marc Kaufeld 和 Johannes Betz。"},{"id":"esp","title":"ESP · ICRA 2024","url":"https://esp-dataset.github.io/","match":"\\besp\\b|icra|emergenc|emergent|long.term|extro.spective|紧急|应急|长期行为","en":"ESP is a dataset and paper on predicting long-term behavior in driving emergencies. It focuses on subtle changes in past motion that could signal an emergency before it becomes obvious. The paper was presented at ICRA 2024 and the dataset is public.","zh":"ESP 是面向紧急驾驶场景的长期行为预测论文和数据集。它关注历史运动中的细微变化能否在危险变得明显之前预示紧急事件。该论文发表于 ICRA 2024，数据集已公开。"},{"id":"projects","title":"Open projects","url":"#publications","match":"projects?|code|github|open.source|repos?|datasets?|demos?|software|build|开源|项目|代码|数据集|仓库","en":"You can explore the Target-Bench evaluation leaderboard and dataset, try DualAD’s planning code, or find the ESP emergency driving dataset. Dingrui’s public GitHub profile is Dingrui-Wang. Each paper links to its code.","zh":"可以查看 Target-Bench 评测排行榜与数据集、DualAD 规划代码，以及 ESP 紧急驾驶数据集。Dingrui 的 GitHub 用户名是 Dingrui-Wang，主页的论文区有各个公开版本的链接。"},{"id":"industry","title":"Experience","url":"#experience","match":"experience|career|industry|industr(y|ial)|intern|employer|where (has|did|does).*work|working (at|on)|robotics|neura|byte[ -]?dance|inceptio|job|companies|company|cv\\b|résumé|resume|now|current|work history|经历|经验|实习|工作|公司|现在|最近|字节|嬴彻|简历|任职|where did he intern|worked|past roles|employment|previous role|career|经历|干过|干什么|履历|在哪上班","en":"Dingrui interned at Inceptio Technology in Shanghai in 2023, working on motion prediction. In 2026 he was a research intern at ByteDance. In November 2026, he joined NEURA Robotics as an AI engineering intern working on robot learning.","zh":"Dingrui 于 2026 年 11 月加入 NEURA Robotics，担任 AI 工程实习生，研究机器人学习。2026 年早些时候他在字节跳动做研究实习。2023 年他在上海嬴彻科技实习，研究运动预测，同年开始在慕尼黑工业大学读博。"},{"id":"education","title":"Education & lab","url":"#experience","match":"educat|universit|studied|studies|studying|college|master|bachelor|degree|ph\\.?d|doctor|lab|supervisor|advis[eo]r|betz|munich|\\btum\\b|leuven|hkust|tianjin|where is|学校|博士|本科|导师|毕业|硕士|教育|学历|大学|实验室|哪里|school|his major|alumn|academic|degrees?|when did he start|what did he study|读博|研究生|专业|读书|读的|读过|在哪读|什么学历|学历|where (did|does|has|is).*stud(y|ied)|where.*go to school|在哪上学|在哪念|求学|读了什么|读哪","en":"Dingrui earned a BSc in Process Equipment and Control Engineering at Tianjin University (2017–21) and an MSc with distinction in Electromechanical Engineering at KU Leuven (2021–22). He worked on interpretable AI for driving at HKUST (Guangzhou) as a research assistant in 2022–23. Since 2023 he has been a Computer Science PhD candidate at the Technical University of Munich, supervised by Prof. Johannes Betz at the Autonomous Vehicle Systems Lab.","zh":"Dingrui 于 2023 年进入慕尼黑工业大学计算机科学博士项目，导师为 Autonomous Vehicle Systems Lab 的 Johannes Betz 教授。2022–23 年他在香港科技大学（广州）担任研究助理，研究可解释驾驶 AI。他在鲁汶大学以优异成绩取得机电工程硕士学位（2021–22），此前在天津大学取得过程装备与控制工程学士学位（2017–21）。"},{"id":"people","title":"PhD mentors and collaborators","url":"#about","match":"\\b(?:johannes|betz|sebastian|schmidt|luigi|palmieri|bosch|wei li)\\b|mentor|collaborators?|who (?:advises|mentors|supervises)|whom? .{0,32}(?:work(?:s|ed)?|collaborate[ds]?) (?:closely )?with|导师|指导|谁.{0,8}(?:合作|共事)|(?:合作|共事).{0,6}谁|(?:跟|和|与)哪.{1,7}(?:合作|共事)|合作伙伴|合作者|博世","en":"Prof. Johannes Betz advises Dingrui in TUM’s AVS Lab. Prof. Dr. Wei Li is his PhD mentor. Dingrui works closely with Sebastian Schmidt and has received guidance from Luigi Palmieri at Bosch Research.","zh":"Dingrui 在 TUM 的 AVS Lab 师从 Johannes Betz 教授，博士阶段的 mentor 是 Wei Li 教授。他与 Sebastian Schmidt 密切合作，也曾得到博世研究院 Luigi Palmieri 的指导。"},{"id":"meeting","title":"Request a coffee chat","url":"#contact","match":"coffee|calendly|\\bmeetings?\\b|meet (?:up|you|him|dingrui)|can we meet|google meet|time slots?|your availability|his availability|book (?:a |an )?(?:call|chat|time|appointment|slot)|schedule (?:a |an )?(?:call|chat|time|appointment)|约谈|约时间|约个|约见|预约|约咖啡|喝咖啡|(?:安排|约).{0,5}(?:会议|会面|见面|面谈|电话|聊聊)|约会面","en":"To request a coffee chat, email dingrui.wang@tum.de with a topic, two possible times and your time zone. Dingrui reviews each request. The meeting is confirmed only when he sends a 30-minute Google Meet invitation.","zh":"请发邮件到 dingrui.wang@tum.de，说明想聊的话题、两个方便的时间和所在时区。Dingrui 会亲自看过申请，同意后才会发送 30 分钟的 Google Meet 邀请。收到邀请后会议才算确认。"},{"id":"contact","title":"Contact Dingrui","url":"#contact","match":"contact|e-?mail|reach|message|collaborat|connect|hire|linkedin|scholar profile|social|联系方式|联系|邮箱|邮件|合作|招募|怎么找|get in touch|write to him|contact info|怎么找|合作方式|support (?:his|dingrui)|get involved|合作机会|参与研究","en":"You can reach Dingrui at dingrui.wang@tum.de. For a coffee chat, suggest two times and include your time zone. Dingrui reviews requests and sends the invitation himself. DR-42 cannot send messages or book meetings.","zh":"你可以发邮件到 dingrui.wang@tum.de 联系 Dingrui。想约 Coffee Chat 的话，请附上两个备选时间和时区，等他同意后亲自发送邀请。DR-42 无法代发邮件或安排会议。"},{"id":"cs336","title":"Stanford CS336","url":"https://cs336.stanford.edu/","match":"cs[ -]?336|斯坦福|stanford","en":"Stanford CS336, Language Modeling from Scratch, inspired DR-42. This independent project shows tokenization, next-token probabilities and inference timing. This version uses a pretrained Qwen model. Course inspiration implies no institutional affiliation.","zh":"斯坦福大学的 CS336 课程（从零构建语言模型）启发了 DR-42 这个独立项目。点击 View trace 可以观察分词、下一个 token 的候选概率和推理耗时。这一版使用 Qwen 预训练模型。"},{"id":"dr42","title":"Inside DR-42","url":"#system","match":"dr[ -]?42|how (do you work|are you built|does this work|does this site)|this (assistant|site|website|agent|model)|inference|qwen|tokeniz|pretrain|pre.train|gpu|you powered|model are you|voice input|这个网站|推理系统|预训练|语音|你是什么|你是谁|用的什么模型|who built you|which llm|how were you trained|training data|training the model|llama.cpp|assistant|chatbot|speech input|asr|语音助手|网站|谁训练|训练模型|how.*trained|model weights|where.*model|portfolio assistant|你怎么|什么大模型|\\bcpu\\b|hardware|how.*(?:run|built|served)|parallelism|parallel infer|concurren|quantization|context (?:length|window)|per slot|token probab|decode speed|prefill|using.*model|what.*model.*use|算力|硬件|用什么模型|并行|并发|量化|上下文窗口|解码|大模型推理|哪个模型|用什么跑|分词器|你.*模型|自研模型|自己.*训练","en":"DR-42 is Dingrui’s portfolio assistant. It matches questions to public biographical and research notes, then streams text generated by a pretrained Qwen model using llama.cpp. X-ASR handles English and Chinese voice input. The system panel displays tokenization, candidate probabilities and timings. Qwen supplied the pretrained weights. This version does not use a model trained from scratch by Dingrui. No fine-tuning on personal data was used.","zh":"DR-42 是 Dingrui 的个人主页助手。第一版从公开资料中检索相关内容，使用 llama.cpp 运行 Qwen 预训练模型并流式返回结果，通过 X-ASR 识别中英文语音。系统面板可查看真实分词、候选 token 和耗时。尚未使用 Dingrui 自己训练的模型。 个人公开资料在推理时检索，没有用来微调权重。"},{"id":"bytedance","title":"ByteDance · 2026","url":"#experience","match":"byte[ -]?dance|字节","en":"Dingrui worked as a research intern at ByteDance in Beijing in 2026.","zh":"Dingrui 于 2026 年在北京的字节跳动担任研究实习生。"},{"id":"neura","title":"NEURA Robotics","url":"#experience","match":"\\bneura\\b|纽拉","en":"Dingrui joined NEURA Robotics in Metzingen in November 2026 as an AI engineering intern working on robot learning. Specific internal projects are not listed on his public profile.","zh":"Dingrui 于 2026 年 11 月加入位于 Metzingen 的 NEURA Robotics，担任 AI 工程实习生，研究机器人学习。个人主页没有披露具体内部项目。"},{"id":"inceptio","title":"Inceptio Technology","url":"#experience","match":"inceptio|嬴彻","en":"In 2023 Dingrui was a research intern at Inceptio Technology in Shanghai. His work there focused on motion prediction.","zh":"2023 年，Dingrui 在上海的嬴彻科技（Inceptio Technology）担任研究实习生，研究运动预测。"},{"id":"bilibili","title":"Bilibili · Dingrui Wang","url":"https://space.bilibili.com/3546840993631170","match":"bili\\s*bili|哔哩哔哩|[bＢ]\\s*站|视频账号|视频主页|social media|video channel|parkring|火柴人|stick figure|animation vs\\.? math|BV1seaz6NEDV","en":"Dingrui publishes AI videos as parkring on Bilibili. Watch Stick Figure vs. Math in the For fun section of this page.","zh":"Dingrui 的 B 站账号是 parkring。可以在个人主页的 For fun 区观看《火柴人 VS 数学》。"},{"id":"xprofile","title":"X · @dingrui_wang42","url":"https://x.com/dingrui_wang42","match":"twitter|dingrui_wang42|x\\.com|\\bx (?:account|profile|handle)\\b|\\bon x\\b|推特|[xX] ?(?:账号|帐号|主页|平台)","en":"Dingrui’s X handle is @dingrui_wang42. His X profile is linked beside his name on this page.","zh":"Dingrui 的 X（推特）账号是 @dingrui_wang42，个人简介旁有直达链接。"}];
+const PROFILE=[{"id":"about","title":"TUM profile","url":"https://www.mos.ed.tum.de/en/avs/team/dingrui-wang/","match":"who is|introduc|about dingrui|about him|bio(graphy)?\\b|profile|summary|overview|background|who.s|who are|dingrui wang$|^dingrui[?! .]*$|tell me about (him|yourself|dingrui)|介绍|是谁|简介|个人资料|背景|你好|^hi[!. ]*$|^hello|ding ?rui$|\\bwang\\b|名字|姓名|认识一下","en":"Dingrui Wang is a Computer Science PhD candidate in the Autonomous Vehicle Systems Lab at the Technical University of Munich (TUM). He started his PhD in mid-2024. He studies how AI learns about the physical world through interaction. His work uses world models to help robots and self-driving cars predict what will happen before they act.","zh":"Dingrui Wang 是慕尼黑工业大学（TUM）自动驾驶系统实验室（AVS Lab）的计算机科学博士候选人，于 2024 年年中入学。他研究 AI 如何通过与物理世界交互来理解世界，并用世界模型帮助机器人和自动驾驶汽车在行动前预测结果。"},{"id":"aiValues","title":"Dingrui’s perspective on AI","url":"#about","guide":true,"match":"all[ -]?in\\s*(?:(?:on |for |with )?(?:ai\\b|人工智能)|[?？!。]*$)|why (?:choose |pursue |work (?:in|on) |study )?ai\\b|why .{0,30}(?:passionate about|focus on|believe in|care about|choose|studying|doing|invest in|committed to|committed himself to|work (?:in|on)) (?:artificial intelligence|ai)\\b|(?:his|dingrui(?: wang)?[’']s) (?:views?|thoughts?|opinion|philosophy) (?:of|on|about) ai\\b|what (?:does|drives|motivates).{0,24}(?:think about ai|believe about ai|in ai|to work on ai)|democrati[sz](?:e|ing|ation of) (?:intelligence|ai)|intellectual equ(?:ity|ality)|equal access to (?:ai|intelligence)|智力平权|智能平权|(?:为什么|为啥|为何).{0,14}(?:投身|专注|做|热爱|看好|投入|选[择了]?|痴迷|拥抱|研究|喜欢)(?:了)?\\s*(?:ai|人工智能)|(?:对|如何看待|怎么看)\\s*(?:ai|人工智能)(?:\\s*(?:的)?(?:看法|观点|理解|态度|价值|[?？。]|$))|why.{0,30}(?:into|interested in|love) ai\\b|what got (?:him|dingrui) into ai|(?:为什么|为啥|为何).{0,12}ai.{0,8}(?:重要|着迷|感兴趣)|他的ai观|智力.{0,6}(?:差距|差异|平等|鸿沟|普惠|拉平|平权)|平权.{0,5}(?:含义|意思|观点)|(?:AI|人工智能).{0,14}(?:平权|平等|反超|弥合|抹平|缩小差距|差距.{0,3}(?:缩小|变小|被抹平)|超越|追平)|(?:缩小|抹平|拉平).{0,12}差距|智商.{0,6}(?:差距|高低|平权|差异)|(?:更?聪明|创造力|创作成果).{0,10}(?:AI|人工智能)|(?:equaliz|equalis)(?:e|er|ing)|levell?ing the playing field|level the playing field|(?:intelligen(?:t|ce)|cognitive abilit(?:y|ies)|smarter).{0,18}(?:gap|equal|using ai|with ai|without ai)|(?:gap|difference) (?:in|between) (?:human |individual )?(?:intelligence|cognitive abiliti)|(?:how|why) (?:does|can|might) ai (?:narrow|close|bridge|reduce|shrink|help people)|(?:力量|含义|理念|共同点|理解).{0,7}智力平权|(?:chatgpt|人工智能|ai).{0,10}(?:让人更平等|缩小.{0,9}差距)|(?:为什么|为啥).{0,8}(?:all\\s*in|押注)\\s*(?:ai|人工智能)|(?:think|believe|feel) about (?:artificial intelligence|ai)\\b","en":"Dingrui is going all in on AI because he believes it can narrow the gap in what people with very different cognitive abilities can create. Imagine two people with the same time and resources building a prototype. On their own, their results might be worlds apart. Give both the same powerful AI and that gap could shrink dramatically. If the person who started at a disadvantage learns to use AI especially well, they might close the gap entirely. They might even build the better prototype if the other person chooses to work without AI. That’s what he means by AI as an equalizer.","zh":"Dingrui 选择 All in AI，一个重要原因是他相信 AI 能推动「智力平权」。假设两个人用同样的时间和资源做一个产品原型。单靠各自的能力，智力上的差异可能让两件作品相差很远。如果两人用上同样强的 AI，作品之间的差距就可能大幅缩小。原本处于劣势的人如果更善于使用 AI，甚至可能完全追平。要是另一位更聪明的人选择不用 AI，前者还有可能做出更好的作品。"},{"id":"growth","title":"Meet the robot in the header","url":"#about","guide":true,"match":"\\b(?:his|dingrui(?: wang)?[’']s|personal) (?:biggest |main |greatest )?(?:weakness\\w*|shortcomings?|blind spots?|flaws?|limitations?|downsides?|growth areas?|impatience)\\b|what (?:could|can|should) (?:dingrui(?: wang)?|he) (?:work on|improve|do better)|\\b(?:is he|is dingrui) (?:impatient|patient|a perfectionist)|(?:他的?|丁睿|dingrui|性格).{0,8}(?:缺点|弱点|有耐心|没耐心|急躁|短板|不足|盲点|完美主义|需要改进|需要提升)|(?:缺点|弱点|短板|盲点)(?:呢|是什么|有哪些)?[？?。 ]*$|有什么需要改进|what (?:are|is).{0,16}(?:weakness|blind spot|flaw|shortcoming)|weaknesses[?!. ]*$","en":"My impression is that Dingrui likes a fast feedback loop. You can see it in the little robot on this page. Even the way its legs fold during a sprint was worth another iteration to him. That eye for detail helps his work, and it also creates a challenge for him to decide when to stop polishing and give a slower research question time to develop.","zh":"我的印象是，他喜欢尽快看到投入带来的变化。你看这页的小机器狗，连冲刺时四条腿怎么收、怎么伸，他都愿意反复打磨。这让作品更有意思，也带来一个取舍。什么时候该停下对细节的优化，把时间留给短期看不见结果的研究？我觉得耐心和取舍是他值得继续练习的地方。"},{"id":"builder","title":"Academic research","url":"#publications","guide":true,"match":"\\b(?:entrepreneur\\w*|founder (?:material|potential)|(?:be|make|think like) (?:a |an )?(?:good )?founder|start (?:his own |a )?(?:business|company)|startup (?:ambitions?|potential)|business (?:instincts?|sense))\\b|创业(?:潜质|者|精神|倾向|想法|的潜力|吗|呢|计划|能力)?|商业思维|创始人","en":"I see an entrepreneurial streak in Dingrui. A researcher might ask whether an AI can predict a lane change. Dingrui also wants to know who could use that prediction, how early it would need to arrive and what it would change for a driver. I think the harder question for someone with that many interests is which one problem he’d choose to work on for years.","zh":"我觉得他有技术创业者的倾向。比如做驾驶预测，他会从模型能不能预测变道，一路追问到谁需要这个预测、要提前多久、它会改变驾驶员的哪个决定。对一个兴趣这么广的人来说，更难回答的可能是，他愿意为哪一个问题放下其他机会，连续做上几年。"},{"id":"impression","title":"Try the ESP driving demo","url":"#esp","guide":true,"match":"\\b(?:what (?:kind|sort|type) of (?:a )?(?:person|guy|researcher|human)|what(?: is|[’']s) (?:dingrui(?: wang)?|he) (?:really )?like\\b|how (?:would|do) you (?:describe|rate|see|assess|view) (?:dingrui|him)|what do you think (?:of|about) (?:dingrui|him)(?![’']s| wang[’']s)|personality|character traits?|first principles|his (?:character|traits|strengths|ambitions?|values|work(?:ing)? style|drive|motivation)|what (?:motivates|drives) (?:him|dingrui)|(?:impression|opinion|assessment) of (?:him|dingrui)|(?:is he|is dingrui) (?:ambitious|independent|self.driven|curious))\\b|(?:怎么|如何)(?:看待|评价|看)(?:一下)?\\s*(?:他|dingrui|丁睿)(?!的)|评价(?:一下)?\\s*(?:他|dingrui|丁睿)(?!的)|(?:他|dingrui|丁睿).{0,5}(?:这个人|是个什么人|怎么样的人|怎么样[?？。]?$)|(?:什么|怎样|哪种)(?:样|类型)?的?人|性格|为人|个性|主观(?:看法|评价|印象)|人格特点|第一性原理|(?:对他|对\\s*dingrui).{0,6}(?:印象|评价|看法)|自主权|上进心|自驱力|野心|价值观|驱动力|为人处事|(?:他|丁睿|dingrui).{0,6}(?:优点|长处|优势|独立思考|特点)|(?:什么|怎样|哪种)样?的一个人|what makes (?:him|dingrui) tick|(?:what|which) (?:are|is) (?:his|dingrui[’']s) (?:main |biggest )?strengths?","en":"My impression is that Dingrui is ambitious, self-directed and happiest when he can test an idea for himself. He keeps asking what evidence would change his mind. Take the ESP demo here. He wants you to sit in the truck, see a car speed past on the left and discover how late it feels to brake once it cuts in. That’s a very Dingrui way of explaining a paper.","zh":"我的印象是，Dingrui 很有野心，自驱力强，也特别看重自主判断。他习惯把问题拆开，追问什么证据能让自己信服。比如讲 ESP，他希望你坐进卡车驾驶室，看着左后方的小车加速超过你，再亲自试一次，等它切进来才刹车究竟有多晚。把一个研究判断做成别人能亲手验证的体验，很像他的做事方式。"},{"id":"research","title":"Research interests","url":"#about","match":"research (interest|focus|area|direction|topic)|what (is|does|are).*(research|work|stud(y|ying)|focus)|focus|interests?|world models?|autonomous|driving|robot learning|video generation|motion prediction|simulation|^research|方向|研究|兴趣|自动驾驶|世界模型|机器人学习|做什么|做啥|视频生成|ai interests|autonomy|self.driving|future prediction|研究领域|研究重点|physical ai|embodied (?:ai|intelligence)|具身智能|物理世界","en":"Dingrui studies world models for autonomous driving and robot learning. He uses video generation to predict future scenes and multimodal language models to reason about driving decisions. One central question is whether a model that generates realistic video can also plan a path to a goal. His research includes motion prediction, planning and end-to-end driving.","zh":"Dingrui 研究自动驾驶与机器人学习中的世界模型。他用视频生成来预测未来场景，用多模态语言模型推理驾驶决策。一个核心问题是，能生成逼真视频的模型，能否也规划出通往目标的路径？他的研究还涉及运动预测、规划和端到端驾驶。"},{"id":"papers","title":"Publications","url":"#publications","match":"publications?|papers?|published|conference|recent work|pubs|latest work|list.*work|articles|wrote|written|publishing|论文|文章|发表|代表作|近作|成果|arxiv|research output|publications|journal|会议|期刊","en":"Three highlighted papers are Target-Bench (ECCV 2026), DualAD (IROS 2025) and ESP (ICRA 2024). They test path planning with video world models, combine a rule-based planner with language reasoning, and study long-term prediction in emergency driving scenarios, respectively.","zh":"主页收录了三篇代表作。Target-Bench（ECCV 2026）评测视频世界模型的路径规划，DualAD（IROS 2025）把规则规划与语言模型推理结合，ESP（ICRA 2024）研究紧急驾驶场景中的长期行为预测。"},{"id":"target","title":"Target-Bench · ECCV 2026","url":"https://target-bench.github.io/","match":"target[ -]?bench|world models in the l(?:oo|∞)p|best paper|最佳论文|semantic targets?|benchmark|leaderboard|mapless|robot-collected|path planning|eccv|most recent paper|latest paper|newest paper|450|语义目标|排行榜|评测|路径规划|最新论文|最新的论文|targetbench|target bench|target benchmark|地图|场景数量","en":"Target-Bench (ECCV 2026) asks whether video world models can plan a route to a named destination without a map. Its 450 robot-collected scenarios span 47 semantic categories. The benchmark evaluates semantic reasoning, spatial estimation and planning against reference motion from SLAM. It also won the Best Paper Award at the ECCV World Models in the L∞p. The public project includes a dataset, code and an automated leaderboard.","zh":"Target-Bench（ECCV 2026）检验视频世界模型能否在没有地图时规划到达指定语义目标的路径。它包含机器人采集的 450 个场景，覆盖 47 个语义类别，使用 SLAM 轨迹作为运动参考，评估语义推理、空间估计和规划。该论文还获得了 ECCV World Models in the L∞p 最佳论文奖。项目提供数据集、代码和自动排行榜。"},{"id":"dualad","title":"DualAD · IROS 2025","url":"https://dualad.github.io/","match":"dual[ -]?ad|llm harness|iros|nuplan|rule.based|two.layer|dual.layer|motion planner|planner|双层|规则规划|分层规划","en":"Dingrui describes DualAD (IROS 2025) as an early LLM harness for autonomous driving. A rule-based motion planner handles routine situations. A text encoder describes the scene for a language model that can reason about harder decisions. The layers are tested together in closed-loop driving on nuPlan. Authors are Dingrui Wang, Marc Kaufeld and Johannes Betz.","zh":"Dingrui 将 DualAD（IROS 2025）视为在自动驾驶中构建 LLM harness 的早期尝试之一。它把驾驶规划分成两层。规则运动规划器处理日常场景，文本编码器把场景描述给语言模型，让它推理更复杂的驾驶决策。两层在 nuPlan 上进行闭环测试。作者为 Dingrui Wang、Marc Kaufeld 和 Johannes Betz。"},{"id":"esp","title":"ESP · ICRA 2024","url":"https://esp-dataset.github.io/","match":"\\besp\\b|icra|emergenc|emergent|long.term|extro.spective|紧急|应急|长期行为","en":"ESP is a dataset and paper on predicting long-term behavior in driving emergencies. It focuses on subtle changes in past motion that could signal an emergency before it becomes obvious. The paper was presented at ICRA 2024 and the dataset is public.","zh":"ESP 是面向紧急驾驶场景的长期行为预测论文和数据集。它关注历史运动中的细微变化能否在危险变得明显之前预示紧急事件。该论文发表于 ICRA 2024，数据集已公开。"},{"id":"projects","title":"Open projects","url":"#publications","match":"projects?|code|github|open.source|repos?|datasets?|demos?|software|build|开源|项目|代码|数据集|仓库","en":"You can explore the Target-Bench evaluation leaderboard and dataset, try DualAD’s planning code, or find the ESP emergency driving dataset. Dingrui’s public GitHub profile is Dingrui-Wang. Each paper links to its code.","zh":"可以查看 Target-Bench 评测排行榜与数据集、DualAD 规划代码，以及 ESP 紧急驾驶数据集。Dingrui 的 GitHub 用户名是 Dingrui-Wang，主页的论文区有各个公开版本的链接。"},{"id":"industry","title":"Experience","url":"#experience","match":"experience|career|industry|industr(y|ial)|intern|employer|where (has|did|does).*work|working (at|on)|robotics|neura|byte[ -]?dance|inceptio|job|companies|company|cv\\b|résumé|resume|now|current|work history|经历|经验|实习|工作|公司|现在|最近|字节|嬴彻|简历|任职|where did he intern|worked|past roles|employment|previous role|career|经历|干过|干什么|履历|在哪上班","en":"Dingrui interned at Inceptio Technology in Shanghai in 2023, working on motion prediction. In 2026 he was a research intern at ByteDance. In November 2026, he joined NEURA Robotics as an AI engineering intern working on robot learning.","zh":"Dingrui 于 2026 年 11 月加入 NEURA Robotics，担任 AI 工程实习生，研究机器人学习。2026 年早些时候他在字节跳动做研究实习。2023 年他在上海嬴彻科技实习，研究运动预测。"},{"id":"education","title":"Education & lab","url":"#experience","match":"educat|universit|studied|studies|studying|college|master|bachelor|degree|ph\\.?d|doctor|lab|supervisor|advis[eo]r|betz|munich|\\btum\\b|leuven|hkust|tianjin|where is|学校|博士|本科|导师|毕业|硕士|教育|学历|大学|实验室|哪里|school|his major|alumn|academic|degrees?|when did he start|what did he study|读博|研究生|专业|读书|读的|读过|在哪读|什么学历|学历|where (did|does|has|is).*stud(y|ied)|where.*go to school|在哪上学|在哪念|求学|读了什么|读哪|doctoral program|doctorate|博士入学|入学时间|入学年份|什么时候.*(?:加入|开始).*(?:tum|慕尼黑|研究组)","en":"Dingrui began his Computer Science PhD at the Technical University of Munich in mid-2024, supervised by Prof. Johannes Betz in the Autonomous Vehicle Systems Lab. Dingrui earned a BSc in Process Equipment and Control Engineering at Tianjin University (2017–21) and an MSc with distinction in Electromechanical Engineering at KU Leuven (2021–22). He worked on interpretable AI for driving at HKUST (Guangzhou) as a research assistant in 2022–23.","zh":"Dingrui 于 2024 年年中进入慕尼黑工业大学计算机科学博士项目，导师为 Autonomous Vehicle Systems Lab 的 Johannes Betz 教授。2022–23 年他在香港科技大学（广州）担任研究助理，研究可解释驾驶 AI。他在鲁汶大学以优异成绩取得机电工程硕士学位（2021–22），此前在天津大学取得过程装备与控制工程学士学位（2017–21）。"},{"id":"people","title":"PhD mentors and collaborators","url":"#about","match":"\\b(?:johannes|betz|sebastian|schmidt|luigi|palmieri|bosch|wei li)\\b|mentor|collaborators?|who (?:advises|mentors|supervises)|whom? .{0,32}(?:work(?:s|ed)?|collaborate[ds]?) (?:closely )?with|导师|指导|谁.{0,8}(?:合作|共事)|(?:合作|共事).{0,6}谁|(?:跟|和|与)哪.{1,7}(?:合作|共事)|合作伙伴|合作者|博世|\\b(?:ph\\.?d\\s+)?(?:advis[eo]r|supervisor)s?\\b","en":"Prof. Johannes Betz advises Dingrui in TUM’s AVS Lab. Prof. Dr. Wei Li is his PhD mentor. Dingrui works closely with Sebastian Schmidt and has received guidance from Luigi Palmieri at Bosch Research.","zh":"Dingrui 在 TUM 的 AVS Lab 师从 Johannes Betz 教授，博士阶段的 mentor 是 Wei Li 教授。他与 Sebastian Schmidt 密切合作，也曾得到博世研究院 Luigi Palmieri 的指导。"},{"id":"meeting","title":"Request a time slot on Cal.com","url":"https://cal.com/dingrui-wang-3ruhz9/coffee-chat","match":"coffee|calendly|\\bmeetings?\\b|meet (?:up|you|him|dingrui)|can we meet|google meet|time slots?|your availability|his availability|book (?:a |an )?(?:call|chat|time|appointment|slot)|schedule (?:a |an )?(?:call|chat|time|appointment)|约谈|约时间|约个|约见|预约|约咖啡|喝咖啡|(?:安排|约).{0,5}(?:会议|会面|见面|面谈|电话|聊聊)|约会面|\\bcal\\.com\\b|(?:book|schedule|request|reserve).{0,14}slot|约个时间|申请时间","en":"Pick a time on Cal.com for a 30-minute Google Meet and include a topic. Dingrui reviews each request. The slot stays open until he accepts, so wait for the confirmation email before making plans.","zh":"在下面的 Cal.com 链接选一个方便的 30 分钟时段，写下想聊的话题。Dingrui 会亲自审批。待批期间时段仍然开放，他同意后你才会收到 Google Meet 会议邀请。"},{"id":"contact","title":"Contact Dingrui","url":"#contact","match":"contact|e-?mail|reach|message|collaborat|connect|hire|linkedin|scholar profile|social|联系方式|联系|邮箱|邮件|合作|招募|怎么找|get in touch|write to him|contact info|怎么找|合作方式|support (?:his|dingrui)|get involved|合作机会|参与研究","en":"You can reach Dingrui at dingrui.wang@tum.de. For a 30-minute coffee chat, choose a time on Cal.com via the contact section. Dingrui reviews each request before confirming.","zh":"可以发邮件到 dingrui.wang@tum.de 联系 Dingrui。想约 30 分钟的 Coffee Chat，可以从主页底部进入 Cal.com 选择时段。Dingrui 同意后，会议才会确认。"},{"id":"cs336","title":"Stanford CS336","url":"https://cs336.stanford.edu/","match":"cs[ -]?336|斯坦福|stanford","en":"Stanford CS336, Language Modeling from Scratch, inspired DR-42. This independent project shows tokenization, next-token probabilities and inference timing. This version uses a pretrained Qwen model. Course inspiration implies no institutional affiliation.","zh":"斯坦福大学的 CS336 课程（从零构建语言模型）启发了 DR-42 这个独立项目。点击 View trace 可以观察分词、下一个 token 的候选概率和推理耗时。这一版使用 Qwen 预训练模型。"},{"id":"dr42","title":"Inside DR-42","url":"#system","match":"dr[ -]?42|how (do you work|are you built|does this work|does this site)|this (assistant|site|website|agent|model)|inference|qwen|tokeniz|pretrain|pre.train|gpu|you powered|model are you|voice input|这个网站|推理系统|预训练|语音|你是什么|你是谁|用的什么模型|who built you|which llm|how were you trained|training data|training the model|llama.cpp|assistant|chatbot|speech input|asr|语音助手|网站|谁训练|训练模型|how.*trained|model weights|where.*model|portfolio assistant|你怎么|什么大模型|\\bcpu\\b|hardware|how.*(?:run|built|served)|parallelism|parallel infer|concurren|quantization|context (?:length|window)|per slot|token probab|decode speed|prefill|using.*model|what.*model.*use|算力|硬件|用什么模型|并行|并发|量化|上下文窗口|解码|大模型推理|哪个模型|用什么跑|分词器|你.*模型|自研模型|自己.*训练","en":"DR-42 is Dingrui’s portfolio assistant. It matches questions to public biographical and research notes, then streams text generated by a pretrained Qwen model using llama.cpp. X-ASR handles English and Chinese voice input. The system panel displays tokenization, candidate probabilities and timings. Qwen supplied the pretrained weights. This version does not use a model trained from scratch by Dingrui. No fine-tuning on personal data was used.","zh":"DR-42 是 Dingrui 的个人主页助手。第一版从公开资料中检索相关内容，使用 llama.cpp 运行 Qwen 预训练模型并流式返回结果，通过 X-ASR 识别中英文语音。系统面板可查看真实分词、候选 token 和耗时。尚未使用 Dingrui 自己训练的模型。 个人公开资料在推理时检索，没有用来微调权重。"},{"id":"bytedance","title":"ByteDance · 2026","url":"#experience","match":"byte[ -]?dance|字节","en":"Dingrui worked as a research intern at ByteDance in Beijing in 2026.","zh":"Dingrui 于 2026 年在北京的字节跳动担任研究实习生。"},{"id":"neura","title":"NEURA Robotics","url":"#experience","match":"\\bneura\\b|纽拉","en":"Dingrui joined NEURA Robotics in Metzingen in November 2026 as an AI engineering intern working on robot learning. Specific internal projects are not listed on his public profile.","zh":"Dingrui 于 2026 年 11 月加入位于 Metzingen 的 NEURA Robotics，担任 AI 工程实习生，研究机器人学习。个人主页没有披露具体内部项目。"},{"id":"inceptio","title":"Inceptio Technology","url":"#experience","match":"inceptio|嬴彻","en":"In 2023 Dingrui was a research intern at Inceptio Technology in Shanghai. His work there focused on motion prediction.","zh":"2023 年，Dingrui 在上海的嬴彻科技（Inceptio Technology）担任研究实习生，研究运动预测。"},{"id":"bilibili","title":"Bilibili · Dingrui Wang","url":"https://space.bilibili.com/3546840993631170","match":"bili\\s*bili|哔哩哔哩|[bＢ]\\s*站|视频账号|视频主页|social media|video channel|parkring|火柴人|stick figure|animation vs\\.? math|BV1seaz6NEDV","en":"Dingrui publishes AI videos as parkring on Bilibili. Watch Stick Figure vs. Math in the For fun section of this page.","zh":"Dingrui 的 B 站账号是 parkring。可以在个人主页的 For fun 区观看《火柴人 VS 数学》。"},{"id":"xprofile","title":"X · @dingrui_wang42","url":"https://x.com/dingrui_wang42","match":"twitter|dingrui_wang42|x\\.com|\\bx (?:account|profile|handle)\\b|\\bon x\\b|推特|[xX] ?(?:账号|帐号|主页|平台)","en":"Dingrui’s X handle is @dingrui_wang42. His X profile is linked beside his name on this page.","zh":"Dingrui 的 X（推特）账号是 @dingrui_wang42，个人简介旁有直达链接。"}];
 const $=id=>document.getElementById(id);
 const select=sel=>document.querySelector(sel);
 const all=sel=>[...document.querySelectorAll(sel)];
@@ -641,7 +646,9 @@ function lookup(question){
  const score=q=>PROFILE.map(d=>[d,(q.match(new RegExp(d.match,'gi'))||[]).length+(new RegExp(d.match,'i').test(q)&&['target','dualad','esp','contact','dr42'].includes(d.id)?4:0)]).filter(r=>r[1]>0).sort((a,b)=>b[1]-a[1]);
  let result=score(question);
  if(!result.length&&previous.length)result=score(previous.at(-1));
- const item=result.find(([d])=>d.id==='meeting')?.[0]||result.find(([d])=>d.id==='people')?.[0]||result[0]?.[0];
+ const item=result.find(([d])=>d.id==='meeting')?.[0]||
+  PROFILE.find(d=>d.guide&&result.some(([hit])=>hit===d))||
+  result.find(([d])=>d.id==='people')?.[0]||result[0]?.[0];
  return item?{text:item[zh?'zh':'en'],sources:[item.id]}:{text:zh?'暂时无法连接模型。你可以直接浏览下方的研究与经历。':'I couldn’t find that in the profile. You can browse Dingrui’s papers and experience below.',sources:['papers','industry']};
 }
 function tail(){thread.scrollTop=thread.scrollHeight}
@@ -715,13 +722,20 @@ function beginChat(from,user,answer){
 
 const starters=all('#starters button');
 for(const button of starters)button.onclick=()=>ask(button.textContent);
-async function ask(question){
+// One relevant follow-up after the bio, without adding another row on the landing screen.
+const followUps={
+ about:['impression','What’s Dingrui like?','Dingrui 是个什么样的人？'],
+ impression:['aiValues','Why go all in on AI?','他为什么选择 All in AI？'],
+ aiValues:['builder','Does he think like a founder?','他有创业者的思维吗？'],
+ builder:['growth','What could he improve?','他最需要改进的地方是什么？']
+};
+async function ask(question,prepared){
  if(!question||active||voiceBusy())return;
  finishGreeting();closeDialogs();notice();$('voiceNotice').hidden=true;
  if(location.hash&&location.hash!=='#home')history.replaceState(null,'',location.pathname+location.search+'#home');
  const start=performance.now(),turn={controller:new AbortController(),stopped:false};
  const saved=starters.find(b=>b.textContent.toLowerCase()===question.toLowerCase());
- const note=saved&&docs[saved.dataset.note];
+ const note=prepared||saved&&docs[saved.dataset.note];
  const request=note?null:fetch(API+'ask',{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,previous:previous.slice(-2)}),signal:turn.controller.signal});
  const scrolled=scrollY>0,from=beforeChat();
  toggleChat(true);
@@ -796,7 +810,7 @@ async function ask(question){
  }
  try{
   if(note){
-   mode='prepared';status='Prepared answer';text=note.en;trace.sources=[note.id];done=true;
+   mode='prepared';status='Prepared answer';text=note[trace.zh?'zh':'en'];trace.sources=[note.id];done=true;
    return;
   }
   const r=await request;
@@ -840,7 +854,14 @@ async function ask(question){
    body.className='text';body.textContent=text;
    for(const id of trace.sources){const li=el('li');li.append(sourceLink(id));refs.append(li)}
    addTools(answer,text,mode==='live'&&trace.first?trace:null,status);
-   if(!turn.stopped&&mode!=='guide')previous=[...previous.slice(-1),question];
+   const next=followUps[trace.sources[0]];
+   if(next&&done&&!turn.stopped){
+    const button=el('button','follow-up',next[trace.zh?2:1]);
+    button.append(icon('send'));
+    button.onclick=()=>ask(next[trace.zh?2:1],docs[next[0]]);
+    answer.append(button);
+   }
+   if(!turn.stopped&&mode!=='guide'&&!docs[trace.sources[0]]?.guide)previous=[...previous.slice(-1),question];
    cancelAnimationFrame(paint);
    if(!text||!trace.first)latest=null;
    flow.finish(trace,turn.stopped?'stopped':!done&&trace.first?'interrupted':mode,status);
@@ -870,6 +891,47 @@ if('IntersectionObserver' in window){
  all('[data-src]').forEach(n=>lazy.observe(n));
 }else all('[data-src]').forEach(hydrate);
 if(location.hash==='#system')showDialog('panel');
+
+// One empty, non-blocking request after first load and visibility. No page URL,
+// referrer, persistent identifier or chat content goes into the counter.
+(()=>{
+ const box=$('skipCounting'),pref='skipCounting';
+ const privateMode=()=>navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||window.doNotTrack==='1';
+ function optOut(){
+  try{return localStorage.getItem(pref)==='1'}catch{return true}
+ }
+ box.disabled=privateMode();
+ box.checked=box.disabled||optOut();
+ const state=$('countingStatus');
+ if(box.disabled)state.textContent='Your browser has requested privacy. Counting is off.';
+ box.onchange=()=>{
+  try{
+   if(box.checked)localStorage.setItem(pref,'1');
+   else localStorage.removeItem(pref);
+   state.textContent=box.checked?'Future page views on this browser will be skipped.':'Counting will resume on your next visit.';
+  }catch{state.textContent='Browser storage is unavailable. Counting is off.'}
+ };
+ function fromLink(){
+  if(location.hash==='#privacy')showDialog('privacy');
+ }
+ fromLink();
+ addEventListener('hashchange',fromLink);
+ $('privacy').addEventListener('close',()=>{
+  if(location.hash==='#privacy')history.replaceState(null,'',location.pathname+location.search);
+ });
+ if(box.checked||location.hash==='#privacy'||!['dingrui.dev','www.dingrui.dev'].includes(location.hostname))return;
+ function ready(){
+  if(document.visibilityState!=='visible'){
+   document.addEventListener('visibilitychange',ready,{once:true});return;
+  }
+  setTimeout(()=>{
+   if(document.visibilityState!=='visible'||privateMode()||box.checked||optOut())return;
+   fetch(API+'status?view=visit',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,redirect:'error'}).catch(()=>{});
+  },800);
+ }
+ if(document.readyState==='complete')ready();
+ else addEventListener('load',ready,{once:true});
+})();
 
 // Public, measured inference events. The moving layer diagram explains topology,
 // never a claim about a particular activation or the current layer in execution.
@@ -1611,53 +1673,94 @@ const companion=(()=>{
  const project=([x,y,z])=>[160+805*(z*cos(yaw)+x*sin(yaw)),160+805*((y-.093)*cos(pitch)+(x*cos(yaw)-z*sin(yaw))*sin(pitch))];
  const line=(a,b,color,width)=>{ink.beginPath();ink.moveTo(...a);ink.lineTo(...b);ink.strokeStyle=color;ink.lineWidth=width*1.95;ink.stroke()};
  const disk=(x,y,r,fill)=>{ink.beginPath();ink.arc(x,y,r*1.9,0,2*PI);ink.fillStyle=fill;ink.fill()};
-  function quadruped(p,heading,stride,sprint){
-   const gait=stride*2*PI/.20,ground=.19;
-   const body=ground-.144+.004*cos(2*gait)+sprint*(.019+.009*sin(2*gait));
-   const at=(x,y,z)=>project([p[0]+x*cos(heading)+z*sin(heading),y,p[2]+z*cos(heading)-x*sin(heading)]);
-   c.lineCap='round';c.lineJoin='round';
-   line(at(0,ground,-.09),at(0,ground,.09),'#010d1a90',26);
-   // Blend a diagonal trot into a gallop. The hind pair push off just before
-   // the front pair reach forward. Both pairs briefly leave the ground.
-   if(sprint){
-    c.globalAlpha=sprint;
-    line(at(0,body-.011,-.19),at(0,body-.011,-.114),'#ffce73',3.5);
-    line(at(0,body+.017,-.169),at(0,body+.017,-.124),mint,3);
-    c.globalAlpha=1;
-   }
-   function legs(side){
-    for(const end of [-1,1]){
-     const phase=(1+stride/.2+(end*side<0?.5:0)-end*(side>0?.44:.05)*sprint)%1;
-     const stance=.5-.18*sprint,swing=PI*max(0,(phase-stance)/(1-stance));
-     const dz=(.05+.042*sprint)*(phase<stance?1-2*phase/stance:-cos(swing));
-     const lift=(.036+.018*sprint)*sin(swing);
-     const hip=.072*end,x=.043*side,dy=ground-lift-body;
-     const dist=Math.hypot(dz,dy),bend=Math.sqrt(max(0,.088**2-dist**2/4))/dist;
-     const a=at(x,body,hip),b=at(x,body+dy/2+dz*bend,hip+dz/2-dy*bend),f=at(x,ground-lift,hip+dz);
-     line(a,b,'#09162a',13);line(b,f,'#071021',8);
-     line(a,b,side>0?white:'#829abe',8);line(b,f,'#8da9c5',5);
-     disk(...b,5,'#12273e');disk(...b,2.4,mint);disk(...f,4,'#546d8c');
+ const mix=(a,b,t)=>a+(b-a)*t;
+ // A rotary gallop has two flights. At phase 0 the body is long and at
+ // phase 0.5 the hind feet pass outside the forefeet, under a flexed spine.
+ // Paw positions in the sagittal plane, forward/down in mm, 10 samples per cycle.
+ const front=[[175,116],[162,177],[94,190],[6,190],[-44,161],[-44,148],[-6,131],[56,116],[120,111],[158,99]];
+ const rear=[[-176,114],[-163,109],[-122,108],[-57,113],[19,129],[46,146],[38,183],[-38,190],[-128,190],[-173,158]];
+ function paw(path,t,axis){
+  const u=(t%1)*10,i=Math.floor(u),f=u-i;
+  const a=path[(i+9)%10][axis],b=path[i][axis],d=path[(i+1)%10][axis],e=path[(i+2)%10][axis];
+  return (b+.5*f*(d-a+f*(2*a-5*b+4*d-e+f*(3*(b-d)+e-a))))*.001;
+ }
+ function quadruped(p,heading,stride,sprint){
+  const cycle=(stride/.2%1+1)%1,gait=cycle*2*PI,ground=.19;
+  const fold=sprint*(.5-.5*cos(gait)),lean=.008*sin(gait)*sprint;
+  const body=mix(.046+.004*cos(2*gait),.061-.011*cos(2*gait),sprint)-.028*fold;
+  const hip=.072+.014*sprint-.022*fold;
+  const height=end=>body+.033*fold+end*lean;
+  const at=(x,y,z)=>project([p[0]+x*cos(heading)+z*sin(heading),y,p[2]+z*cos(heading)-x*sin(heading)]);
+  c.lineCap='round';c.lineJoin='round';
+  line(at(0,ground,-.09),at(0,ground,.09),'#010d1a90',26-7*sprint*cos(2*gait));
+  function legs(side){
+   for(const end of [-1,1]){
+    const trot=(cycle+(end*side<0?.5:0))%1,swing=PI*max(0,2*trot-1);
+    const y=height(end),z=hip*end,x=.043*side;
+    let fz=.072*end+.05*(trot<.5?1-4*trot:-cos(swing)),fy=ground-.036*sin(swing);
+    if(sprint){
+     // The leading side reverses between the front and back pairs.
+     const t=cycle+1+.042*side*end,path=end>0?front:rear;
+     fz=mix(fz,paw(path,t,0),sprint);
+     fy=mix(fy,min(ground,paw(path,t,1)),sprint);
     }
+    const a=at(x,y,z),f=at(x*(1-end*.31*fold),fy,fz);
+    // Opposing elbows and stifles. Solve for the ankle before the knee so
+    // the rear hock can fold forward and push back through toe-off.
+    const az=fz-end*(.022*sprint-.060*fold),ay=fy-.024*sprint+(end>0?.033:.005)*fold;
+    const dz=az-z,dy=ay-y,dist=Math.hypot(dz,dy);
+    const reach=sprint*max(0,cos(gait));
+    const bend=(1-.81*reach)*Math.sqrt(max(0,(.088-.02*sprint)**2-dist**2/4))/max(.001,dist);
+    const knee=max(.037*sprint,dy/2+end*dz*bend);
+    const b=at(x,y+knee,z+dz/2-end*(dy*bend+.022*fold));
+    const ankle=at(x,ay,az),near=side*cos(yaw+heading)>0;
+    line(a,b,'#09162a',13);line(b,ankle,'#071021',8);
+    if(sprint)line(ankle,f,'#071021',8);
+    line(a,b,near?white:'#829abe',8);line(b,ankle,near?'#b6cadd':'#70839f',5);
+    if(sprint)line(ankle,f,near?'#a1bacd':'#506882',4);
+    disk(...b,5,'#12273e');disk(...b,2.4,mint);disk(...f,4.7,'#182940');
    }
-   const side=cos(yaw+heading)>0?1:-1;
-   legs(-side);
-   const box=(x,y,z,w,h,l,colors)=>{
-    const pts=Array.from({length:8},(_,i)=>at(x+(i&1?w:-w),y+(i&2?h:-h),z+(i&4?l:-l)));
-    const b=side>0?1:0,e=sin(yaw+heading)>0?0:4;
-    for(const [j,face] of [[0,[b,b+2,b+6,b+4]],[1,[e,e+1,e+3,e+2]],[2,[0,1,5,4]]]){
-     c.beginPath();for(const i of face)c.lineTo(...pts[i]);c.closePath();c.fillStyle=colors[j];c.fill();c.strokeStyle='#15223a';c.lineWidth=1.5;c.stroke();
-    }
-   };
-   box(0,body,0,.043,.033,.104,['#a7c3d6','#6b85a4',white]);
-   box(0,body-.041,-.025,.031,.009,.045,['#1e3448','#384f6a','#506985']);
-   const nose=.119+.014*sprint;
-   box(0,body-.006,nose,.039,.028,.022,['#213547','#142236','#536881']);
-   line(at(-.028,body-.01,nose+.024),at(.028,body-.01,nose+.024),mint,4);
-   legs(side);
-   for(const end of [-1,1]){disk(...at(side*.05,body,end*.071),8,'#16263b');disk(...at(side*.05,body,end*.071),4.6,'#bad0de')}
-   line(at(side*.045,body,-.028),at(side*.045,body,.028),'#173047',5);
-   line(at(side*.045,body,-.02),at(side*.045,body,.02),mint,2);
   }
+  const side=cos(yaw+heading)>0?1:-1;
+  legs(-side);
+  const box=(x,y,z,w,h,l,colors,turn=0)=>{
+   const s=sin(turn),k=cos(turn);
+   const pts=Array.from({length:8},(_,i)=>{
+    const dy=i&2?h:-h,dz=i&4?l:-l;
+    return at(x+(i&1?w:-w),y+dy*k+dz*s,z+dz*k-dy*s);
+   });
+   const b=side>0?1:0,e=sin(yaw+heading)>0?0:4;
+   for(const [j,face] of [[0,[b,b+2,b+6,b+4]],[1,[e,e+1,e+3,e+2]],[2,[0,1,5,4]]]){
+    c.beginPath();for(const i of face)c.lineTo(...pts[i]);c.closePath();c.fillStyle=colors[j];c.fill();c.strokeStyle='#15223a';c.lineWidth=1.5;c.stroke();
+   }
+  };
+  const shell=['#a7c3d6','#6b85a4',white];
+  const motor=['#1e3448','#384f6a','#506985'];
+  const spine=end=>Math.atan2((height(end)-body)*end,hip);
+  if(sprint){
+   // A narrow stabilizer unfolds as the robot lowers into the sprint.
+   const root=at(0,height(-1),-hip),mid=at(0,height(-1)-.023*sprint,-hip-.056*sprint);
+   const tip=at(0,height(-1)-(.033+.021*sin(gait-.5))*sprint,-hip-.096*sprint);
+   line(root,mid,'#172a43',11);line(mid,tip,'#1b314a',7);
+   line(root,mid,white,6);line(mid,tip,mint,3);
+   for(const end of [-1,1]){
+    const t=spine(end),length=hip+.03;
+    box(0,body+end*length*.5*sin(t),end*length*.5*cos(t),.043,.032,length*.52,shell,t);
+   }
+  }else box(0,body,0,.043,.033,.104,shell);
+  box(0,body-.041+.014*fold,-.025,.031,.009,.045,motor,spine(-1)*.52);
+  const nose=.119+.015*sprint-.013*fold,eye=height(1)-.006-.021*fold;
+  if(sprint)line(at(0,height(1),hip),at(0,eye,nose),'#16263b',17);
+  box(0,eye,nose,.039,.028,.022,['#213547','#142236','#536881']);
+  line(at(-.028,eye-.004,nose+.024),at(.028,eye-.004,nose+.024),mint,4);
+  legs(side);
+  for(const end of [-1,1]){
+   const joint=at(side*.05,height(end),end*hip);
+   disk(...joint,8,'#16263b');disk(...joint,4.6,'#bad0de');
+  }
+  line(at(side*.045,body,-.028),at(side*.045,body,.028),'#173047',5);
+  line(at(side*.045,body,-.02),at(side*.045,body,.02),mint,2);
+ }
  function draw(angle,tilt,pace,sprint=0){
   yaw=angle;pitch=tilt;ink.clearRect(0,0,320,320);
   quadruped([0,0,0],0,pace,sprint);
@@ -1707,19 +1810,26 @@ const companion=(()=>{
  function inHeader(head,dt){
   const a=brand.getBoundingClientRect(),z=theme.getBoundingClientRect();
   const size=innerWidth<600?34:38,lo=a.right+size*.33,hi=z.left+z.width*.5-size*.43;
-  const span=max(1,hi-lo),duration=max(2700,span*7.3);
+  const span=max(1,hi-lo),duration=max(3200,span*7.3);
   let sprint=0;
   if(dt&&walk<1){
    // Pick a short stretch once per crossing. Keep both contacts at trotting speed.
-   if(!walk)burst=burst&&Math.random()<.54?null:{
-    start:.11+Math.random()*.23,length:.38+Math.random()*.14,extra:2.7+Math.random()
-   };
+   if(!walk){
+    const length=.53+Math.random()*.07;
+    // At full gallop leave at least one full stride between the two ramps,
+    // even on a narrow phone. Both ramps together cover 52% of the burst.
+    const limit=duration*length*.48/385-1;
+    burst=burst&&Math.random()<.54?null:{
+     start:.1+Math.random()*.2,length,extra:min(2.7+Math.random(),limit)
+    };
+   }
    if(burst){
     const t=(walk-burst.start)/burst.length;
     sprint=ease(clamp(min(t/.23,(1-t)/.29)));
    }
    const step=min(1-walk,dt*(1+sprint*(burst?.extra||0))/duration);
-   steps+=span*step*.0037/(1+sprint);
+   // Keep the full leg cycle legible on a short phone-sized track as well.
+   steps+=mix(span*step*.0037,dt*(.00069+.00018*clamp(span/950)),sprint);
    walk+=step;
    if(walk>=1)bump(side>0?theme:brand,side);
   }else if(walk>=1&&(pause+=dt)>=670){
@@ -1727,9 +1837,8 @@ const companion=(()=>{
   }
   const returning=ease(clamp((pause-370)/300));
   return {x:lo+span*(side>0?walk:1-walk),y:head.top+head.height/2,size,turn:0,
-          angle:-.43-PI*(side>0?0:1)-side*PI*returning,tilt:.27,pace:steps,sprint};
+          angle:-.43+.32*sprint-PI*(side>0?0:1)-side*PI*returning,tilt:.27-.14*sprint,pace:steps,sprint};
  }
- const mix=(a,b,t)=>a+(b-a)*t;
  const rotate=(a,b,t)=>a+Math.atan2(sin(b-a),cos(b-a))*t;
  // Start each transfer from the exact last frame. Its endpoint follows the live
  // reconstruction or scroll thumb. Both coordinates stay between the endpoints.
@@ -2787,7 +2896,7 @@ function crossingDemo(root,c,slider,out,repaint){
    if(!e.isIntersecting&&player)unload();
   },{rootMargin:'150px'}).observe(poster.parentElement);
  }
- const copy=$('copyEmail'),email=select('#contact .request').pathname;
+ const copy=$('copyEmail'),email=select('.profile-links a[href^="mailto:"]').pathname;
  copy.hidden=false;
  let resetCopy;
  copy.onclick=async()=>{

@@ -22,23 +22,29 @@ The driver module and its five textures load only when you enter the cab. WebGL 
 
 ## Journey and contact
 
-The robot dog first appears in the navigation bar when the profile comes into view. Watch for an occasional sprint as it runs between my name and the theme switch. Each contact toggles their colors. The dog runs straight into the Target-Bench reconstruction when you reach the research section and follows the right edge below it. Reversing the scroll brings it back along the same route. Drag the right-hand position control to scroll or use the arrow keys, Page Up, Page Down, Home and End.
+The robot dog first appears in the navigation bar when the profile comes into view. During a sprint its back flexes, the hind legs swing under the body and all four feet leave the ground twice per stride. The gait is inspired by the [two flight phases of a cheetah’s gallop](https://www.nature.com/articles/s41598-021-88879-0). Each contact toggles their colors. The dog runs straight into the Target-Bench reconstruction when you reach the research section and follows the right edge below it. Reversing the scroll brings it back along the same route. Drag the right-hand position control to scroll or use the arrow keys, Page Up, Page Down, Home and End.
 
 The [journey](https://dingrui.dev/#experience) visits seven cities between China and Europe, including two stops in Shanghai. The experience picker initially shows NEURA Robotics, ByteDance and TUM. The map and picker work independently. Scroll, swipe, click or use the arrow keys to select a role. Press play on the map to resume the tour. The map pauses offscreen. With reduced motion enabled, the route stays still and research demos wait for playback.
 
 A single locally hosted map uses [Natural Earth shaded relief](https://www.naturalearthdata.com/downloads/50m-raster-data/50m-shaded-relief/), [land](https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/), lakes and boundaries. Highlighted regions use simplified [Natural Earth outlines](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/), enlarged where necessary for visibility.
 
-The [For fun](https://dingrui.dev/#videos) section loads the video player after you press play. The view count is a snapshot. Click the title to open the original video on Bilibili.
+The [Projects for Fun](https://dingrui.dev/#videos) section loads the video player after you press play. The view count is a snapshot. Click the title to open the original video on Bilibili.
 
-The [coffee chat link](https://dingrui.dev/#contact) opens a draft in your email app. Include a topic, two possible times and your time zone. I review requests personally and send a Google Meet invitation to confirm.
+[Request a coffee chat](https://dingrui.dev/#contact) opens Cal.com in a new tab. Pick a time for a 30-minute Google Meet. I review each request before the meeting is confirmed. Pending requests leave the time available.
 
 ## Chat
 
 The three suggested questions open prepared answers locally, even if the inference service is busy. For custom questions, DR-42 retrieves public profile notes and streams answers from a separate server. Some answers appear sentence by sentence while the server checks profile details. A labeled extract is available if the service is busy or unreachable.
 
+Choose **Who is Dingrui?** and follow up with **What’s Dingrui like?** or **Why go all in on AI?** The profile distinguishes Dingrui’s views on AI from the assistant’s impressions. These answers, collaborator roles and booking instructions use reviewed bilingual notes.
+
 During generation, select an input token to inspect its ID and a sample of its embedding. The layer animation illustrates the [model architecture](https://huggingface.co/Qwen/Qwen3.5-4B/blob/main/config.json). The progress, token probabilities and timings come from the running model. Open a stage for an explanation, replay the next-token choices, or use **View trace** for the sources and timing breakdown.
 
 Voice input is optional. Start recording explicitly, then review the transcription before sending your question. The app keeps the conversation in tab memory. Its Privacy panel explains what is sent to the server.
+
+## Page counts
+
+A first-party counter keeps separate daily totals by approximate country or region and by device type for a 30-day reporting window. It estimates the region on the server with a local copy of [IP to Country Lite from DB-IP](https://db-ip.com/db/download/ip-to-country-lite) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The counter stores no raw addresses, browser identifiers, referrers or chat data. Repeat visits may count again. [Turn off page counts](https://dingrui.dev/#privacy) or enable Global Privacy Control or Do Not Track in your browser.
 
 ## Preview and deployment
 
