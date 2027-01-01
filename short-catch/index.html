@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b13">
+<meta name="color-scheme" content="dark light">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Short Catch · Catching both rocket stages in 66 lines of Python · Dingrui Wang</title>
+<meta name="description" content="Watch Super Heavy and Starship return to the same tower, then inspect the equations, 3D models and flight data behind Dingrui Wang’s simulation.">
+<link rel="canonical" href="https://dingrui.dev/short-catch/">
+<link rel="alternate" hreflang="en" href="https://dingrui.dev/short-catch/">
+<link rel="alternate" hreflang="zh-Hans" href="https://dingrui.dev/short-catch/zh.html">
+<meta property="og:title" content="Short Catch · Catching both stages in 66 lines of Python">
+<meta property="og:description" content="An independent simulation of two rocket catches, from the first engine command to the last second of sway.">
+<meta property="og:image" content="https://dingrui.dev/short-catch/cover.webp">
+<meta property="og:url" content="https://dingrui.dev/short-catch/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="flight.css?v=c28e07bad3df">
+<script src="flight.js?v=e158f89590dc" defer></script>
+</head>
+<body id="top">
+<header class="hero">
+ <picture><source media="(max-width:690px)" srcset="cover.webp"><img class="horizon" src="reentry.webp" alt="" width="2160" height="1080" fetchpriority="high"></picture>
+ <nav class="wrap" aria-label="Project">
+  <a class="back" href="../#videos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Dingrui Wang</a>
+  <div class="sections">
+   <a href="#physics">Physics</a>
+   <a href="#models">3D models</a>
+   <a href="#trials">Results</a>
+  </div>
+  <a class="language" lang="zh-Hans" hreflang="zh-Hans" href="zh.html">中文</a>
+ </nav>
+ <div class="wrap hero-copy">
+  <div class="eyebrow"><span class="mark" aria-hidden="true"></span>Independent flight simulation</div>
+  <h1>Short Catch</h1>
+  <p>Can 66 lines of Python catch both stages of a rocket on the same pair of tower arms?</p>
+  <div class="films">
+   <a class="primary" data-film="mission" href="mission.mp4"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2Q3 .5 4.5 1.5L14 7Q15.5 8 14 9L4.5 14.5Q3 15.5 3 14Z"/></svg>Watch the film <time datetime="PT2M31S">2:31</time></a>
+   <a class="secondary" data-film="catches" href="catches.mp4">Both catches <time datetime="PT22S">0:22</time></a>
+  </div>
+ </div>
+ <div class="wrap frame-info">
+  <a href="#idea"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>Inside the simulation</a>
+  <span>Starship reentry <b>T+22:23:00</b><i></i>52.8 km<i></i>Mach 13.74</span>
+ </div>
+</header>
+<main class="wrap">
+ <section id="idea" class="opening">
+  <div>
+   <div class="eyebrow">Motivation</div>
+   <h2>It started with a pen.</h2>
+   <p>I saw <a href="https://x.com/Trinkle23897/status/2137789994047852852">@Trinkle23897</a> make a simulated hand spin a pen with just 365 bytes of Python. I wanted to see how far I could take the same idea. Could a tiny program steer a rocket as its centre of mass shifts by metres during a burn?</p>
+   <p>I wrote the feedback rules, then used <a href="https://trinkle23897.github.io/beating-neural-nets/">heuristic learning</a> to tune them across 384 training scenarios. The resulting <strong>66 lines</strong> take over at each stage’s landing burn. Every 25 ms the controller commands engines, nozzles, control surfaces and attitude jets. The steps get shorter near contact.</p>
+   <p class="note">Separate modules handle the earlier flight, sensor fusion and tower arms. The same simulation covers hot staging, orbit, release of 24 payloads and reentry.</p>
+  </div>
+  <figure class="pair">
+   <img src="models.webp" loading="lazy" decoding="async" width="1560" height="840" alt="Super Heavy above Starship, orthographic views at the same scale">
+   <figcaption class="sr">Programmed geometry and controller handover</figcaption>
+   <table>
+    <thead><tr><th>Stage</th><th>Length</th><th>Handover height¹</th><th>To contact</th></tr></thead>
+    <tbody>
+     <tr><th scope="row">Super Heavy</th><td>72 m</td><td>4,847 m</td><td>28.59 s</td></tr>
+     <tr><th scope="row">Starship</th><td>52 m</td><td>979 m</td><td>20.36 s</td></tr>
+    </tbody>
+   </table>
+   <p class="note">¹ Estimated height above each stage’s catch point. Both meshes are shown to scale.</p>
+  </figure>
+ </section>
+ <section id="physics">
+  <div class="section-title">
+   <div class="eyebrow">Flight dynamics</div>
+   <h2>What the simulator solves</h2>
+   <p>A command changes a valve or a surface. The forces that follow determine where the rocket goes. These equations show the main terms in the solver. Select a point on any plot to read the values from the simulated flight.</p>
+  </div>
+  <article class="model" id="motion">
+   <div class="explain">
+    <h3><span>01</span>A moving centre of mass</h3>
+    <p>Super Heavy used nearly 90 tonnes of propellant between ignition and first contact. The centre of mass moved <strong>3.94 m</strong> towards the nose. That changes both the nozzle’s lever arm and the resistance to rotation.</p>
+    <table class="numbers">
+     <thead><tr><th>Super Heavy</th><th>Ignition</th><th>Contact</th></tr></thead>
+     <tbody>
+      <tr><th scope="row">Mass <small>t</small></th><td>411.65</td><td>321.75</td></tr>
+      <tr><th scope="row">Axial centre <small>m</small></th><td>−11.77</td><td>−7.83</td></tr>
+      <tr><th scope="row">Pitch inertia <small>10⁶ kg·m²</small></th><td>169.28</td><td>145.97</td></tr>
+     </tbody>
+    </table>
+   </div>
+   <div class="equations">
+    <h4>Six degrees of freedom</h4>
+    <div class="math">
+     <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi mathvariant="bold">v</mi><mo>˙</mo></mover><mo>=</mo><mfrac><mrow><mo>∑</mo><mi mathvariant="bold">F</mi></mrow><mi>m</mi></mfrac><mo>+</mo><msub><mi mathvariant="bold">g</mi><msub><mi>J</mi><mn>2</mn></msub></msub><mo>−</mo><mn>2</mn><mi mathvariant="bold">Ω</mi><mo>×</mo><mi mathvariant="bold">v</mi><mo>−</mo><mi mathvariant="bold">Ω</mi><mo>×</mo><mo stretchy="false">(</mo><mi mathvariant="bold">Ω</mi><mo>×</mo><mi mathvariant="bold">r</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\dot{\mathbf v}=\frac{\sum\mathbf F}{m}+\mathbf g_{J_2}-2\boldsymbol\Omega\times\mathbf v-\boldsymbol\Omega\times(\boldsymbol\Omega\times\mathbf r)</annotation></semantics></math>
+     <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="bold-italic">τ</mi><mo>=</mo><mi mathvariant="bold">I</mi><mo stretchy="false">(</mo><mover accent="true"><mi mathvariant="bold-italic">ω</mi><mo>˙</mo></mover><mo>+</mo><mi mathvariant="bold">Ω</mi><mo>×</mo><mi mathvariant="bold-italic">ω</mi><mo stretchy="false">)</mo><mo>+</mo><msub><mi mathvariant="bold-italic">ω</mi><mi>I</mi></msub><mo>×</mo><mo stretchy="false">(</mo><mi mathvariant="bold">I</mi><msub><mi mathvariant="bold-italic">ω</mi><mi>I</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\boldsymbol\tau=\mathbf I(\dot{\boldsymbol\omega}+\boldsymbol\Omega\times\boldsymbol\omega)+\boldsymbol\omega_I\times(\mathbf I\boldsymbol\omega_I)</annotation></semantics></math>
+     <div class="expr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>z</mi><mi>c</mi></msub><mo>=</mo><mfrac><mrow><mo>∑</mo><msub><mi>m</mi><mi>i</mi></msub><msub><mi>z</mi><mi>i</mi></msub></mrow><mrow><mo>∑</mo><msub><mi>m</mi><mi>i</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">z_c=\frac{\sum m_i z_i}{\sum m_i}</annotation></semantics></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mo>⊥</mo></msub><mo>=</mo><mo>∑</mo><mrow><mo fence="true">[</mo><msub><mi>I</mi><mi>i</mi></msub><mo>+</mo><msub><mi>m</mi><mi>i</mi></msub><mo stretchy="false">(</mo><msub><mi>z</mi><mi>i</mi></msub><mo>−</mo><msub><mi>z</mi><mi>c</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">I_\perp=\sum\left[I_i+m_i(z_i-z_c)^2\right]</annotation></semantics></math></div>
+    </div>
+    <p>The frame rotates with Earth. The solver sums non-gravitational forces and uses the mid-step mass during powered descent. The inertial angular rate is <i>ω</i><sub>I</sub> = <i>ω</i> + Ω. The axial coordinate starts at midbody and increases towards the nose.</p>
+    <details>
+     <summary>Earth model and mass properties</summary>
+     <p>Earth’s spin Ω is 7.292115 × 10⁻⁵ rad/s. Gravity includes oblateness with <i>J</i>₂ = 1.08262668 × 10⁻³, equatorial radius 6,378,137 m and μ = 3.986004418 × 10¹⁴ m³/s².</p>
+     <p>The model starts with dry masses of 265 t and 160 t, propellant loads of 3,650 t and 1,600 t, and a 48 t payload. Each step recomputes the centre and two principal inertias from the dry structure, payload and liquid columns. The transverse axes share one inertia.</p>
+    </details>
+   </div>
+  </article>
+  <article class="model" id="propulsion">
+   <div class="explain">
+    <h3><span>02</span>An engine fails to start</h3>
+    <p>I disabled ignition on booster engine E2 without telling the controller. E0 built pressure gradually. E2 stayed at zero. After <strong>0.925 s</strong>, the controller stopped requesting thrust from E2. Both stages still reached the arms.</p>
+    <figure class="trace" data-td="3" data-yd="2" data-prefix="+">
+ <figcaption>Chamber pressure · % of rated<span>+0.925 s</span></figcaption>
+ <div class="plot">
+  <small>60</small><small>0</small>
+  <svg aria-hidden="true" viewBox="0.0 0 1.6 60" preserveAspectRatio="none"><polyline class="s1" points="0.0,0.0 0.025,0.0 0.05,0.0 0.075,0.021 0.1,0.14 0.125,0.416 0.15,0.894 0.175,1.601 0.2,2.553 0.225,3.754 0.25,5.199 0.275,6.875 0.3,8.76 0.325,10.827 0.35,13.044 0.375,15.373 0.4,17.773 0.425,20.2 0.45,22.605 0.475,24.938 0.5,27.147 0.525,29.177 0.55,30.97 0.575,32.526 0.6,33.877 0.625,35.053 0.65,36.077 0.675,36.972 0.7,37.756 0.725,38.445 0.75,39.053 0.775,39.591 0.8,40.069 0.825,40.496 0.85,40.879 0.875,41.224 0.9,41.537 0.925,41.821 0.95,42.545 0.975,43.187 1.0,43.756 1.025,44.265 1.05,44.72 1.075,45.131 1.1,45.502 1.125,45.84 1.15,46.149 1.175,46.433 1.2,46.696 1.225,46.941 1.25,47.17 1.275,47.387 1.3,47.591 1.325,47.785 1.35,47.97 1.375,48.148 1.4,48.32 1.425,48.485 1.45,48.647 1.475,48.804 1.5,48.957 1.525,49.108 1.55,49.255 1.575,49.401 1.6,49.544"/><polyline class="s2" points="0.0,41.675 0.025,41.703 0.05,41.73 0.075,41.757 0.1,41.784 0.125,41.809 0.15,41.835 0.175,41.86 0.2,41.885 0.225,41.909 0.25,41.933 0.275,41.959 0.3,41.982 0.325,42.01 0.35,42.035 0.375,42.065 0.4,42.094 0.425,42.128 0.45,42.164 0.475,42.203 0.5,42.246 0.525,42.293 0.55,42.347 0.575,42.406 0.6,42.471 0.625,42.543 0.65,42.621 0.675,42.706 0.7,42.794 0.725,42.889 0.75,42.986 0.775,43.088 0.8,43.191 0.825,43.296 0.85,43.403 0.875,43.509 0.9,43.618 0.925,43.618 0.925,0.0 0.95,0.0 0.975,0.0 1.0,0.0 1.025,0.0 1.05,0.0 1.075,0.0 1.1,0.0 1.125,0.0 1.15,0.0 1.175,0.0 1.2,0.0 1.225,0.0 1.25,0.0 1.275,0.0 1.3,0.0 1.325,0.0 1.35,0.0 1.375,0.0 1.4,0.0 1.425,0.0 1.45,0.0 1.475,0.0 1.5,0.0 1.525,0.0 1.55,0.0 1.575,0.0 1.6,0.0"/><polyline class="s3" points="0.0,0.0 0.025,0.0 0.05,0.0 0.075,0.0 0.1,0.0 0.125,0.0 0.15,0.0 0.175,0.0 0.2,0.0 0.225,0.0 0.25,0.0 0.275,0.0 0.3,0.0 0.325,0.0 0.35,0.0 0.375,0.0 0.4,0.0 0.425,0.0 0.45,0.0 0.475,0.0 0.5,0.0 0.525,0.0 0.55,0.0 0.575,0.0 0.6,0.0 0.625,0.0 0.65,0.0 0.675,0.0 0.7,0.0 0.725,0.0 0.75,0.0 0.775,0.0 0.8,0.0 0.825,0.0 0.85,0.0 0.875,0.0 0.9,0.0 0.925,0.0 0.95,0.0 0.975,0.0 1.0,0.0 1.025,0.0 1.05,0.0 1.075,0.0 1.1,0.0 1.125,0.0 1.15,0.0 1.175,0.0 1.2,0.0 1.225,0.0 1.25,0.0 1.275,0.0 1.3,0.0 1.325,0.0 1.35,0.0 1.375,0.0 1.4,0.0 1.425,0.0 1.45,0.0 1.475,0.0 1.5,0.0 1.525,0.0 1.55,0.0 1.575,0.0 1.6,0.0"/></svg>
+  <div class="cursor" style="left:57.812%"><i class="s1" style="bottom:69.702%"></i><i class="s2" style="bottom:0.000%"></i><i class="s3" style="bottom:0.000%"></i></div>
+  <input hidden aria-label="Chamber pressure · % of rated. Select a time on the plot or use the arrow keys" type="range" min="0.0" max="1.6" value="0.925" step="any">
+ </div>
+ <div class="axis"><span>+0 s</span><span>+1.6 s</span></div>
+ <div class="legend"><span class="s1">E0 actual <b>41.82</b></span><span class="s2">E2 command <b>0.00</b></span><span class="s3">E2 actual <b>0.00</b></span></div>
+</figure>
+   </div>
+   <div class="equations">
+    <h4>Nozzle thrust and chamber response</h4>
+    <div class="math">
+     <div class="expr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>m</mi><mo>˙</mo></mover><mo>=</mo><mfrac><mrow><msub><mi>P</mi><mi>c</mi></msub><msub><mi>A</mi><mi>t</mi></msub></mrow><msubsup><mi>c</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow><mo>∗</mo></msubsup></mfrac></mrow><annotation encoding="application/x-tex">\dot m=\frac{P_c A_t}{c^*_{\rm eff}}</annotation></semantics></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>F</mi><mo>=</mo><mover accent="true"><mi>m</mi><mo>˙</mo></mover><msub><mi>v</mi><mi>e</mi></msub><mo>+</mo><mo stretchy="false">(</mo><msub><mi>P</mi><mi>e</mi></msub><mo>−</mo><msub><mi>P</mi><mi>a</mi></msub><mo stretchy="false">)</mo><msub><mi>A</mi><mi>e</mi></msub></mrow><annotation encoding="application/x-tex">F=\dot m v_e+(P_e-P_a)A_e</annotation></semantics></math></div>
+     <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>u</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>u</mi><mi>n</mi></msub><mo>+</mo><mo stretchy="false">(</mo><msub><mi>u</mi><mo>⋆</mo></msub><mo>−</mo><msub><mi>u</mi><mi>n</mi></msub><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mi mathvariant="normal">Δ</mi><mi>t</mi><mi mathvariant="normal">/</mi><mi>τ</mi></mrow></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">u_{n+1}=u_n+(u_\star-u_n)(1-e^{-\Delta t/\tau})</annotation></semantics></math>
+    </div>
+    <p>Mass flow depends on chamber pressure <i>P</i><sub>c</sub> and throat area <i>A</i><sub>t</sub>. Exit momentum and the difference between exit and ambient pressure both contribute to thrust. Chamber pressure <i>u</i> follows the ramped target <i>u</i><sub>⋆</sub>.</p>
+    <dl><div><dt>Rise / decay time constants</dt><dd>170 / 105 ms</dd></div><div><dt>Ignition delay · nominal</dt><dd>45 ms</dd></div></dl>
+    <details>
+     <summary>Engine and actuator settings</summary>
+     <p>The model interpolates 429 NASA CEA chamber states at 13 nozzle sections. The reference sea-level engine uses 35 MPa rated pressure, a 0.2252 m throat diameter and a nominal oxygen-to-methane mass ratio of 3.60. Equilibrium and frozen-flow solutions carry 67% and 33% weight.</p>
+     <p>The controller switches 13 booster engines or 3 ship engines individually. Active engines share one throttle setting. The two ignition ramps last 0.49 and 0.57 s. Gimbal commands pass through a 42 ms response and a rate limit. Tank settling and inlet conditions constrain restart. These are engineering estimates.</p>
+    </details>
+   </div>
+  </article>
+  <article class="model" id="atmosphere">
+   <div class="explain">
+    <h3><span>03</span>Wind along the airframe</h3>
+    <p>At T+378 s, the booster’s forward and aft sampling points saw <strong>2.69 and 3.55 m/s</strong> of horizontal wind. A single wind vector at the centre would miss the extra turning moment. I sampled the same three-dimensional wind field at three points along the body.</p>
+    <figure class="trace" data-td="2" data-yd="2" data-prefix="T+">
+ <figcaption>Horizontal wind · m/s<span>T+378.00 s</span></figcaption>
+ <div class="plot">
+  <small>5</small><small>0</small>
+  <svg aria-hidden="true" viewBox="369.0 0 18.0 5" preserveAspectRatio="none"><polyline class="s1" points="369.0,3.745 369.25,3.457 369.5,2.994 369.75,2.755 370.0,2.751 370.25,2.798 370.5,2.813 370.75,2.763 371.0,2.7 371.25,2.681 371.5,2.65 371.75,2.55 372.0,2.299 372.25,1.916 372.5,1.544 372.75,1.435 373.0,1.493 373.25,1.74 373.5,2.018 373.75,2.084 374.0,2.1 374.25,1.924 374.5,1.804 374.75,1.892 375.0,1.834 375.25,1.692 375.5,1.759 375.75,1.911 376.0,1.951 376.25,1.966 376.5,2.053 376.75,2.207 377.0,2.257 377.25,2.433 377.5,2.471 377.75,2.596 378.0,2.687 378.25,2.765 378.5,2.89 378.75,2.935 379.0,2.925 379.25,3.038 379.5,3.118 379.75,3.162 380.0,3.27 380.25,3.4 380.5,3.486 380.75,3.533 381.0,3.572 381.25,3.609 381.5,3.639 381.75,3.656 382.0,3.665 382.25,3.672 382.5,3.682 382.75,3.695 383.0,3.711 383.25,3.73 383.5,3.75 383.75,3.769 384.0,3.788 384.25,3.805 384.5,3.819 384.75,3.831 385.0,3.839 385.25,3.844 385.5,3.846 385.75,3.844 386.0,3.84 386.25,3.834 386.5,3.826 386.75,3.816 387.0,3.805"/><polyline class="s2" points="369.0,3.787 369.25,3.293 369.5,2.908 369.75,2.767 370.0,2.769 370.25,2.807 370.5,2.765 370.75,2.645 371.0,2.533 371.25,2.461 371.5,2.403 371.75,2.26 372.0,1.941 372.25,1.615 372.5,1.412 372.75,1.327 373.0,1.563 373.25,1.805 373.5,2.011 373.75,2.003 374.0,1.819 374.25,1.849 374.5,1.86 374.75,1.702 375.0,1.741 375.25,1.933 375.5,1.994 375.75,2.018 376.0,2.084 376.25,2.24 376.5,2.444 376.75,2.473 377.0,2.605 377.25,2.689 377.5,2.816 377.75,2.942 378.0,2.942 378.25,3.125 378.5,3.166 378.75,3.329 379.0,3.527 379.25,3.613 379.5,3.659 379.75,3.724 380.0,3.804 380.25,3.852 380.5,3.86 380.75,3.87 381.0,3.917 381.25,3.986 381.5,4.049 381.75,4.085 382.0,4.092 382.25,4.084 382.5,4.072 382.75,4.063 383.0,4.059 383.25,4.06 383.5,4.062 383.75,4.066 384.0,4.068 384.25,4.069 384.5,4.069 384.75,4.068 385.0,4.067 385.25,4.064 385.5,4.061 385.75,4.059 386.0,4.057 386.25,4.056 386.5,4.055 386.75,4.055 387.0,4.056"/><polyline class="s3" points="369.0,3.566 369.25,3.06 369.5,2.778 369.75,2.703 370.0,2.757 370.25,2.782 370.5,2.678 370.75,2.489 371.0,2.317 371.25,2.202 371.5,2.073 371.75,1.82 372.0,1.593 372.25,1.36 372.5,1.233 372.75,1.368 373.0,1.647 373.25,1.938 373.5,1.88 373.75,1.877 374.0,1.922 374.25,1.761 374.5,1.735 374.75,1.933 375.0,2.019 375.25,2.027 375.5,2.144 375.75,2.296 376.0,2.501 376.25,2.579 376.5,2.652 376.75,2.78 377.0,2.923 377.25,3.025 377.5,3.183 377.75,3.315 378.0,3.549 378.25,3.652 378.5,3.737 378.75,3.875 379.0,3.874 379.25,3.867 379.5,4.005 379.75,4.075 380.0,4.028 380.25,4.021 380.5,4.09 380.75,4.153 381.0,4.156 381.25,4.119 381.5,4.078 381.75,4.056 382.0,4.055 382.25,4.068 382.5,4.084 382.75,4.097 383.0,4.103 383.25,4.102 383.5,4.095 383.75,4.085 384.0,4.074 384.25,4.064 384.5,4.056 384.75,4.05 385.0,4.045 385.25,4.042 385.5,4.04 385.75,4.039 386.0,4.04 386.25,4.04 386.5,4.041 386.75,4.042 387.0,4.043"/></svg>
+  <div class="cursor" style="left:50.000%"><i class="s1" style="bottom:53.740%"></i><i class="s2" style="bottom:58.840%"></i><i class="s3" style="bottom:70.980%"></i></div>
+  <input hidden aria-label="Horizontal wind · m/s. Select a time on the plot or use the arrow keys" type="range" min="369.0" max="387.0" value="378" step="any">
+ </div>
+ <div class="axis"><span>T+369 s</span><span>T+387 s</span></div>
+ <div class="legend"><span class="s1">Forward <b>2.69</b></span><span class="s2">Centre <b>2.94</b></span><span class="s3">Aft <b>3.55</b></span></div>
+</figure>
+   </div>
+   <div class="equations">
+    <h4>Air loads and wind shear</h4>
+    <div class="math">
+     <div class="expr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="bold">u</mi><mo>=</mo><mi mathvariant="bold">v</mi><mo>−</mo><mi mathvariant="bold">W</mi><mo stretchy="false">(</mo><mi mathvariant="bold">r</mi><mo separator="true">,</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbf u=\mathbf v-\mathbf W(\mathbf r,t)</annotation></semantics></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>q</mi><mo>=</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>ρ</mi><mo stretchy="false">‖</mo><mi mathvariant="bold">u</mi><msup><mo stretchy="false">‖</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">q=\tfrac12\rho\lVert\mathbf u\rVert^2</annotation></semantics></math></div>
+     <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi mathvariant="bold">M</mi><mo>=</mo><mi>G</mi><mtext> </mtext><mi mathvariant="bold">b</mi><mo>×</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>a</mi><mi>i</mi></msub><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><msub><mi>z</mi><mi>c</mi></msub><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msub><mi mathvariant="bold">F</mi><mi>i</mi></msub><mo>−</mo><msub><mi mathvariant="bold">F</mi><mn>0</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Delta\mathbf M=G\,\mathbf b\times\sum_i a_i(x_i-z_c)(\mathbf F_i-\mathbf F_0)</annotation></semantics></math>
+    </div>
+    <p>The vehicle’s velocity relative to the air sets the dynamic pressure <i>q</i>. The solver compares local forces <i>F</i><sub>i</sub> with the centre force <i>F</i><sub>0</sub>, then weights each difference by its lever arm about the centre of mass. <i>b</i> points towards the nose.</p>
+    <dl><div><dt>Booster stations</dt><dd>0, ±27.89 m</dd></div><div><dt>Ship stations</dt><dd>0, ±20.14 m</dd></div></dl>
+    <details>
+     <summary>Weather sources and load integration</summary>
+     <p>The nearest coastal station is 8.51 km away. I blended its six-minute wind records at 7.4 m with Brownsville soundings, then used GFS along the flight path and NRLMSIS 2.1 for the upper atmosphere. Density, pressure and temperature transition to the upper model from 63.5 to 79 km.</p>
+     <p>The near-ground wind term scales as (max(<i>h</i>, 7.4) / 7.4)<sup>0.089</sup> for height in metres. It blends into the sounding by 342.4 m. Seeded turbulence adds three-dimensional gusts. The plot resamples the model at the recorded positions and shows horizontal speed only.</p>
+     <p>To estimate lift and drag, I digitised 56 axial drag points and 108 lift–drag pairs from published curves. The latter span Mach 4 to 24 and angles of attack from 5° to 90°.</p>
+     <div class="math">
+      <div class="expr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mtext> </mtext><mo>±</mo><mi>H</mi><msqrt><mrow><mn>3</mn><mi mathvariant="normal">/</mi><mn>5</mn></mrow></msqrt></mrow><annotation encoding="application/x-tex">x_i=0,\ \pm H\sqrt{3/5}</annotation></semantics></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>a</mi><mo lspace="0em" rspace="0em">±</mo></msub><mo>=</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>5</mn><mn>18</mn></mfrac></mstyle><mrow><mo fence="true">(</mo><mn>1</mn><mo>+</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mrow><mn>3</mn><mo stretchy="false">(</mo><msub><mi>z</mi><mi>c</mi></msub><mo>+</mo><mi>d</mi><mo stretchy="false">)</mo><msub><mi>x</mi><mi>i</mi></msub></mrow><msup><mi>H</mi><mn>2</mn></msup></mfrac></mstyle><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">a_{\pm}=\tfrac5{18}\left(1+\tfrac{3(z_c+d)x_i}{H^2}\right)</annotation></semantics></math></div>
+     </div>
+     <p>Here <i>H</i> is half the vehicle length and <i>d</i> is the pressure-centre offset from the mass centre (2.1 m or 0.65 m). The centre weight is 4/9. The correction gain <i>G</i> fades out between 1,000 and 1,500 m and between Mach 0.60 and 0.75. Near the ground, clearance and load distribution also limit it.</p>
+    </details>
+   </div>
+  </article>
+  <article class="model" id="heat">
+   <div class="explain">
+    <h3><span>04</span>Heat keeps moving inward</h3>
+    <p>During reentry, the nose surface peaked at <strong>1,527 K</strong>. By the time the surface cooled below 400 K, the steel behind it was still getting warmer. Tracking the outside alone would hide this delay.</p>
+    <figure class="trace" data-td="0" data-yd="0" data-prefix="T+">
+ <figcaption>Nose temperatures · K<span>T+80370 s</span></figcaption>
+ <div class="plot">
+  <small>1600</small><small>0</small>
+  <svg aria-hidden="true" viewBox="79900.0 0 1180.0 1600" preserveAspectRatio="none"><polyline class="s1" points="79900.0,1255.07 79910.0,1261.27 79920.0,1267.55 79930.0,1273.27 79940.0,1278.74 79950.0,1283.87 79960.0,1288.76 79970.0,1293.65 79980.0,1298.36 79990.0,1302.94 80000.0,1307.57 80010.0,1311.92 80020.0,1315.82 80030.0,1320.12 80040.0,1324.7 80050.0,1328.67 80060.0,1332.79 80070.0,1336.99 80080.0,1341.6 80090.0,1346.25 80100.0,1351.18 80110.0,1356.49 80120.0,1362.05 80130.0,1367.78 80140.0,1373.91 80150.0,1380.4 80160.0,1387.28 80170.0,1394.33 80180.0,1400.97 80190.0,1408.03 80200.0,1415.21 80210.0,1422.48 80220.0,1430.19 80230.0,1438.0 80240.0,1446.03 80250.0,1454.85 80260.0,1463.84 80270.0,1472.84 80280.0,1482.04 80290.0,1490.23 80300.0,1498.2 80310.0,1505.85 80320.0,1512.61 80330.0,1518.24 80340.0,1522.51 80350.0,1525.45 80360.0,1526.83 80370.0,1526.92 80380.0,1525.85 80390.0,1522.95 80400.0,1519.27 80410.0,1514.74 80420.0,1509.29 80430.0,1502.82 80440.0,1496.15 80450.0,1489.06 80460.0,1481.91 80470.0,1475.29 80480.0,1469.1 80490.0,1463.55 80500.0,1458.22 80510.0,1453.12 80520.0,1448.43 80530.0,1443.86 80540.0,1439.26 80550.0,1434.23 80560.0,1428.52 80570.0,1421.77 80580.0,1414.03 80590.0,1404.84 80600.0,1393.69 80610.0,1380.76 80620.0,1365.76 80630.0,1349.02 80640.0,1330.78 80650.0,1311.49 80660.0,1290.72 80670.0,1268.63 80680.0,1245.31 80690.0,1220.57 80700.0,1195.08 80710.0,1169.41 80720.0,1143.01 80730.0,1116.24 80740.0,1089.27 80750.0,1062.23 80760.0,1034.39 80770.0,1005.46 80780.0,976.07 80790.0,944.39 80800.0,909.76 80810.0,872.66 80820.0,834.32 80830.0,795.67 80840.0,753.78 80850.0,709.21 80860.0,666.49 80870.0,629.51 80880.0,599.05 80890.0,568.77 80900.0,531.17 80910.0,489.36 80920.0,451.13 80930.0,415.36 80940.0,381.74 80950.0,350.1 80960.0,327.31 80970.0,311.49 80980.0,302.55 80990.0,301.19 81000.0,303.36 81010.0,301.51 81020.0,301.85 81030.0,305.81 81040.0,310.81 81050.0,315.69 81060.0,322.08 81070.0,329.29 81080.0,345.72"/><polyline class="s2" points="79900.0,284.56 79910.0,284.55 79920.0,284.55 79930.0,284.55 79940.0,284.55 79950.0,284.55 79960.0,284.54 79970.0,284.54 79980.0,284.54 79990.0,284.54 80000.0,284.54 80010.0,284.54 80020.0,284.53 80030.0,284.53 80040.0,284.53 80050.0,284.53 80060.0,284.53 80070.0,284.54 80080.0,284.54 80090.0,284.54 80100.0,284.54 80110.0,284.55 80120.0,284.55 80130.0,284.56 80140.0,284.56 80150.0,284.57 80160.0,284.58 80170.0,284.59 80180.0,284.6 80190.0,284.61 80200.0,284.62 80210.0,284.63 80220.0,284.65 80230.0,284.67 80240.0,284.69 80250.0,284.71 80260.0,284.73 80270.0,284.76 80280.0,284.78 80290.0,284.81 80300.0,284.85 80310.0,284.88 80320.0,284.92 80330.0,284.96 80340.0,285.01 80350.0,285.06 80360.0,285.11 80370.0,285.17 80380.0,285.23 80390.0,285.3 80400.0,285.37 80410.0,285.44 80420.0,285.52 80430.0,285.61 80440.0,285.7 80450.0,285.8 80460.0,285.9 80470.0,286.01 80480.0,286.13 80490.0,286.25 80500.0,286.38 80510.0,286.52 80520.0,286.67 80530.0,286.82 80540.0,286.99 80550.0,287.16 80560.0,287.35 80570.0,287.54 80580.0,287.75 80590.0,287.96 80600.0,288.19 80610.0,288.43 80620.0,288.68 80630.0,288.94 80640.0,289.21 80650.0,289.49 80660.0,289.79 80670.0,290.1 80680.0,290.42 80690.0,290.76 80700.0,291.1 80710.0,291.46 80720.0,291.83 80730.0,292.22 80740.0,292.62 80750.0,293.03 80760.0,293.45 80770.0,293.89 80780.0,294.34 80790.0,294.8 80800.0,295.28 80810.0,295.76 80820.0,296.27 80830.0,296.78 80840.0,297.3 80850.0,297.83 80860.0,298.37 80870.0,298.92 80880.0,299.48 80890.0,300.04 80900.0,300.61 80910.0,301.18 80920.0,301.77 80930.0,302.36 80940.0,302.98 80950.0,303.6 80960.0,304.25 80970.0,304.9 80980.0,305.58 80990.0,306.26 81000.0,306.95 81010.0,307.65 81020.0,308.36 81030.0,309.08 81040.0,309.81 81050.0,310.55 81060.0,311.29 81070.0,312.04 81080.0,312.79"/></svg>
+  <div class="cursor" style="left:39.831%"><i class="s1" style="bottom:95.433%"></i><i class="s2" style="bottom:17.823%"></i></div>
+  <input hidden aria-label="Nose temperatures · K. Select a time on the plot or use the arrow keys" type="range" min="79900.0" max="81080.0" value="80370" step="any">
+ </div>
+ <div class="axis"><span>T+79900 s</span><span>T+81080 s</span></div>
+ <div class="legend"><span class="s1">Surface <b>1527</b></span><span class="s2">Steel wall <b>285</b></span></div>
+</figure>
+   </div>
+   <div class="equations">
+    <h4>Aerodynamic heating and conduction</h4>
+    <div class="math">
+     <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>q</mi><mo>˙</mo></mover><mn>0</mn></msub><mo>=</mo><mn>1.74153</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>4</mn></mrow></msup><msqrt><mrow><mi>ρ</mi><mi mathvariant="normal">/</mi><msub><mi>R</mi><mi>n</mi></msub></mrow></msqrt><mtext> </mtext><msup><mi>V</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">\dot q_0=1.74153\times10^{-4}\sqrt{\rho/R_n}\ V^3</annotation></semantics></math>
+     <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>C</mi><mi>j</mi></msub><msub><mover accent="true"><mi>T</mi><mo>˙</mo></mover><mi>j</mi></msub><mo>=</mo><msub><mover accent="true"><mi>q</mi><mo>˙</mo></mover><mrow><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow><mo separator="true">,</mo><mi>j</mi></mrow></msub><mo>−</mo><msub><mover accent="true"><mi>q</mi><mo>˙</mo></mover><mrow><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow><mo separator="true">,</mo><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">C_j\dot T_j=\dot q_{{\rm in},j}-\dot q_{{\rm out},j}</annotation></semantics></math>
+    </div>
+    <p>The Sutton–Graves relation gives a high-speed, cold-wall reference heat flux in W/m². It uses air density ρ in kg/m³ and airspeed <i>V</i> in m/s. The solver adjusts it for local exposure, wall temperature and rarefied flow. Each layer’s heat capacity per unit area <i>C</i><sub>j</sub> sets how quickly it warms.</p>
+    <dl><div><dt>Reference radius <i>R</i><sub>n</sub></dt><dd>4.5 m</dd></div><div><dt>Tile / felt / steel</dt><dd>33 / 33 / 4 mm</dd></div></dl>
+    <details>
+     <summary>Seven zones and temperature limits</summary>
+     <p>The nose, belly and flaps each have 11 nodes through the coating, tile, felt and steel. The leeward side, booster skirt, barrel and grid fins each have two steel nodes. The hottest tiled zone was a flap at 1,534 K. The run must stay below 1,800 K at the tiled surfaces and 600 K at their steel walls.</p>
+     <p>I approximated the thermal properties with public material data. The thermal calculation takes flight conditions as inputs and does not model ablation or feed changes in geometry back into the flight.</p>
+    </details>
+   </div>
+  </article>
+  <article class="model" id="contact">
+   <div class="explain">
+    <h3><span>05</span>The arms take the load separately</h3>
+    <p>For the booster, the north arm began carrying load <strong>100 ms</strong> before the south arm did. For Starship the gap was 16 ms. The two reactions create a changing torque, so I kept the simulation running for five seconds after first contact.</p>
+    <figure class="trace" data-td="3" data-yd="2" data-prefix="+">
+ <figcaption>Booster support force · MN<span>+0.100 s</span></figcaption>
+ <div class="plot">
+  <small>2.2</small><small>0</small>
+  <svg aria-hidden="true" viewBox="0.0 0 1.0 2.2" preserveAspectRatio="none"><polyline class="s1" points="0.0,1.01174 0.004,1.01965 0.008,1.02712 0.012,1.03413 0.016,1.04071 0.02,1.04685 0.024,1.05256 0.028,1.05784 0.032,1.06269 0.036,1.06713 0.04,1.07116 0.044,1.07478 0.048,1.07895 0.052,1.08459 0.056,1.09164 0.06,1.10005 0.064,1.10978 0.068,1.12077 0.072,1.13298 0.076,1.14638 0.08,1.1609 0.084,1.1765 0.088,1.19315 0.092,1.2108 0.096,1.22941 0.1,1.24894 0.104,1.25824 0.108,1.26814 0.112,1.27861 0.116,1.28953 0.12,1.30087 0.124,1.31259 0.128,1.32466 0.132,1.33705 0.136,1.34971 0.14,1.36262 0.144,1.37576 0.148,1.38909 0.152,1.40259 0.156,1.41622 0.16,1.42997 0.164,1.44381 0.168,1.45771 0.172,1.47167 0.176,1.48565 0.18,1.49964 0.184,1.51361 0.188,1.52755 0.192,1.54144 0.196,1.55527 0.2,1.56902 0.204,1.58267 0.208,1.59621 0.212,1.60963 0.216,1.62292 0.22,1.63606 0.224,1.64905 0.228,1.66187 0.232,1.67451 0.236,1.68697 0.24,1.69924 0.244,1.7113 0.248,1.72315 0.252,1.7348 0.256,1.74621 0.26,1.75741 0.264,1.76837 0.268,1.77909 0.272,1.78958 0.276,1.79981 0.28,1.8098 0.284,1.81954 0.288,1.82902 0.292,1.83824 0.296,1.84721 0.3,1.85591 0.304,1.86436 0.308,1.87254 0.312,1.88047 0.316,1.88813 0.32,1.89553 0.36,1.95524 0.4,1.99024 0.44,2.00359 0.48,1.99908 0.52,1.9808 0.56,1.95284 0.6,1.91887 0.64,1.8816 0.68,1.84341 0.72,1.80638 0.76,1.77195 0.8,1.74105 0.84,1.71413 0.88,1.69131 0.92,1.67242 0.96,1.65709 1.0,1.64485"/><polyline class="s2" points="0.0,0.0 0.004,0.0 0.008,0.0 0.012,0.0 0.016,0.0 0.02,0.0 0.024,0.0 0.028,0.0 0.032,0.0 0.036,0.0 0.04,0.0 0.044,0.0 0.048,0.0 0.052,0.0 0.056,0.0 0.06,0.0 0.064,0.0 0.068,0.0 0.072,0.0 0.076,0.0 0.08,0.0 0.084,0.0 0.088,0.0 0.092,0.0 0.096,0.0 0.1,0.0 0.1,0.83317 0.104,0.84159 0.108,0.85063 0.112,0.86024 0.116,0.87031 0.12,0.88082 0.124,0.89174 0.128,0.90301 0.132,0.91462 0.136,0.92654 0.14,0.93873 0.144,0.95118 0.148,0.96384 0.152,0.9767 0.156,0.98972 0.16,1.00289 0.164,1.01619 0.168,1.02958 0.172,1.04306 0.176,1.0566 0.18,1.07018 0.184,1.08379 0.188,1.09739 0.192,1.11099 0.196,1.12456 0.2,1.13808 0.204,1.15155 0.208,1.16495 0.212,1.17826 0.216,1.19148 0.22,1.20459 0.224,1.21758 0.228,1.23044 0.232,1.24316 0.236,1.25574 0.24,1.26815 0.244,1.2804 0.248,1.29248 0.252,1.30438 0.256,1.31609 0.26,1.32761 0.264,1.33894 0.268,1.35005 0.272,1.36097 0.276,1.37166 0.28,1.38214 0.284,1.3924 0.288,1.40244 0.292,1.41224 0.296,1.42182 0.3,1.43116 0.304,1.44028 0.308,1.44916 0.312,1.4578 0.316,1.46621 0.32,1.47438 0.36,1.54304 0.4,1.58876 0.44,1.61403 0.48,1.6222 0.52,1.61705 0.56,1.60247 0.6,1.58204 0.64,1.55843 0.68,1.53404 0.72,1.51097 0.76,1.4907 0.8,1.47418 0.84,1.4619 0.88,1.45396 0.92,1.45021 0.96,1.45026 1.0,1.45362"/></svg>
+  <div class="cursor" style="left:10.000%"><i class="s1" style="bottom:56.770%"></i><i class="s2" style="bottom:37.871%"></i></div>
+  <input hidden aria-label="Booster support force · MN. Select a time on the plot or use the arrow keys" type="range" min="0.0" max="1.0" value="0.1" step="any">
+ </div>
+ <div class="axis"><span>+0 s</span><span>+1 s</span></div>
+ <div class="legend"><span class="s1">North arm <b>1.25</b></span><span class="s2">South arm <b>0.83</b></span></div>
+</figure>
+   </div>
+   <div class="equations">
+    <h4>Contact, friction and sway</h4>
+    <div class="math">
+     <div class="expr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>N</mi><mi>i</mi></msub><mo>=</mo><mi mathvariant="normal">max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mi>K</mi><msub><mi>δ</mi><mi>i</mi></msub><mo>−</mo><mi>C</mi><msub><mi>v</mi><mrow><mi>i</mi><mo separator="true">,</mo><mo>↑</mo></mrow></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">N_i=\max(0,K\delta_i-Cv_{i,\uparrow})</annotation></semantics></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">‖</mo><msub><mi mathvariant="bold">F</mi><mrow><mi>t</mi><mo separator="true">,</mo><mi>i</mi></mrow></msub><mo stretchy="false">‖</mo><mo>≤</mo><mi>μ</mi><msub><mi>N</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\lVert\mathbf F_{t,i}\rVert\leq\mu N_i</annotation></semantics></math></div>
+     <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="bold">M</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mo stretchy="false">(</mo><msub><mi mathvariant="bold">r</mi><mi>i</mi></msub><mo>−</mo><msub><mi mathvariant="bold">r</mi><mi>c</mi></msub><mo stretchy="false">)</mo><mo>×</mo><msub><mi mathvariant="bold">F</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\mathbf M_{\rm arms}=\sum_i(\mathbf r_i-\mathbf r_c)\times\mathbf F_i</annotation></semantics></math>
+    </div>
+    <p>Each octagonal shoe has to overlap its rail. While compressed, it carries a spring load and a damping force. Here δ is compression and velocity is positive upwards. The reaction acts at the centre of the overlapping area.</p>
+    <dl><div><dt>Stiffness <i>K</i> per arm¹</dt><dd>6.85 / 4.15 MN/m</dd></div><div><dt>Damping <i>C</i> per arm¹</dt><dd>1.19 / 0.755 MN·s/m</dd></div></dl>
+    <p class="note">¹ Super Heavy / Starship. Nominal friction coefficient μ = 0.34.</p>
+    <details>
+     <summary>Clearance and the five-second check</summary>
+     <p>The model checks mast, rail, flap and grid-fin clearance. Each 460 mm rail requires at least 60 mm of overlap. Contact is integrated at 250 Hz. The booster hangs passively while Starship actively damps its swing.</p>
+     <p>At five seconds, checks include speeds up to 0.5 m/s, angular rates up to 1.8°/s, tilt up to 4° and residual thrust up to 100 N. The support geometry, stiffness and acceptance limits are estimates for this experiment.</p>
+    </details>
+   </div>
+  </article>
+ </section>
+ <section id="models">
+  <div class="section-title">
+   <div class="eyebrow">3D models</div>
+   <h2>The hardware behind the equations</h2>
+   <p>I modelled the tower and both vehicles in metres. The detailed meshes for the booster and ship contain 636,624 and 602,022 triangles respectively. The renderer reads the simulated positions and actuator states. The contact solver uses simpler shapes so it can check clearances at every step.</p>
+  </div>
+  <div class="gallery">
+   <figure><a href="engine.webp"><img src="engine.webp" alt="Looking up into Starship’s six-engine bay" width="1000" height="660" loading="lazy" decoding="async"></a>
+    <figcaption><strong>Engine bay</strong>Three sea-level nozzles can swivel. The three larger vacuum bells stay fixed.</figcaption></figure>
+   <figure><a href="booster.webp"><img src="booster.webp" alt="Super Heavy descending between the arms, with the hot-stage ring above the grid fins" width="1000" height="660" loading="lazy" decoding="async"></a>
+    <figcaption><strong>Grid fins and catch pins</strong>The two side fins carry the catch pins. As the fins rotate, the bearing surfaces turn with them.</figcaption></figure>
+   <figure><a href="tower.webp"><img src="tower.webp" alt="Tower view of Starship’s flaps and the moving catch arms" width="1000" height="660" loading="lazy" decoding="async"></a>
+    <figcaption><strong>Tower clearance</strong>A small rotation can sweep a flap into the tower even when the centre hardly moves.</figcaption></figure>
+  </div>
+ </section>
+ <section id="trials">
+  <div class="section-title">
+   <div class="eyebrow">Evaluation</div>
+   <h2>Two catches count as one pass</h2>
+   <p>I replayed both landings from their ignition states using 333 historical weather days. The stress tests reused those days with three seeds per day and stronger disturbances. Each run had to pass the full mission checks, including stable support for both stages.</p>
+  </div>
+  <div class="scores">
+   <div>
+    <h3>Ordinary weather</h3>
+    <div class="score"><strong>332 <small>/ 333</small></strong><span>99.70%</span></div>
+    <div class="line" aria-hidden="true"><i style="width:99.70%"></i></div>
+    <p>Starship passed all 333 runs. In the one failed run, the booster crossed the tower boundary under the weather profile for 23 November 2026.</p>
+    <a class="download" href="ordinary.csv" download>333 outcomes · CSV ↓</a>
+   </div>
+   <div>
+    <h3>Stress tests</h3>
+    <div class="score"><strong>891 <small>/ 999</small></strong><span>89.19%</span></div>
+    <div class="line" aria-hidden="true"><i style="width:89.19%"></i></div>
+    <p>Starship was still unsettled after five seconds in 72 runs. Another 23 missed the capture envelope, 12 breached modelled clearance limits and one lost support.</p>
+    <a class="download" href="stress.csv" download>999 outcomes · CSV ↓</a>
+   </div>
+  </div>
+  <aside class="limits">
+   <h3>Model limits</h3>
+   <p>These rates describe only the simulated samples. I used public observations and engineering estimates. Some aerodynamic curves come from earlier vehicles. I had no internal SpaceX telemetry, a full CFD simulation or flight validation.</p>
+   <details><summary>Flight data and references</summary>
+    <p>Download the plotted data in CSV format.
+     <a download href="ignition.csv">Ignition</a> · <a download href="wind.csv">Wind</a> · <a download href="thermal.csv">Temperatures</a> · <a download href="support.csv">Arm loads</a>
+    </p>
+    <p>Run <code>eadc6e945cbbe5-L4-SOLO-4072dfaf8c9e</code> · Reference weather 2026-12-21 · Seed 0</p>
+    <p>Flight and environment inputs include <a href="https://github.com/nasa/cea">NASA CEA</a>, <a href="https://tidesandcurrents.noaa.gov/stationhome.html?id=8779748">NOAA 8779748</a>, <a href="https://mesonet.agron.iastate.edu/archive/raob/">KBRO</a>, <a href="https://registry.opendata.aws/noaa-gfs-bdp-pds/">GFS</a>, <a href="https://doi.org/10.1029/2022JA030896">NRLMSIS 2.1</a>, <a href="https://doi.org/10.1007/s12567-025-00625-8">DLR aerodynamics</a> and <a href="https://ntrs.nasa.gov/citations/19720003329">Sutton–Graves</a>.</p>
+    <p>The film uses synthesised sound effects. NASA Earth Observatory and GIBS, USGS, and NOAA GOES-18/19 provide ground and cloud imagery. Cloud brightness affects rendering only.</p>
+   </details>
+   <p class="credit" lang="en">Contains modified Copernicus Sentinel data (2026).</p>
+  </aside>
+ </section>
+</main>
+<footer class="wrap"><a href="../#videos">← Projects for Fun</a><a href="#top">Back to top ↑</a></footer>
+<dialog id="cinema" aria-labelledby="film-name">
+ <div class="film-head"><strong id="film-name">Short Catch</strong><button class="close" type="button" aria-label="Close player">×</button></div>
+ <video controls playsinline preload="none" aria-labelledby="film-name"></video>
+ <div class="chapters">
+  <button type="button" data-time="0">Liftoff</button>
+  <button type="button" data-time="27.5">Staging</button>
+  <button type="button" data-time="59.54">Booster</button>
+  <button type="button" data-time="92.62">Payloads</button>
+  <button type="button" data-time="115.7">Starship</button>
+  <button type="button" data-time="141.04">Code</button>
+ </div>
+ <div class="video-error" hidden>Video unavailable in this player. <a>Open MP4 ↗</a></div>
+</dialog>
+</body>
+</html>

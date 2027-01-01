@@ -20,7 +20,7 @@ The sedan follows a scripted trajectory. The simulated truck responds gradually 
 
 The driver module and its five textures load only when you enter the cab. WebGL 2 draws the road and traffic, with a Canvas fallback for slower devices. The steering wheel, console and mirror housings use offline renders of the cab. The instruments respond to the simulation. The main and wide-angle mirrors share a small buffer and use simplified rear projections of the same traffic and road, updated up to 25 times per simulation second. Lighting, sky and reflections use [Kloppenheim 03 by Greg Zaal, Poly Haven](https://polyhaven.com/a/kloppenheim_03) (CC0). Roadside trees are generated procedurally.
 
-## Journey and contact
+## Journey
 
 The robot dog first appears in the navigation bar when the profile comes into view. During a sprint its back flexes, the hind legs swing under the body and all four feet leave the ground twice per stride. The gait is inspired by the [two flight phases of a cheetah’s gallop](https://www.nature.com/articles/s41598-021-88879-0). Each contact toggles their colors. The dog runs straight into the Target-Bench reconstruction when you reach the research section and follows the right edge below it. Reversing the scroll brings it back along the same route. Drag the right-hand position control to scroll or use the arrow keys, Page Up, Page Down, Home and End.
 
@@ -30,7 +30,13 @@ The [journey](https://dingrui.dev/#experience) visits seven cities between China
 
 A single locally hosted map uses [Natural Earth shaded relief](https://www.naturalearthdata.com/downloads/50m-raster-data/50m-shaded-relief/), [land](https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/), lakes and boundaries. Highlighted regions use simplified [Natural Earth outlines](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/), enlarged where necessary for visibility.
 
-The [Projects for Fun](https://dingrui.dev/#videos) section loads the video player after you press play. The view count is a snapshot. Click the title to open the original video on Bilibili.
+## Projects for Fun
+
+[Short Catch](https://dingrui.dev/short-catch/) shows how a 66-line Python controller handles two rocket landings in an independent simulation. Play the 22-second clip on the [homepage](https://dingrui.dev/#videos), or open the [English](https://dingrui.dev/short-catch/) or [Chinese](https://dingrui.dev/short-catch/zh.html) project page for the full film, equations and 3D model views. Select points on the four charts with a pointer or the arrow keys. The plots and downloadable CSV files come from offline simulation runs. Both films load on demand and offer English and Chinese captions.
+
+The Bilibili player for *Stick Figure vs. Math* loads after you press play. The view count is a snapshot. Click the title to open the original video on Bilibili.
+
+## Contact
 
 [Request a coffee chat](https://dingrui.dev/#contact) opens Cal.com in a new tab. Pick a time for a 30-minute Google Meet. I review each request before the meeting is confirmed. Pending requests leave the time available.
 
