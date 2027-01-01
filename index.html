@@ -15,13 +15,13 @@
 <meta property="og:description" content="Explore Dingrui’s research on world models, autonomous driving and robot learning through a conversation with DR-42.">
 <meta property="og:url" content="https://dingrui.dev/">
 <meta property="og:image" content="https://dingrui.dev/assets/media/overview.jpg">
-<link rel="preload" href="style.css?v=92644f27c442" as="style">
+<link rel="preload" href="style.css?v=65ed6d29effe" as="style">
 <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 if(!location.hash&& !matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.dataset.welcome='start';
 try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme');if(theme==="light"||theme==="dark")document.documentElement.dataset.theme=theme}catch{}
 </script>
-<link rel="stylesheet" href="style.css?v=92644f27c442">
+<link rel="stylesheet" href="style.css?v=65ed6d29effe">
 <noscript><style>.composer,.intro,.actions button,.scroll-cue,.ask-small,footer button,.experiment,.loader,.atlas,.coffee{display:none!important}.sky{display:none}.bio{display:block}.mast{position:static;opacity:1;visibility:visible;transform:none;pointer-events:auto}.mast .tabs{display:flex;flex-wrap:wrap}.mast{flex-wrap:wrap}</style></noscript>
 </head>
 <body>
@@ -1601,7 +1601,7 @@ const companion=(()=>{
   quadruped([0,0,0],0,pace);
  }
  const brand=select('.mast .brand'),theme=$('theme'),target=select('[data-lab=target] canvas');
- let frame=0,last=0,previous=0,direction=1,stride=0,drag=false,grab=0,scene,dock=0,trip=0,visited=false;
+ let frame=0,last=0,previous=0,direction=1,stride=0,drag=false,grab=0,scene,dock=0;
  const extent=()=>max(1,document.documentElement.scrollHeight-innerHeight);
  function wake(){if(!frame&&!document.hidden)frame=requestAnimationFrame(move)}
  function scrub(e){
@@ -1613,7 +1613,7 @@ const companion=(()=>{
   const b=rail.getBoundingClientRect();
   const diff=e.clientY-b.top-b.height*scrollY/extent();
   grab=Math.abs(diff)<min(30,b.width/2)?diff:0;
-  rail.setPointerCapture(e.pointerId);drag=true;trip=0;scrub(e);wake();
+  rail.setPointerCapture(e.pointerId);drag=true;scrub(e);wake();
  };
  rail.onpointermove=e=>{if(drag&&rail.hasPointerCapture(e.pointerId))scrub(e)};
  rail.onlostpointercapture=()=>{drag=false;wake()};
@@ -1623,31 +1623,67 @@ const companion=(()=>{
  };
  function bump(el,sign){
   el.animate?.([{transform:'none'},{transform:'translateX('+sign*5+'px) rotate('+sign*5+'deg)',color:'var(--accent)'},{transform:'none'}],{duration:420,easing:'ease-out'});
+  if(el===theme){
+   for(const icon of theme.querySelectorAll('svg'))icon.animate?.([
+    {transform:'none'},{transform:'rotate(-28deg) scale(.46)',opacity:.35,offset:.21},
+    {transform:'rotate(12deg) scale(1.15)',opacity:1,offset:.65},{transform:'none'}
+   ],{duration:610});
+   for(let i=0;i<5;i++){
+    const spark=document.createElement('i');spark.className='crumb';theme.append(spark);
+    const t=i*.65+.2;
+    const fx=spark.animate([{transform:'translate(-6px,3px)'},{transform:'translate('+(-6-24*cos(t))+'px,'+(3-23*sin(t))+'px)',opacity:0}],{duration:380+i*43,easing:'ease-out'});
+    fx.onfinish=()=>spark.remove();
+   }
+  }
  }
- function run(){
-  if(!trip&&!dock&&!reduced.matches&&innerWidth>780&&!mast.inert){trip=.001;wake()}
- }
- for(const el of [brand,theme,select('.mast .about-model')])el.addEventListener('pointerenter',run);
+ const about=$('about'),research=$('publications');
+ let bar=0,walk=0,side=1,bitten=false;
  function move(now){
   frame=0;
-  const dt=min(48,now-last);last=now;
+  if(bar===1&&now-last<32&&scrollY===previous&&!drag){wake();return}
+  const dt=min(64,now-last);last=now;
   const dy=scrollY-previous;previous=scrollY;
   if(dy)direction=Math.sign(dy);
   stride+=Math.abs(dy)*.0018;
+  const intro=about.getBoundingClientRect(),chapter=research.getBoundingClientRect();
+  trail.hidden=(!drag&&intro.top>innerHeight*.66)||!!select('dialog[open]');
+  if(trail.hidden){bar=dock=walk=0;side=1;bitten=false;return}
   const ratio=clamp(scrollY/extent());
-  rail.style.setProperty('--read',ratio*100+'%');rail.setAttribute('aria-valuenow',Math.round(ratio*100));
-  trail.hidden=sky.classList.contains('chatting')&&scrollY<innerHeight*.8||!!select('dialog[open]');
-  if(trail.hidden||reduced.matches){trip=dock=0;return}
+  if(rail.style.getPropertyValue('--read')!==ratio*100+'%'){
+   rail.style.setProperty('--read',ratio*100+'%');
+   rail.setAttribute('aria-valuenow',Math.round(ratio*100));
+  }
+  if(reduced.matches){bar=dock=0;return}
   const r=rail.getBoundingClientRect(),b=target.getBoundingClientRect();
   let x=r.left+r.width/2,y=r.top+ratio*r.height,size=min(69,r.width*1.35),turn=direction*PI/2;
   let angle=-.43,tilt=.27,pace=stride;
   const sy=scene&&b.top+b.width*scene.y/720;
-  const inside=scene&&sy>max(105,b.height*.32)&&sy<innerHeight-max(50,b.height*.24)&&!drag;
-  if(inside||drag||mast.inert||innerWidth<=780||Math.abs(dy)>innerHeight*.8)trip=0;
-  if(!visited&&!mast.inert&&scrollY>innerHeight*.33&&scrollY<innerHeight*1.1&&!drag&&!inside){run();visited=true}
-  if(dock||inside){
-   // Move vertically on the rail first. Cross into the scene only at the height of the camera.
-   dock=clamp(dock+(inside?1:-1)*dt/660);
+  // The target may be visible behind the bio on tall screens. Wait for the chapter itself.
+  const reading=chapter.top<=max(105,min(innerHeight*.30,230))||b.top+b.height*.5<=innerHeight*.51&&intro.bottom<125;
+  const inside=reading&&scene&&sy>max(105,b.height*.32)&&sy<innerHeight-max(50,b.height*.24)&&!drag;
+  const onBar=!drag&&!inside&&(!reading||b.top>innerHeight*.59);
+  if(drag)bar=dock=0;
+  if(bar||onBar&&!dock){
+   const a=brand.getBoundingClientRect(),z=theme.getBoundingClientRect();
+   const h=mast.getBoundingClientRect().bottom;
+   const width=innerWidth<600?44:53,lo=a.right+width*.33,hi=z.left+z.width*.5-width*.43;
+   const duration=max(1450,min(3550,(hi-lo)*3.2));
+   if(onBar){
+    bar=1;walk+=dt;
+    if(walk>=duration&&!bitten){bump(side>0?theme:brand,side);bitten=true}
+    if(walk>=duration+670){walk=0;side*=-1;bitten=false}
+   }else bar=clamp(bar-dt/355);
+   const p=ease(clamp(walk/duration)),lift=ease(clamp((walk-duration+290)/290))*(1-ease(clamp((walk-duration-140)/300)));
+   const edge=ease(clamp(bar/.36)),across=ease(clamp((bar-.36)/.64));
+   x+=(lo+(hi-lo)*(side>0?p:1-p)-x)*across;
+   y+=(h+1-y)*edge-24*lift*across;
+   size+=(width-size)*edge;
+   turn=turn*(1-edge)-side*lift*.19;
+   angle-=PI*(side>0?0:1)*across+side*PI*ease(clamp((walk-duration-370)/300))*across;
+   pace=(hi-lo)*p*.0042;
+   wake();
+  }else if(dock||inside){
+   dock=clamp(dock+(inside?1:-1)*dt/610);
    if(sy<90||sy>innerHeight+30||drag)dock=0;
    const across=ease(clamp((dock-.36)/.64)),landing=ease(clamp((dock-.76)/.24));
    x+=(b.left+b.width*scene.x/720-x)*across;
@@ -1657,24 +1693,9 @@ const companion=(()=>{
    angle+=((inside?-PI+.35:-.43)-angle)*across;
    angle+=Math.atan2(sin(scene.yaw-angle),cos(scene.yaw-angle))*landing;
    tilt+=(scene.pitch-tilt)*landing;pace=dock===1?scene.stride:dock*.43;
-   if(dock>0&&dock<1)wake();
-  }else if(trip){
-   const old=trip;trip+=dt/1000;
-   const a=brand.getBoundingClientRect(),z=theme.getBoundingClientRect();
-   const edge=ease(clamp(min(trip,4.7-trip)/.48));
-   const along=clamp((trip-.48)/3.74),d=sin(PI*along)**2;
-   const reach=ease(clamp(min(trip-.33,4.37-trip)/.14));
-   const hit=clamp(min(d,1-d)*20);
-   x+=(z.left-12-(z.left-a.right-24)*d-x)*reach;
-   y+=(mast.getBoundingClientRect().bottom+3-y)*edge-18*reach*(1-hit)**4;
-   size+=(46-size)*edge;turn*=1-edge;
-   angle-=PI*ease(clamp((2.44-trip)/.18));pace=trip*.6;
-   if(old<2.35&&trip>=2.35)bump(brand,-1);
-   if(old<4.22&&trip>=4.22)bump(theme,1);
-   if(trip>=4.7)trip=0;
-   wake();
+   if(dock<1&&(dock>0||onBar))wake();
   }
-  rover.dataset.location=dock===1?"scene":dock?"crossing":trip?"nav":"rail";
+  rover.dataset.location=dock===1?'scene':dock||bar&&bar<1?'crossing':bar?'nav':'rail';
   draw(angle,tilt,pace);
   rover.style.width=size+'px';
   rover.style.transform='translate3d('+(x-size/2)+'px,'+(y-size/2)+'px,0) rotate('+turn+'rad)';

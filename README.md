@@ -16,7 +16,7 @@ Blazy Brain projects three folded ribbons from four dimensions. A worker draws u
 
 ## Journey and contact
 
-Drag the dog along the right edge to scroll. It travels into the Target-Bench reconstruction when the scene comes into view. The progress control remains available there and supports arrow keys, Page Up, Page Down, Home and End. On desktop, hover over the name or theme control to call the dog to the navigation bar when it is on the rail.
+The robot dog first appears in the navigation bar when the profile comes into view. It runs between my name and the theme switch, joins the Target-Bench reconstruction when you scroll into the research section, then follows the right edge. Drag the right-hand position control to scroll or use the arrow keys, Page Up, Page Down, Home and End.
 
 The [journey](https://dingrui.dev/#experience) loops through eight stops in seven cities, including two visits to Shanghai. Selecting a timeline entry lights up its location. The map uses a compact land mask derived from [Natural Earth](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/). It pauses offscreen. With reduced motion enabled, the route stays still and research demos wait for playback.
 
