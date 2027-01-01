@@ -22,13 +22,15 @@ The driver module and its five textures load only when you enter the cab. WebGL 
 
 ## Journey and contact
 
-The robot dog first appears in the navigation bar when the profile comes into view. Each contact toggles the colors of my name or the theme switch. The dog joins the Target-Bench reconstruction when you scroll into the research section, then follows the right edge. Drag the right-hand position control to scroll or use the arrow keys, Page Up, Page Down, Home and End.
+The robot dog first appears in the navigation bar when the profile comes into view. Watch for an occasional sprint as it runs between my name and the theme switch. Each contact toggles their colors. The dog runs straight into the Target-Bench reconstruction when you reach the research section and follows the right edge below it. Reversing the scroll brings it back along the same route. Drag the right-hand position control to scroll or use the arrow keys, Page Up, Page Down, Home and End.
 
 The [journey](https://dingrui.dev/#experience) visits seven cities between China and Europe, including two stops in Shanghai. The experience picker initially shows NEURA Robotics, ByteDance and TUM. The map and picker work independently. Scroll, swipe, click or use the arrow keys to select a role. Press play on the map to resume the tour. The map pauses offscreen. With reduced motion enabled, the route stays still and research demos wait for playback.
 
 A single locally hosted map uses [Natural Earth shaded relief](https://www.naturalearthdata.com/downloads/50m-raster-data/50m-shaded-relief/), [land](https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/), lakes and boundaries. Highlighted regions use simplified [Natural Earth outlines](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/), enlarged where necessary for visibility.
 
-The coffee chat button loads the public Calendly page on demand. Availability, time zones, meeting details and booking confirmation are handled by Calendly.
+The [For fun](https://dingrui.dev/#videos) section loads the video player after you press play. The view count is a snapshot. Click the title to open the original video on Bilibili.
+
+The [coffee chat link](https://dingrui.dev/#contact) opens a draft in your email app. Include a topic, two possible times and your time zone. I review requests personally and send a Google Meet invitation to confirm.
 
 ## Chat
 
