@@ -4,6 +4,8 @@ function roadside(exit){
  const {sin,cos,max}=Math;
  const edge=(z,side)=>side<0?-10:4.5+max(0,z-exit)*.124;
  const slope=(z,side)=>.16+.11*sin(z*.039+side)+.05*cos(z*.14);
+ // Shared acoustic barrier limits keep both sides of the cab consistent.
+ const wall=side=>side<0?exit+24:exit-8;
  const plants={};
  for(const side of [-1,1]){
   const objects=plants[side]=[];
@@ -12,16 +14,17 @@ function roadside(exit){
    const d=row?row*8+2.6*cos(i*67+side):3.2+.63*sin(341*i);
    const h=row?5+row*3+3.3*sin(i*44+row)+2*cos(i*79+side):3.05+.77*sin(314*i+side);
    const w=row?h*(.54+.12*sin(i*41)):2.26;
+   if(z<wall(side)&&(!row||row===1&&i%2))continue;
    objects.push({x:edge(z,side)+side*d,y:d*slope(z,side)-(row?1.4:1),z,w,h,
     a:side*(.49+.26*sin(i*214)),variant:i&1,low:!row});
   }
   objects.sort((a,b)=>a.z-b.z);
  }
- return {plants,edge,slope};
+ return {plants,edge,slope,wall};
 }
 // Meshes use metres, +Y up, +Z along the highway. One static vertex buffer
 // holds the road, the sedan and the lorry. Only model transforms change per frame.
-function highway3D(hud,road,sign,sky,wood,route){
+function highway3D(hud,road,sign,sky,wood,route,bodywork){
  const canvas=document.createElement('canvas');
  const g=canvas.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'low-power'});
  if(!g)return;
@@ -58,8 +61,9 @@ function highway3D(hud,road,sign,sky,wood,route){
  in vec2 uv;
  flat in int kind;
  out vec4 pixel;
- uniform sampler2D sky,wood,road,signboard;
+ uniform sampler2D sky,wood,road,signboard,fleet;
  uniform float brake;
+ uniform vec3 eye;
  uniform vec4 car,lorry,lens;
  vec3 pano(vec3 v){
   return texture(sky,vec2(.538+atan(v.x,v.z)*.15915,.488-asin(clamp(v.y,-1.,1.))*.31831)).rgb;
@@ -92,7 +96,8 @@ function highway3D(hud,road,sign,sky,wood,route){
    c=(asphalt-.34)*1.12+vec3(.37,.384,.395);
    c+=.7*(texture(road,uv*vec2(4.,2.5)).rrr-.34);
    float cover=texture(wood,vec2(uv.y*.46+.04*sin(8.*uv.y),.24+(uv.x-.3)*.65+.08*cos(4.5*uv.y))).a;
-   c*=1.-.215*cover*smoothstep(-.22,.76,uv.x);
+   float forest=smoothstep(lens.w-5.,lens.w+4.,p.z);
+   c*=1.-.145*forest*cover*smoothstep(-.22,.76,uv.x);
    c*=.98+.07*sin(uv.x*19.);
   }else if(kind==2){
    vec4 leaf=texture(wood,uv);
@@ -113,16 +118,48 @@ function highway3D(hud,road,sign,sky,wood,route){
   }else if(kind==7){
    c=albedo*(.29+texture(road,uv*vec2(4.,1.)).r*1.3);
    c*=.81+.39*sin(uv.y*3.14);
+  }else if(kind==10){
+   // Powder-coated steel panels, concrete base and ribbed sound absorbers.
+   vec3 q=p+eye;
+   float z=fract(q.z/2.5),level=fract(q.y*1.72);
+   float noise=texture(road,vec2(q.z*.12,q.y*.25)).r-.36;
+   float thin=1.-smoothstep(.005,.045,fwidth(z));
+   float line=smoothstep(.04,.11,z)*(1.-smoothstep(.95,.995,z));
+   float seam=smoothstep(.002,.052,level);
+   float age=.033*sin(q.z*2.7)+.018*sin(q.z*.45);
+   c=mix(vec3(.39,.425,.43),vec3(.69,.7,.69),smoothstep(.85,1.3,q.y));
+   c+=noise*.53+age*.42;
+   c*=.93+.07*seam;
+   if(q.y<.89)c=(vec3(.36,.355,.34)+noise*1.75)*(.74+q.y*.38);
+   else if(q.y<1.46)c*=.81+.12*thin*cos(150.*q.y);
+   if(q.y>1.46&&q.y<3.19)c=mix(c,pano(reflect(-V,N)),.13);
+   if(q.y>4.07)c*=.59;
+   float pole=smoothstep(.017,.027,abs(z-.5));
+   c=mix(vec3(.29,.335,.35)+vec3(.41*step(.5,z)),c,mix(1.,pole,thin));
+   c*=.88+.12*line;
+   c*=q.x>0.?vec3(.84,.9,.98):vec3(1.05,1.,.96);
+  }else if(kind==11){
+   vec3 q=uv.xyx;
+   float rib=sin(q.x*75.398);
+   c=albedo*(.75+.12*rib+.24*q.y+.7*(texture(road,uv*vec2(2.,1.)).r-.36));
+   c*=.88+.12*smoothstep(.015,.071,abs(uv.x-.5));
+   c*=.74+.26*smoothstep(.0,.08,min(uv.y,1.-uv.y));
+  }else if(kind==12){
+   vec4 bake=texture(fleet,uv);
+   if(bake.a<.5)discard;
+   c=bake.rgb;
   }else if(kind==8){
    c=albedo;
   }
   if(kind==1||kind==8){
+   float edge=4.5-3.85+.08*cos(.24*p.z);
+   c*=1.-.26*smoothstep(edge-.2,edge+.35,p.x+eye.x)*(1.-smoothstep(lens.w-4.,lens.w+2.,p.z));
    vec2 d=p.xz-car.xy;
    d=mat2(car.z,car.w,-car.w,car.z)*d;
    c*=.39+.61*shadow(d-vec2(-.28,1.95),vec2(1.48,2.95));
    c*=.32+.68*shadow(p.xz-lorry.xy-vec2(-1.,3.8),vec2(2.85,5.75));
   }
-  float haze=1.-exp(-.0038*max(0.,p.z-19.));
+  float haze=1.-exp(-.0052*max(0.,p.z-16.));
   c=mix(c,vec3(.78,.84,.86),haze);
   pixel=vec4(c,1.);
  }`);
@@ -144,7 +181,7 @@ function highway3D(hud,road,sign,sky,wood,route){
   if(source.then){upload();source.then(img=>{if(img)upload(img)})}
   else upload(source);
  }
- texture('sky',0,sky);texture('wood',1,wood);texture('road',2,road);texture('signboard',3,sign);
+ texture('sky',0,sky);texture('wood',1,wood);texture('road',2,road);texture('signboard',3,sign);texture('fleet',4,bodywork);
  const {sin,cos,PI,max,min}=Math;
  const vertices=[],zero=[0,0],one=[1,1];
  function quad(a,b,c,d,hex,m=0,coords=[zero,[1,0],one,[0,1]],normals){
@@ -170,11 +207,16 @@ function highway3D(hud,road,sign,sky,wood,route){
   for(const x of [-5.625,-1.875])strip(x-.09,x+.09,z,z+6,0xe9ebe6);
   if(z>=route.exit-7)for(const d of [4,11])strip(1.82,1.99,z+d,z+d+3.5,0xe9ebe6);
  }
- quad([4.49,0,route.exit],[4.5,0,route.exit],[4.5+(500-route.exit)*.124,0,500],[4.49,0,500],0x5b5c5e,8);
+ quad([4.49,0,route.exit],[4.5,0,route.exit],[4.5+(500-route.exit)*.124,0,500],[4.49,0,500],0,1,[[1.7,17.87],[1.7,17.87],[13.2,57.7],[1.7,57.7]]);
  quad([4.3,.01,route.exit],[4.48,.01,route.exit],[4.5+(500-route.exit)*.124,.01,500],[4.3+(500-route.exit)*.124,.01,500],0xe9ebe6,8);
  for(const side of [-1,1]){
   const x=side<0?-10:4.5,end=side<0?450:route.exit;
   const edge=z=>route.edge(z,side);
+  const a=x+.38*side,b=route.wall(side);
+  quad([a,0,-12],[a,0,b],[a,4.14,b],[a,4.14,-12],0,10);
+  solid(a,.86,b/2,.27,.078,b,0xc0c6c6);
+  solid(a,4.06,b/2,.25,.115,b,0x697478);
+  for(let z=1;z<b;z+=12)solid(a-side*.12,.91,z,.045,.18,.64,side<0?0xffbe40:0xeff4f1,8);
   for(let z=0;z<480;z+=10){
    const hill=(z,d)=>[edge(z)+side*d,d<2?-.05:d*route.slope(z,side),z];
    for(const d of [0,12,24,36,48])quad(hill(z,d),hill(z+10,d),hill(z+10,d+12),hill(z,d+12),0x536331,7);
@@ -186,7 +228,7 @@ function highway3D(hud,road,sign,sky,wood,route){
     solid(x,.79,z,.13,.23,.09,0xf6f7e7);
     solid(x,.86,z-.05,.11,.08,.04,0xf4af24,8);
    }
-   if(side<0)for(let k=0;k<4;k++)solid(x-.26,.7,z+k,.29,.88,.06,0x17653d);
+   if(side<0&&z>b)for(let k=0;k<4;k++)solid(x-.26,.7,z+k,.29,.88,.06,0x17653d);
   }
  }
  for(const z of [route.sign]){
@@ -194,6 +236,21 @@ function highway3D(hud,road,sign,sky,wood,route){
   solid(2.3,7.3,z,6.1,.29,.3,0xc0c4c6);
   quad([-1,8.65,z-.26],[5,8.65,z-.26],[5,5.85,z-.26],[-1,5.85,z-.26],0,3);
  }
+ // The gore and lane arrows mark the exit even after the gantry has passed.
+ for(const z of [route.exit-26,route.exit+13,route.exit+52]){
+  strip(-.11,.11,z,z+5.25,0xf1eee6,.021);
+  for(const s of [-1,1])quad([s*.07,.021,z+4.4],[s*.55,.021,z+4.1],[0,.021,z+6.6],[0,.021,z+4.4],0xf1eee6,8);
+  if(z!==route.exit-26)continue;
+  const point=(x,d)=>[x,.021,z+d];
+  quad(point(0,1.45),point(1.25,3.52),point(1.25,3.91),point(0,1.97),0xf1eee6,8);
+  quad(point(.68,3.48),point(1.64,4.54),point(1.27,2.38),point(1.12,3.48),0xf1eee6,8);
+ }
+ const nose=route.exit+45;
+ for(let z=nose;z<400;z+=3.8){
+  const pt=(s,d)=>[2+s*(z-nose)*.118,.024,z+d];
+  for(const s of [0,1])quad(pt(s,0),pt(.5,1.68),pt(.5,2.95),pt(s,1.27),0xf1f0eb,8);
+ }
+ strip(1.83,1.99,nose,475,0xf0f0eb,.021);
  const green=count();
  for(const side of [-1,1])for(const {x,y,z,h,w,a,variant,low} of route.plants[side]){
   if(z< -8)continue;
@@ -227,7 +284,14 @@ function highway3D(hud,road,sign,sky,wood,route){
  for(const i of [-1,1]){
   solid(.61*i,.67,-.061,.49,.136,.05,0x550715);
   solid(.62*i,.35,-.087,.28,.035,.02,0x991821);
-  solid(i,1,2.97,.25,.12,.17,0xe7eeed,5);
+  solid(i,1,2.97,.245,.097,.14,0xbac2c5,5);
+  solid(i*1.012,1.012,2.894,.187,.063,.029,0x172b33,4);
+  for(const z of [1.31,2.47]){
+   solid(i*.956,.862,z,.026,.037,.184,0xbcc0be,5);
+   solid(i*.955,.31,z-.212,.009,.637,.011,0x85888a,5);
+  }
+  solid(i*.952,.27,2.25,.025,.048,2.51,0x4e5056,5);
+  solid(i*.802,.974,2.005,.049,.46,.115,0x151f26);
   solid(.755*i,.97,2.13,.09,.46,.09,0x151f26);
   for(const z of [.82,3.69]){
    for(let j=0;j<22;j++){
@@ -237,7 +301,7 @@ function highway3D(hud,road,sign,sky,wood,route){
     quad(pt(j,.21,.973),pt(j,0,.973),pt(j+1,0,.973),pt(j+1,.21,.973),j%2?0xb7bdbe:0x56595d);
    }
   }
-  for(let j=0;j<2;j++)solid(i*.61,.71+.055*j,-.092,.42,.028,.023,0x990611,6);
+  for(let j=0;j<2;j++)solid(i*.61,.745+.052*j,-.104,.40,.023,.02,0x81051a,6);
  }
  solid(0,1.36,1.23,.61,.035,.08,0x6f0203,6);
  solid(0,.84,-.044,1.52,.012,.018,0x6f7a7c,5);
@@ -247,9 +311,26 @@ function highway3D(hud,road,sign,sky,wood,route){
   solid(.61*side,.254,-.077,.21,.048,.03,0x868c88,5);
   solid(side*.965,.65,.315,.035,.124,.4,0xba1219,6);
  }
+ // The shared vehicle atlas supplies small mechanical details. The
+ // geometry and active brake lamps stay in world space at all times.
+ const panel=(x,h,b,z,tx,ty,scale)=>{
+  const uv=(a,y)=>[(tx+a*scale)/1024,(ty-y*scale)/672];
+  quad([-x,h,z],[x,h,z],[x,b,z],[-x,b,z],0,12,[uv(-x,h),uv(x,h),uv(x,b),uv(-x,b)]);
+ };
+ panel(.946,1.005,.182,-.087,736,558,192);
  const truck=count();
  solid(0,.21,5,2.5,.55,10,0x252928);
- solid(0,.8,4.2,2.52,3.2,8.4,0xff8938);
+ solid(0,.8,4.2,2.52,3.2,8.4,0xa44018);
+ for(const side of [-1,1]){
+  const x=side*1.21;
+  quad([side*.025,.86,-.006],[x,.86,-.006],[x,3.94,-.006],[side*.025,3.94,-.006],0xb85920,11);
+  solid(.68*side,1.34,-.13,.37,.075,.09,0xb5b7ad);
+  solid(side*.51,1.35,-.1,.07,.29,.135,0x807970);
+  solid(side*.85,.45,-.17,.64,.082,.04,0xffeee0,8);
+  for(let j=0;j<4;j++)solid(side*(.62+.15*j),.45,-.201,.082,.082,.045,0xba2718,8);
+  for(let j=0;j<4;j++)solid(side*(.15+.28*j),3.94,-.05,.17,.057,.032,0xf4e8d2);
+  for(let j=0;j<5;j++)solid(side*1.1,1.14+j*.612,-.042,.2,.102,.049,0x746e6b);
+ }
  solid(0,.7,9.7,2.45,2.71,2.4,0xf36c11,5);
  solid(0,.44,0,2.54,.12,.29,0xb5b7bc);
  for(const i of [-1,1]){
@@ -264,6 +345,8 @@ function highway3D(hud,road,sign,sky,wood,route){
   for(let j=0;j<6;j++)solid(i*1.18,.92+j*.51,-.1,.085,.29,.05,0xf5ebca);
  }
  solid(0,.54,-.15,.49,.22,.08,0xffcb43);
+ for(let j=0;j<6;j++)solid(j*.064-.162,.59,-.193,.035,.108,.012,0x2a2924);
+ panel(1.306,4.03,0,-.214,224,656,160);
  const end=count();
  const buffer=g.createBuffer();
  g.bindBuffer(g.ARRAY_BUFFER,buffer);g.bufferData(g.ARRAY_BUFFER,new Float32Array(vertices),g.STATIC_DRAW);vertices.length=0;
@@ -278,7 +361,7 @@ function highway3D(hud,road,sign,sky,wood,route){
    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;g.viewport(0,0,w,h)}
    const {x,gap,angle}=sedanPose;
    const s=[x+.42,gap+offset,cos(angle),sin(angle)],b=[-3.33,sedanPose.truck+offset,1,0];
-   g.uniform4f(lens,2*F/W,2*F/H,1-2*Y/H,0);g.uniform3f(eye,-.42,height,dist-offset);
+   g.uniform4f(lens,2*F/W,2*F/H,1-2*Y/H,route.wall(1)-dist+offset);g.uniform3f(eye,-.42,height,dist-offset);
    g.uniform4f(car,...s);g.uniform4f(lorry,...b);g.uniform1f(brake,+lights);
    g.clear(g.DEPTH_BUFFER_BIT);
    function draw(from,to,pose){g.uniform4f(model,...pose);g.drawArrays(g.TRIANGLES,from,to-from)}
@@ -352,7 +435,7 @@ function rearViews(route){
   if(side===1&&dist>route.exit-8){
    face([[4.5,-8],[edge(-8),-8],[4.5,dist-route.exit]],'#696b6c');
   }
-  for(const x of [-9.39,1.82])band(x,.17,-8,240,.008,x<0?'#fbce54':'#f3efe3');
+  for(const x of [-9.39,1.82])band(x,.17,x<0?-8:max(-8,dist-route.exit),240,.008,x<0?'#fbce54':'#f3efe3');
   for(const x of [-5.64,-1.92]){
    if(side>0)continue;
    for(let z=dist%15-15;z<limit;z+=15)band(x,.16,z-6,z,.01,'#f5f2e8');
@@ -370,13 +453,23 @@ function rearViews(route){
     c.drawImage(trees[plant.variant],x-r,y-size,2*r,size);
    }
   }
+  const boundary=dist-route.wall(side),zWall=max(-8,boundary);
+  if(zWall<limit){
+   const x=bound+.38*side;
+   fence(x,zWall,limit,0,4.14,side===1?'#99a5ac':'#bcbdb9');
+   fence(x,zWall,limit,0,1.42,'#717979');
+   fence(x,zWall,limit,4,4.14,'#60686b');
+   for(let d=(dist-1.25)%2.5-2.5;d<min(50,limit);d+=2.5){
+    if(d>zWall)fence(x,d,d+.115,.88,4.14,'#66737b');
+   }
+  }
   if(start<limit){
    fence(bound,start,limit,.46,.81,'#7e898c');
    fence(bound,start,limit,.71,.83,'#d7dcd9');
    for(let d=(dist-1)%4-4;d<min(limit,61);d+=4){
     if(d<start)continue;
     fence(bound,d,d+.13,0,.81,'#596266');
-    if(side<0)for(let k=0;k<4;k++)fence(bound-.25,d+k,d+k+.25,.83,1.58,'#235848');
+    if(side<0&&d<boundary)for(let k=0;k<4;k++)fence(bound-.25,d+k,d+k+.25,.83,1.58,'#235848');
     if(Math.round(dist-d)%12===1){
      fence(bound,d,d+.18,.83,1.04,'#e7e8d9');
      fence(bound,d,d+.18,.9,.98,'#ffb351');
@@ -554,16 +647,43 @@ function instruments(route,dash,housing){
  };
 }
 
+// One model for the live truck and the comparison shown after each run.
+// In this illustrative scenario the laden truck builds brake pressure gradually.
+// The result depends only on the vehicles' positions, never on a reaction cutoff.
+function truckState(road){
+ return {t:0,dist:0,speed:road.initial,accel:0,closest:Infinity,reaction:null,approach:null};
+}
+function advanceTruck(s,road,dt,brake,gas){
+ if(brake&&s.reaction===null)s.reaction=s.t-road.cut;
+ const demand=brake?-3.1:gas?.68:0;
+ const tau=.56,delta=s.accel-demand,build=-Math.expm1(-dt/tau);
+ s.accel-=delta*build;
+ const next=Math.max(0,Math.min(96/3.6,s.speed+demand*dt+delta*tau*build));
+ s.dist+=(s.speed+next)*dt/2;s.speed=next;s.t+=dt;
+ const {gap,x}=road.pose(s.t,s.dist);
+ if(Math.abs(x)<2.13){
+  if(gap>7.5||!s.approach)s.approach=[s.t,s.dist,s.speed,s.accel];
+  s.closest=Math.min(s.closest,gap);
+  if(gap<=0)return 'collision';
+ }
+ return s.t>=road.end?'clear':null;
+}
+function compareBrake(road,lead){
+ const s=truckState(road),start=road.cut-lead;
+ while(!advanceTruck(s,road,s.t<start?Math.min(1/90,start-s.t):1/90,s.t>=start,false)){}
+ return Math.max(0,s.closest);
+}
+
 // A short, deterministic longitudinal simulation. Positions in metres refer to
 // the ego front bumper and the sedan's rear bumper. No steering input.
 export function driveTruck(box,preview,reduced,route,assets){
  const q=s=>box.querySelector(s),screen=q('canvas'),result=q('.result'),pause=q('.pause');
  const {sin,cos,PI,max,min,abs}=Math,clamp=x=>max(0,min(1,x)),ease=x=>clamp(x)**2*(3-2*clamp(x));
- const {cut,initial:cruise}=route;
+ const {cut}=route;
  route={...route,...roadside(route.exit)};
  const {dash,mirror}=assets;
  const cockpit=instruments(route,dash,mirror);
- let c=screen.getContext('2d'),W,H=600,X,Y,F,eye,dist,speed,t,arrival,paused,done,closest,reaction,accel;
+ let c=screen.getContext('2d'),W,H=600,X,Y,F,eye,dist,speed,t,arrival,paused,done,state,accel;
  let frame,last,seed=13,back;
  const random=()=>((seed=seed*16807%2147483647)/2147483647);
  const boxFill=(x,y,w,h,col,r=0)=>{
@@ -588,7 +708,8 @@ export function driveTruck(box,preview,reduced,route,assets){
   target.width=Math.ceil(w);target.height=h;c=target.getContext('2d');draw();c=old;return target;
  }
  // Build small reusable foliage, asphalt and sign textures once at entry.
- let trees,panorama;
+ let trees,panorama,bodywork;
+ assets.traffic.then(img=>bodywork=img);
  const sky=assets.sky.then(img=>panorama=img);
  const wood=assets.woodland.then(img=>{
   if(!img)return null;
@@ -624,7 +745,7 @@ export function driveTruck(box,preview,reduced,route,assets){
   path([[442,70],[547,70],[547,175]],'white',24);
  });
  let engine,slow=0,quality=1;
- try{engine=highway3D(screen,road,sign,sky,wood,route)}catch(e){console.warn('Using canvas fallback',e)}
+ try{engine=highway3D(screen,road,sign,sky,wood,route,assets.traffic)}catch(e){console.warn('Using canvas fallback',e)}
  box.dataset.renderer=engine?'webgl':'canvas';
  function resize(){
   const b={width:screen.clientWidth,height:screen.clientHeight};
@@ -694,7 +815,7 @@ export function driveTruck(box,preview,reduced,route,assets){
    if(z<start)continue;
    const shade=side=>P(side,z+.85*side);
    path([P(-10,z-3),shade(-5),P(-9,z+5)],'#06170f22');
-   if(trees&&z<exit){
+   if(trees&&z<exit&&z+dist>route.wall(1)){
     const [u,v]=P(.96,z),w=8*F/z;
     c.save();c.globalAlpha=.31;c.globalCompositeOperation='multiply';
     c.drawImage(trees[0],u-w*.5,v,w,w*.18);c.restore();
@@ -710,6 +831,22 @@ export function driveTruck(box,preview,reduced,route,assets){
     if(u+w<0||u-w>W)continue;
     c.drawImage(trees[plant.variant],u-w,v-h,w*2,h);
    }
+   const stop=route.wall(side)-dist,wall=x+side*.38;
+   if(stop>start){
+    const panel=(a,b,color)=>path([P(wall,start,a),P(wall,start,b),P(wall,stop,b),P(wall,stop,a)],color);
+    panel(0,4.14,side>0?'#99a5ad':'#bcbdb9');
+    panel(0,.88,'#696a66');panel(.88,1.44,'#707a82');panel(4.04,4.14,'#5d6366');
+    for(let i=1.48;i<4;i+=.57)panel(i,i+.025,'#525e6666');
+    for(let z=1.25-dist%2.5;z<min(140,stop);z+=2.5){
+     if(z<start)continue;
+     const [a,b]=P(wall,z,4.14),r=F/z;
+     boxFill(a,b,.106*r,3.3*r,'#535d65');boxFill(a,b,.042*r,3.3*r,'#cad0d1');
+    }
+    if(side>0){
+     const shade=grad(P(0,stop)[1],P(0,max(start,stop-6))[1],'#13213700','#13213732');
+     strip(.6,4.45,start,stop,0,shade);
+    }
+   }
    const end=side<0?300:exit;
    if(end>start){
     const panel=(a,b,color)=>path([P(x,start,a),P(x,start,b),P(x,end,b),P(x,end,a)],color);
@@ -718,7 +855,7 @@ export function driveTruck(box,preview,reduced,route,assets){
      const [a,b]=P(x,z,.83),r=F/z;
      boxFill(a,b,.12*r,.83*r,'#5a6668');
      boxFill(a,b,.052*r,.83*r,'#adb6b7');
-     if(side<0)boxFill(a,b-.86*r,.22*r,.95*r,'#196649');
+     if(side<0&&z>stop)boxFill(a,b-.86*r,.22*r,.95*r,'#196649');
     }
     panel(.47,.83,'#65747a');panel(.59,.71,'#a8b7b9');panel(.78,.83,'#e1e2d6');panel(.48,.52,'#d7ddd7');
     for(let z=12-dist%12;z<min(140,end);z+=12){
@@ -727,6 +864,23 @@ export function driveTruck(box,preview,reduced,route,assets){
      boxFill(a,b,.15*r,.2*r,'#f3f5e1');boxFill(a,b+.03*r,.13*r,.1*r,'#ffa925');
     }
    }
+  }
+  for(const z of [route.exit-26-dist,route.exit+13-dist,route.exit+52-dist]){
+   if(z<start-6.6)continue;
+   strip(-.11,.11,max(z,start),max(z+5.25,start),0,'#eceee3');
+   path([P(-.52,z+4.1),P(0,z+6.6),P(.52,z+4.1),P(0,z+4.43)],'#f1f0eb');
+   if(z===route.exit-26-dist){
+    path([P(0,z+1.6),P(1.3,z+3.68)],'#f1f0eb',max(1,.2*F/(z+3)));
+    path([P(.68,z+3.48),P(1.64,z+4.54),P(1.27,z+2.38)],'#f1f0eb');
+   }
+  }
+  // The gore begins beyond the last arrow and widens with the exit lane.
+  const nose=route.exit+45-dist;
+  strip(1.82,1.98,max(start,nose),340,0,'#e7e8e4');
+  for(let z=nose;z<190;z+=4.5){
+   if(z<start)continue;
+   const d=(z-nose)*.118;
+   path([P(2,z),P(2+d*.5,z+1.68),P(2+d,z)],'#e5e5e0',min(8,1.2*eye*F/(z*z)));
   }
   const z=route.sign-dist;
   if(z>2){
@@ -741,7 +895,17 @@ export function driveTruck(box,preview,reduced,route,assets){
  function lorry(x,z){
   const [u,v]=P(x,z),r=F/z;
   c.save();c.translate(u,v);c.scale(r,r);
-  oval(0,0,1.65,.17,'#1b2527b0');
+  oval(-.34,.04,1.81,.173,'#12181db0');
+  if(bodywork){
+   const ratio=z/(z+8.45),dx=-(x+.42)*(1-ratio)+1.24*ratio;
+   path([[1.21,-.85],[dx,-eye+(eye-.85)*ratio],[dx,-eye+(eye-4)*ratio],[1.21,-4]],'#984827');
+   for(let j=0;j<20;j++){
+    const f=z/(z+.425*j),d=-(x+.42)*(1-f)+1.24*f;
+    boxFill(d,-eye+(eye-3.98)*f,(dx-1.24)*.021,3.102*f,'#d78445');
+   }
+   c.drawImage(bodywork,0,0,448,672,-1.4,-4.1,2.8,4.2);c.restore();
+   return;
+  }
   boxFill(-1.16,-.95,2.32,.93,'#151921');
   boxFill(-1.27,-4,2.54,3.54,'#803920');
   boxFill(-1.2,-3.92,2.4,3.17,grad(-4,-.7,'#fba156','#d36a2d','#b15626'));
@@ -775,6 +939,43 @@ export function driveTruck(box,preview,reduced,route,assets){
   for(let i=1;i<7;i++)body([[-.67,.43+i*.13,1.05+i*.05],[.67,.43+i*.13,1.05+i*.05]],'#bfd6e62b',.7);
   body([[-.91,0,.98],[-.86,.42,1.04],[.86,.42,1.04],[.91,0,.98]],'#fafaf5');
   for(const i of [-1,1])body([[.94*i,2.8,1.05],[1.05*i,2.8,1.15],[1.15*i,2.8,1.14],[1.12*i,2.8,1.02]],'#b2c1ca');
+  if(bodywork){
+   // Project strips of the side and rear faces through the current camera.
+   // The two visible faces have different foreshortening during the cut.
+   function panel(n,sx,base,scale,width,height,point){
+    for(let i=0;i<n;i++){
+     const l=i*width/n,d=width/n;
+     const [a,b]=point(l,height),[x,y]=point(l+d,height),floor=point(l+d/2,0)[1];
+     if(min(a,x)>W||max(a,x)<0||min(b,y)>H||abs(x-a)<.001)continue;
+     c.save();
+     c.transform(x-a+Math.sign(x-a)*.55,y-b,0,floor-(b+y)*.5,a,b);
+     c.drawImage(bodywork,sx+l*scale,base-height*scale,d*scale,height*scale,0,0,1,1);
+     c.restore();
+    }
+   }
+   if((x+.42)*u*side-z*v*side<-1){
+    panel(z<7?46:27,456,208,120,4.66,1.514,(d,h)=>local(side*.945,d-.033,h));
+   }
+   if(z>1.3){
+    for(const i of [-1,1]){
+     const [a,b]=local(i*.815,.724,.179),k=F/(z+.73);
+     boxFill(a-.118*k,b-.171*k,.236*k,.327*k,'#10151a',.046*k);
+    }
+    panel(7,736-.94*192,558-.17*192,192,1.88,.847,(d,h)=>local(d-.94,-.04,h+.17));
+   }
+   if(braking&&z>1.1){
+    for(const i of [-1,1]){
+     const [a,b]=local(i*.63,-.066,.775);
+     halo(a,b,.405*r,'#ff3500ae');
+     for(const j of [.743,.796]){
+      body([[i*.45,-.08,j],[i*.819,-.08,j]],'#ff2608',.027*r);
+     }
+     body([[i*.515,-.09,.792],[i*.813,-.09,.792]],'#ffdac3',.014*r);
+    }
+    body([[-.31,1.29,1.36],[.31,1.29,1.36]],'#ff2314',.038*r);
+   }
+   return;
+  }
   // The wheel discs are on the near side only. A rear view hides the
   // forward wheels behind the bodywork, especially when it turns away.
   const visibleSide=z>0&&abs((x+.42)*u-z*v)>1;
@@ -803,7 +1004,6 @@ export function driveTruck(box,preview,reduced,route,assets){
   if(braking)boxFill(-.29,-.31,.58,.035,'#ff342a');
   c.restore();
  }
- let approach;
  const traffic=()=>route.pose(t,dist);
  function paint(force=false){
   if(!W||!box.open)return;
@@ -826,17 +1026,22 @@ export function driveTruck(box,preview,reduced,route,assets){
   }
   cockpit(c,W,H,dist,t,car,trees,panorama,speed,accel,a*260,force);
   if(a<.08&&!done){
-   const danger=car.gap<12&&t>cut&&car.x<2.13;
-   if(danger)boxFill(0,0,W,110,grad(0,110,'#bb1b156e','#dc2d1600'));
-   const state=car.gap< -4.52?'← White sedan':car.gap<3&&t<cut?'Overtaking':'White sedan';
-   const message=t<cut?state+'   ·   '+Math.round(car.speed*3.6)+' km/h':(danger?'Cut-in':'White sedan')+'   ·   '+max(0,car.gap).toFixed(1)+' m';
-   const position=W>675?156:X;
-   boxFill(position-123,24,246,36,danger?'#921e10e8':'#051e32c2',18);txt(paused?'Paused':message,position,48,17);
+   const danger=car.gap<12&&Math.abs(car.x)<2.13&&speed>car.speed;
+   if(danger)boxFill(0,0,W,90,grad(0,90,'#bb1b156e','#dc2d1600'));
+   const label=t<cut?(car.gap< -4.52?'← White sedan':'Passing car'):car.lights?'Car braking':'Exiting';
+   const gap=t<cut||Math.abs(car.x)>2.13?'':'  ·  '+max(0,car.gap).toFixed(1)+' m';
+   const message=label+'  ·  '+Math.round(car.speed*3.6)+' km/h'+gap;
+   const position=W>675?185:X,w=min(W-24,312);
+   boxFill(position-w/2,24,w,36,danger?'#921e10e8':'#051e32c2',18);
+   txt(paused?'Paused':message,position,48,min(17,w/16));
+   const phase=t<cut?'pass':t<cut+route.change?'cut':'exit';
+   if(box.dataset.phase!==phase)box.dataset.phase=phase;
   }
   if(a>.01){
    const zoom=1+.64*(1-a);
    c.save();c.globalAlpha=a;c.translate(X,H/2);c.scale(zoom,zoom);
-   c.drawImage(preview,0,0,preview.width,456,-X,-H/2,W,H);c.restore();
+   const k=max(W/preview.width,H/preview.height);
+   c.drawImage(preview,-k*preview.width/2,-k*preview.height/2,k*preview.width,k*preview.height);c.restore();
   }
   const value=String(Math.round(speed*3.6));
   if(box.dataset.speed!==value)box.dataset.speed=value;
@@ -848,32 +1053,25 @@ export function driveTruck(box,preview,reduced,route,assets){
  function clear(){held.clear();controls()}
  function finish(hit){
   done=true;clear();pause.disabled=true;
-  const title=document.createElement('strong');
+  const {reaction,closest,approach}=state;
+  const status=q('.result [role=status]'),title=document.createElement('strong'),compare=document.createElement('small');
   title.textContent=hit?'Collision':'Cut-in avoided';
-  const timing=reaction==null?'No braking':reaction<0?'Braked before the cut-in':'Braked '+reaction.toFixed(2)+' s after the cut-in';
-  q('.result [role=status]').replaceChildren(title,timing+' · Minimum gap '+max(0,closest).toFixed(1)+' m');
+  const timing=reaction==null?'No braking':abs(reaction)<.005?'Braked at the cut-in':
+   'Braked '+abs(reaction).toFixed(2)+' s '+(reaction<0?'before':'after')+' the cut-in';
+  const lead=hit?1:0,gap=compareBrake(route,lead);
+  compare.textContent=(hit?'Hold the brake 1 s before the cut-in':'Wait until the car moves right')+
+   (gap?' → '+gap.toFixed(1)+' m to spare':' → collision');
+  status.replaceChildren(title,timing+(hit?'':' · Min. gap '+closest.toFixed(1)+' m'),compare);
   result.hidden=false;box.dataset.state=hit?'collision':'clear';
-  if(hit&&approach){
-   q('.result [role=status]').append(document.createElement('br'),'Replay · just before impact');
-   [t,dist,speed]=approach;
-  }
+  // Keep the sedan visible above the bonnet in the final, labelled still.
+  if(hit&&approach)[t,dist,speed,accel]=approach;
   q('.result button').focus({preventScroll:true});
  }
  function step(dt){
-  t+=dt;
-  const pedals=[...held.values()],brake=pedals.includes('brake');
-  if(brake&&reaction==null)reaction=t-cut;
-  const goal=brake?-7.4:pedals.includes('gas')?1:0;
-  accel+=(goal-accel)*(1-Math.exp(-dt*12));
-  const next=max(0,min(96/3.6,speed+accel*dt));
-  dist+=(speed+next)*dt/2;speed=next;
-  const {gap,x}=traffic();
-  if(abs(x)<2.13){
-   if(gap>7.5||!approach)approach=[t,dist,speed];
-   closest=min(closest,gap);
-   if(gap<=0){finish(true);return}
-  }
-  if(t>=route.end)finish(false);
+  const pedals=[...held.values()];
+  const outcome=advanceTruck(state,route,dt,pedals.includes('brake'),pedals.includes('gas'));
+  ({t,dist,speed,accel}=state);
+  if(outcome)finish(outcome==='collision');
  }
  function loop(now){
   if(!box.open||done||paused)return;
@@ -902,8 +1100,8 @@ export function driveTruck(box,preview,reduced,route,assets){
   if(!paused){last=performance.now();frame=requestAnimationFrame(loop)}
  }
  function restart(){
-  cancelAnimationFrame(frame);clear();closest=Infinity;reaction=null;
-  approach=null;speed=cruise;t=dist=accel=0;paused=done=false;result.hidden=true;
+  cancelAnimationFrame(frame);clear();state=truckState(route);
+  ({t,dist,speed,accel}=state);paused=done=false;result.hidden=true;
   pause.disabled=false;pause.textContent='Pause';pause.focus({preventScroll:true});box.dataset.state='running';
   last=performance.now();paint(true);frame=requestAnimationFrame(loop);
  }
@@ -932,5 +1130,5 @@ export function driveTruck(box,preview,reduced,route,assets){
  on(window,'resize',resize);
  on(box,'close',()=>{cancelAnimationFrame(frame);ctl.abort();engine?.dispose();clear();screen.width=1;screen.height=1;result.hidden=true});
  arrival=reduced?1:0;restart();resize();
- Promise.all([wood,sky,dash,mirror]).then(()=>{if(!ctl.signal.aborted&&(paused||done))paint(true)});
+ Promise.all([wood,sky,dash,mirror,assets.traffic]).then(()=>{if(!ctl.signal.aborted&&(paused||done))paint(true)});
 }

@@ -15,13 +15,13 @@
 <meta property="og:description" content="Explore Dingrui’s research on world models, autonomous driving and robot learning through a conversation with DR-42.">
 <meta property="og:url" content="https://dingrui.dev/">
 <meta property="og:image" content="https://dingrui.dev/assets/media/overview.jpg">
-<link rel="preload" href="style.css?v=a94b6a169609" as="style">
+<link rel="preload" href="style.css?v=d16ebb3494f2" as="style">
 <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 if((!location.hash||location.hash==="#home")&& !matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.dataset.welcome='start';
 try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme');if(theme==="light"||theme==="dark")document.documentElement.dataset.theme=theme}catch{}
 </script>
-<link rel="stylesheet" href="style.css?v=a94b6a169609">
+<link rel="stylesheet" href="style.css?v=d16ebb3494f2">
 <noscript><style>.composer,.intro,.actions button,.scroll-cue,footer button,.experiment,.loader,.atlas,.coffee{display:none!important}.sky{display:none}.bio,.journey{display:block!important}.reel .timeline li{min-height:110px;height:auto;padding-block:10px}.mast{position:static;opacity:1;visibility:visible;transform:none;pointer-events:auto}.mast .tabs{display:flex;flex-wrap:wrap}.mast{flex-wrap:wrap}</style></noscript>
 </head>
 <body>
@@ -62,9 +62,8 @@ try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.
 <a href="#about" class="skip">Skip to profile</a>
 <header class="mast" id="mast">
   <a class="brand" href="#home">Dingrui Wang</a>
-  <nav class="tabs" aria-label="Main"><a href="#about"><span>About</span></a><a href="#publications"><span>Research</span></a><a href="#videos"><span>For fun</span></a><a href="#experience"><span>Experience</span></a></nav>
+  <nav class="tabs" aria-label="Main"><a href="#about"><span>About</span></a><a href="#experience"><span>Experience</span></a><a href="#publications"><span>Research</span></a><a href="#videos"><span>For fun</span></a></nav>
   <div class="actions">
-   <button type="button" class="round about-model" data-panel="panel" title="Inside DR-42" aria-label="Inside DR-42"><svg class="icon wave" aria-hidden="true"><use href="#i-wave"/></svg></button>
    <button id="theme" class="round" type="button" aria-label="Switch to light mode" title="Switch theme"><svg class="icon sun" aria-hidden="true"><use href="#i-sun"/></svg> <svg class="icon moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
    <button id="hamburger" class="round" aria-haspopup="dialog" aria-label="Open menu"><svg class="icon menu" aria-hidden="true"><use href="#i-menu"/></svg></button>
   </div>
@@ -177,9 +176,34 @@ try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.
      <a href="https://scholar.google.com/citations?user=bgJda0gAAAAJ" title="Google Scholar" aria-label="Google Scholar"><svg class="icon scholar" aria-hidden="true"><use href="#i-scholar"/></svg></a>
      <a href="https://x.com/dingrui_wang42" target="_blank" rel="noopener noreferrer" title="X" aria-label="X"><svg class="icon xbrand" aria-hidden="true"><use href="#i-xbrand"/></svg></a>
     </div>
-    <p class="lead">I’m a PhD candidate at <a href="https://www.mos.ed.tum.de/en/avs/team/dingrui-wang/">TUM</a>. I study how robots and self-driving cars can use world models to predict what happens next and plan their moves.</p>
+    <p class="lead">I’m a PhD candidate at <a href="https://www.mos.ed.tum.de/en/avs/team/dingrui-wang/">TUM</a>. I study how robots and self-driving cars can use world models to predict what happens next and plan their moves. <span data-nosnippet>I also live with severe ADHD.</span></p>
    </div>
   </section>
+  <section id="experience" class="profile-section">
+  <h2 class="chapter">Experience &amp; education</h2>
+  <div class="journey">
+   <div class="atlas">
+    <div class="map" role="img" aria-label="My route between China and Europe">
+     <img data-src="assets/media/eurasia.webp" width="1250" height="800" alt="" decoding="async">
+     <canvas aria-hidden="true" width="1250" height="800"></canvas>
+    </div>
+    <button class="trip" type="button" aria-label="Pause journey" hidden>
+     <svg aria-hidden="true" viewBox="0 0 18 18" fill="currentColor"><path d="M4 3h3v12H4zm7 0h3v12h-3z"/><path d="M4 2l12 7-12 7z"/></svg>
+    </button>
+   </div>
+   <div class="reel">
+    <ol class="timeline" aria-label="Experience from newest to oldest">
+    <li><button type="button"><img class="logo" data-src="assets/logos/neura.png" alt="" loading="lazy"><span><b>NEURA Robotics</b><span class="sub">AI engineering intern · robot learning</span><span class="place">Metzingen</span><span class="when">2026 –</span></span></button></li>
+    <li><button type="button"><img class="logo" data-src="assets/logos/bytedance.png" alt="" loading="lazy"><span><b>ByteDance</b><span class="sub">Research intern</span><span class="place">Beijing</span><span class="when">2026</span></span></button></li>
+    <li><button type="button"><img class="logo" data-src="assets/logos/tum.png" alt="" loading="lazy"><span><b>Technical University of Munich</b><span class="sub">Computer Science PhD · Autonomous Vehicle Systems Lab</span><span class="place">Munich</span><span class="when">2023 –</span></span></button></li>
+    <li><button type="button"><img class="logo" data-src="assets/logos/inceptio.png" alt="" loading="lazy"><span><b>Inceptio Technology</b><span class="sub">Research intern · motion prediction</span><span class="place">Shanghai</span><span class="when">2023</span></span></button></li>
+    <li><button type="button"><img class="logo" data-src="assets/logos/hkustgz.png" alt="" loading="lazy"><span><b>HKUST (Guangzhou)</b><span class="sub">Research assistant · interpretable AI for driving</span><span class="place">Guangzhou</span><span class="when">2022 – 23</span></span></button></li>
+    <li><button type="button"><img class="logo" data-src="assets/logos/kuleuven.png" alt="" loading="lazy"><span><b>KU Leuven</b><span class="sub">MSc Electromechanical Engineering, with distinction</span><span class="place">Leuven</span><span class="when">2021 – 22</span></span></button></li>
+    <li><button type="button"><img class="logo" data-src="assets/logos/tju.png" alt="" loading="lazy"><span><b>Tianjin University</b><span class="sub">BSc Process Equipment and Control Engineering</span><span class="place">Tianjin</span><span class="when">2017 – 21</span></span></button></li>
+    </ol>
+   </div>
+  </div>
+ </section>
   <section id="publications" class="profile-section">
     <h2 class="chapter">Academic research</h2>
     <ol class="pubs" id="projects">
@@ -211,50 +235,72 @@ try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.
         <figcaption>Sample 291 · Veo 3.1 video and VGGT point cloud. The robot follows the recovered camera path.</figcaption>
        </figure>
       </li>
-      <li class="pub">
+      <li class="pub" id="dualad">
        <div class="body">
         <p class="venue">IROS 2025</p>
         <h3>DualAD</h3>
-        <p class="research-question">Where does an LLM fit in a driving stack?</p>
-        <p class="research-copy">DualAD was one of the first attempts to build an LLM harness for autonomous driving. It translates traffic scenes into text so the model can set a speed limit for a rule-based planner when it detects a hazard.</p>
+        <p class="research-question">Can an LLM tell a planner when to slow down?</p>
+        <p class="research-copy">DualAD was one of the first attempts to build an LLM harness for autonomous driving. We turn the motion of nearby road users into a text description. The LLM can lower the speed limit while a rule-based planner handles the trajectory.</p>
         <p class="plinks"><a href="https://arxiv.org/abs/2409.18053">arXiv</a><a href="https://github.com/TUM-AVS/DualAD">Code</a><a href="https://dualad.github.io/">Project</a></p>
         <details class="citation"><summary>Paper details</summary><p>DualAD: Dual-Layer Planning for Reasoning in Autonomous Driving</p><p class="authors"><b>Dingrui Wang</b>, Marc Kaufeld, Johannes Betz</p><p class="note">IEEE/RSJ International Conference on Intelligent Robots and Systems, 2025</p></details>
        </div>
-       <figure class="experiment" data-lab="dual" aria-label="DualAD interactive demonstration">
+       <figure class="experiment" data-lab="dual" data-angle="street" aria-label="DualAD interactive demonstration">
         <div class="viewport">
-         <canvas width="720" height="396" tabindex="0" aria-label="DualAD 3D scene. Use arrow keys to orbit."></canvas>
-         <span class="scene-label">Drag to orbit</span>
-         <button class="view-reset" type="button" aria-label="Reset DualAD view">↺</button>
+         <canvas width="720" height="304" tabindex="0" aria-label="DualAD speed planning example. Drag or use arrow keys to inspect the 3D plan."></canvas>
+         <div class="intent" role="group" aria-label="Pedestrian direction">
+          <button type="button" aria-pressed="true">Crossing</button>
+          <button type="button" aria-pressed="false">Walking away</button>
+         </div>
+         <button class="view-reset" type="button" aria-label="Return to street view">Street view</button>
+         <div class="decision" aria-live="polite">
+          <div>Pedestrian<strong class="situation">Into our lane</strong></div>
+          <div>LLM cap<strong class="limit">5 m/s</strong></div>
+          <div>Planner<strong class="chosen">10 → 5 m/s</strong></div>
+         </div>
         </div>
         <div class="lab-controls">
          <button type="button" class="lab-play" aria-label="Play DualAD">▶</button>
-         <label>LLM cap<input type="range" min="0" max="15" step="1" value="5" aria-label="LLM speed cap in meters per second"></label><output>5 m/s</output>
+         <label>Cap<input type="range" min="0" max="15" step="1" value="5" aria-label="LLM speed cap in meters per second"></label><output>5 m/s</output>
+         <button type="button" class="view-mode" aria-pressed="false">3D plan</button>
          <button class="expand" type="button" aria-label="Expand demo" title="Expand demo"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></button>
         </div>
-        <figcaption>Interactive example · Compare the planner’s path with the distance allowed by the LLM cap.</figcaption>
+        <figcaption>
+         <details class="decision-trace">
+          <summary>Inspect the decision <span>Example LLM outputs</span></summary>
+          <div class="trace-body">
+           <p><b>Scene encoder</b> <span class="encoded">Pedestrian 14 m ahead, 2.3 m left, walking toward our path at 1.7 m/s.</span></p>
+           <p><b class="limit-source">LLM response</b> <span class="response">Limit the speed to 5 m/s.</span></p>
+           <p><b>Motion planner</b> <code class="formula">min(10, 5) = 5 m/s</code></p>
+           <p>The dashed line shows the original plan. Mint shows the distance covered in 1.35 seconds at the selected speed.</p>
+          </div>
+         </details>
+        </figcaption>
        </figure>
       </li>
       <li class="pub" id="esp">
        <div class="body">
         <p class="venue">ICRA 2024</p>
         <h3>ESP</h3>
-        <p class="research-question">Will the sedan cut across to catch the exit?</p>
-        <p class="research-copy">The white sedan accelerates past you on the left, closing in on a slower truck. The next exit is on your right. ESP uses clues like these to anticipate a cut-in.</p>
+        <p class="research-question">When would you start braking?</p>
+        <p class="research-copy">A white sedan accelerates past a truck. A slower vehicle blocks its lane. The lane to its left is open, but the exit is on the right. ESP uses these clues to anticipate a cut-in before the car starts to turn.</p>
         <p class="plinks"><a href="https://arxiv.org/abs/2405.04100">arXiv</a><a href="https://ieeexplore.ieee.org/document/10610002">IEEE</a><a href="https://github.com/Dingrui-Wang/ESP-Dataset">Code</a><a href="https://esp-dataset.github.io/">Dataset</a></p>
         <details class="citation"><summary>Paper details</summary><p>ESP: Extro-Spective Prediction for Long-term Behavior Reasoning in Emergency Scenarios</p><p class="authors"><b>Dingrui Wang</b>, Zheyuan Lai, Yuda Li, Yi Wu, Yuexin Ma, Johannes Betz, Ruigang Yang, Wei Li</p><p class="note">IEEE International Conference on Robotics and Automation, 2024</p></details>
        </div>
-       <figure class="experiment" data-lab="esp" aria-label="ESP interactive demonstration">
+       <figure class="experiment" data-lab="esp" data-view="film" aria-label="ESP footage and driving simulation">
         <div class="viewport">
-         <canvas width="720" height="396" tabindex="0" aria-label="ESP highway. Drag to orbit or press Enter to drive the blue truck."></canvas>
-         <button type="button" class="drive" aria-haspopup="dialog">▶ &nbsp;Drive the truck</button>
+         <canvas width="720" height="396" tabindex="0" aria-label="ESP forecast. Drag to orbit or press Enter to drive the blue truck."></canvas>
+         <video class="capture" data-film="assets/media/esp.mp4" data-still="assets/media/esp.jpg" playsinline muted loop preload="none" aria-label="ESP recording. A white sedan approaches in the left camera, passes the truck and cuts right in front of it."></video>
+         <span class="camera" aria-hidden="true">Front camera</span>
+         <button type="button" class="drive" aria-haspopup="dialog"><span>Drive the truck <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></button>
          <button class="view-reset" type="button" aria-label="Reset ESP view">↺</button>
         </div>
         <div class="lab-controls">
-         <button type="button" class="lab-play" aria-label="Play ESP">▶</button>
-         <label>Forecast<input type="range" min=".5" max="4.5" step=".1" value="3.2" aria-label="Predicted lane crossing in seconds"></label><output>3.2 s</output>
-         <button class="expand" type="button" aria-label="Drive the truck" title="Drive the truck"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></button>
+         <button type="button" class="lab-play" aria-label="Play ESP footage">▶</button>
+         <label><span class="track-label">Replay</span><input type="range" min="0" max="10.9" step=".05" value="0" aria-label="ESP footage time in seconds"></label><output>0.0 s</output>
+         <button type="button" class="view-mode">Forecast</button>
         </div>
-        <figcaption>Inspired by Figure 1 · Gold shows the forecast, mint the actual path. Drive the blue truck and watch the left mirror.</figcaption>
+        <figcaption class="capture-note"><a href="https://esp-dataset.github.io/">ESP camera footage</a> · Click to drive a simulated version of the cut-in.</figcaption>
+        <figcaption class="plot-note">Figure 1 simulation · Gold shows the forecast, mint the sedan’s path. Drag to orbit.</figcaption>
        </figure>
       </li>
     </ol>
@@ -268,31 +314,6 @@ try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.
     </a>
    </div>
   </section>
-  <section id="experience" class="profile-section">
-  <h2 class="chapter">Experience &amp; education</h2>
-  <div class="journey">
-   <div class="atlas">
-    <div class="map" role="img" aria-label="My route between China and Europe">
-     <img data-src="assets/media/eurasia.webp" width="1250" height="800" alt="" decoding="async">
-     <canvas aria-hidden="true" width="1250" height="800"></canvas>
-    </div>
-    <button class="trip" type="button" aria-label="Pause journey" hidden>
-     <svg aria-hidden="true" viewBox="0 0 18 18" fill="currentColor"><path d="M4 3h3v12H4zm7 0h3v12h-3z"/><path d="M4 2l12 7-12 7z"/></svg>
-    </button>
-   </div>
-   <div class="reel">
-    <ol class="timeline" aria-label="Experience from newest to oldest">
-    <li><button type="button"><img class="logo" data-src="assets/logos/neura.png" alt="" loading="lazy"><span><b>NEURA Robotics</b><span class="sub">AI engineering intern · robot learning</span><span class="place">Metzingen</span><span class="when">2026 –</span></span></button></li>
-    <li><button type="button"><img class="logo" data-src="assets/logos/bytedance.png" alt="" loading="lazy"><span><b>ByteDance</b><span class="sub">Research intern</span><span class="place">Beijing</span><span class="when">2026</span></span></button></li>
-    <li><button type="button"><img class="logo" data-src="assets/logos/tum.png" alt="" loading="lazy"><span><b>Technical University of Munich</b><span class="sub">Computer Science PhD · Autonomous Vehicle Systems Lab</span><span class="place">Munich</span><span class="when">2023 –</span></span></button></li>
-    <li><button type="button"><img class="logo" data-src="assets/logos/inceptio.png" alt="" loading="lazy"><span><b>Inceptio Technology</b><span class="sub">Research intern · motion prediction</span><span class="place">Shanghai</span><span class="when">2023</span></span></button></li>
-    <li><button type="button"><img class="logo" data-src="assets/logos/hkustgz.png" alt="" loading="lazy"><span><b>HKUST (Guangzhou)</b><span class="sub">Research assistant · interpretable AI for driving</span><span class="place">Guangzhou</span><span class="when">2022 – 23</span></span></button></li>
-    <li><button type="button"><img class="logo" data-src="assets/logos/kuleuven.png" alt="" loading="lazy"><span><b>KU Leuven</b><span class="sub">MSc Electromechanical Engineering, with distinction</span><span class="place">Leuven</span><span class="when">2021 – 22</span></span></button></li>
-    <li><button type="button"><img class="logo" data-src="assets/logos/tju.png" alt="" loading="lazy"><span><b>Tianjin University</b><span class="sub">BSc Process Equipment and Control Engineering</span><span class="place">Tianjin</span><span class="when">2017 – 21</span></span></button></li>
-    </ol>
-   </div>
-  </div>
- </section>
   <section id="contact">
    <div>
     <h2>Let’s have coffee.</h2>
@@ -319,7 +340,7 @@ try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.
  <canvas id="rover" width="320" height="320" aria-hidden="true"></canvas>
 </div>
 <dialog id="cab" aria-label="ESP truck driving simulation">
- <div class="cab-bar"><strong>ESP <span> / Driver view</span></strong>
+ <div class="cab-bar"><strong>ESP <span> / Driving sim</span></strong>
   <button type="button" class="pause">Pause</button>
   <button type="button" class="restart">Restart</button>
   <button type="button" class="close round" aria-label="Close driver view"><svg class="icon x" aria-hidden="true"><use href="#i-x"/></svg></button>
@@ -331,7 +352,7 @@ try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.
  </div>
  <div class="pedals">
   <button type="button" data-pedal="brake"><kbd>↓</kbd> Brake</button>
-  <span>Hold to change speed</span>
+  <span>Watch the left mirror · Hold to brake</span>
   <button type="button" data-pedal="gas">Accelerate <kbd>↑</kbd></button>
  </div>
 </dialog>
@@ -340,7 +361,7 @@ try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.
  <div class="bar"><a href="https://calendly.com/dingruiwang62/30min" target="_blank" rel="noopener">Open in Calendly ↗</a><button type="button" class="round close" aria-label="Close booking"><svg class="icon x" aria-hidden="true"><use href="#i-x"/></svg></button></div>
  <iframe title="Available 30-minute coffee chats with Dingrui Wang" referrerpolicy="strict-origin-when-cross-origin"></iframe>
 </dialog>
-<dialog id="menu" aria-label="Navigation"><button class="round close" aria-label="Close menu"><svg class="icon x" aria-hidden="true"><use href="#i-x"/></svg></button><a href="#about">About</a><a href="#publications">Research</a><a href="#videos">For fun</a><a href="#experience">Experience</a><a href="#contact">Contact</a></dialog>
+<dialog id="menu" aria-label="Navigation"><button class="round close" aria-label="Close menu"><svg class="icon x" aria-hidden="true"><use href="#i-x"/></svg></button><a href="#about">About</a><a href="#experience">Experience</a><a href="#publications">Research</a><a href="#videos">For fun</a><a href="#contact">Contact</a></dialog>
 <dialog id="panel" aria-labelledby="panelTitle">
  <div class="bar"><h2 id="panelTitle"><svg class="icon wave" aria-hidden="true"><use href="#i-wave"/></svg> Inside DR-42</h2><button class="round close" aria-label="Close panel"><svg class="icon x" aria-hidden="true"><use href="#i-x"/></svg></button></div>
  <div class="detail">
@@ -1568,7 +1589,7 @@ $('finish').onclick=finishRecording;
   if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;activity()}).observe(shell);
   activity();
  }
- if('requestIdleCallback' in window)requestIdleCallback(start,{timeout:350});else setTimeout(start,60);
+ requestAnimationFrame(start);
 })();
 
 // One articulated robot, shared by the scroll thumb and the recovered camera path.
@@ -1644,16 +1665,16 @@ const companion=(()=>{
   if(y!==undefined){e.preventDefault();scrollTo({top:y,behavior:'instant'})}
  };
  function bump(el,sign){
-  if(el.classList.contains('prism'))return;
-  el.classList.add('prism');
+  // The contact latch in move() fires once per turnaround, even on a long frame.
+  const colored=el.classList.toggle('prism');
   el.animate?.([{transform:'none'},{transform:'translateX('+sign*5+'px) rotate('+sign*5+'deg)',color:'var(--accent)'},{transform:'none'}],{duration:420,easing:'ease-out'});
-  if(el===theme){
+  if(el===theme&&el.animate){
    for(const icon of theme.querySelectorAll('svg'))icon.animate?.([
     {transform:'none'},{transform:'rotate(-28deg) scale(.46)',opacity:.35,offset:.21},
     {transform:'rotate(12deg) scale(1.15)',opacity:1,offset:.65},{transform:'none'}
    ],{duration:610});
    for(let i=0;i<5;i++){
-    const spark=document.createElement('i');spark.className='crumb';spark.style.background='hsl('+i*67+' 95% 67%)';theme.append(spark);
+    const spark=document.createElement('i');spark.className='crumb';if(colored)spark.style.background='hsl('+i*67+' 95% 67%)';theme.append(spark);
     const t=i*.65+.2;
     const fx=spark.animate([{transform:'translate(-6px,3px)'},{transform:'translate('+(-6-24*cos(t))+'px,'+(3-23*sin(t))+'px)',opacity:0}],{duration:380+i*43,easing:'ease-out'});
     fx.onfinish=()=>spark.remove();
@@ -1661,7 +1682,7 @@ const companion=(()=>{
   }
  }
  const about=$('about'),research=$('publications');
- const links=all('.mast .tabs a,.mast .about-model');
+ const links=all('.mast .tabs a');
  let bar=0,walk=0,side=1,bitten=false,exit,previousPose;
  function move(now){
   frame=0;
@@ -1763,8 +1784,9 @@ const companion=(()=>{
 // The cut-in is a staged scenario. Both views use the same event times.
 // Distances use the truck's front and the sedan's rear as reference points.
 const expressway=(()=>{
- const initial=80/3.6,cut=4.5,change=1.5,cross=cut+change/2;
- const accelerate=3.35,brake=4,slow=3.65,exit=172,sign=142,end=10;
+ const initial=80/3.6,cut=4.5,change=1.8,cross=cut+change/2;
+ const accelerate=2.2,enter=initial+1.5,boost=2.3,decel=8.5;
+ const slow=(enter+boost*accelerate-8)/decel,exit=154,sign=124,end=10.4;
  const clamp=x=>Math.max(0,Math.min(1,x));
  const ease=x=>x*x*(3-2*x);
  // Displacement contributed by an acceleration that ends after a given time.
@@ -1773,38 +1795,141 @@ const expressway=(()=>{
   return u*(t-u/2);
  }
  function pose(t,dist){
-  const braking=Math.max(0,t-brake);
-  const speed=initial+.9+3.05*Math.min(accelerate,t)-6.3*Math.min(slow,braking);
-  const rear=-20+(initial+.9)*t+3.05*travel(t,accelerate)-6.3*travel(braking,slow);
-  const progress=clamp((t-cut)/change),bend=clamp((rear-exit)/28);
+  // The sedan brakes as it starts to move right, even while still pulling ahead.
+  const braking=Math.max(0,t-cut);
+  const speed=enter+boost*Math.min(accelerate,t)-decel*Math.min(slow,braking);
+  const rear=-16.5+enter*t+boost*travel(t,accelerate)-decel*travel(braking,slow);
+  const progress=clamp(braking/change),bend=clamp((rear-exit)/28);
   const x=-3.75*(1-ease(progress))+6.2*bend*bend;
   const lateral=3.75*6*progress*(1-progress)/change+speed*12.4*bend/28;
-  return {x,gap:rear-dist,angle:Math.atan2(lateral,speed),speed,lights:braking>0&&braking<slow,
-   truck:62.5+16*t-dist};
+  return {x,gap:rear-dist,angle:Math.atan2(lateral,speed),speed,lights:t>=cut&&braking<slow,
+   truck:52+16*t-dist};
  }
  // The paper's forecast clock starts two seconds before the lane crossing.
  // Compress longitudinal distances to fit the three vehicles in the overview.
  const origin=cross-2;
  function diagram(at){
-  const time=at+origin;
-  return 68+40*time+8*travel(time,accelerate);
+  const t=at+origin;
+  return 64+50*t+10.5*travel(t,accelerate)-17.8*travel(Math.max(0,t-cut),slow);
  }
- return {initial,cut,change,cross,exit,sign,end,origin,pose,diagram};
+ return {initial,accelerate,cut,change,cross,exit,sign,end,origin,pose,diagram};
 })();
+
+// Expose the scene text, example model output and the rule in DualAD Eq. 9.
+// Both cameras illustrate the same 1.35 s constant-speed prediction horizon.
+function crossingDemo(root,c,slider,out,repaint){
+ const $=s=>root.querySelector(s),buttons=[...root.querySelectorAll('.intent button')];
+ const view=$('.view-mode'),baseline=10,cap=$('.limit'),chosen=$('.chosen'),text=$('.situation');
+ let road,actors,started=false,away=false,diagram=false,elapsed=0,limit=5,speed=5;
+ function sync(manual=false){
+  limit=+slider.value;speed=Math.min(baseline,limit);
+  text.textContent=away?'Moving away':'Into our lane';
+  cap.textContent=out.value=limit+' m/s';
+  $('.limit-source').textContent=manual?'Your override':'LLM response';
+  $('.encoded').textContent='Pedestrian 14 m ahead, 2.3 m left, walking '+(away?'away from':'toward')+' our path at 1.7 m/s.';
+  $('.response').textContent='Limit the speed to '+limit+' m/s.';
+  $('.formula').textContent='min(10, '+limit+') = '+speed+' m/s';
+  chosen.textContent=baseline+' → '+speed+' m/s';
+  slider.setAttribute('aria-valuetext',limit+' m/s, selected speed '+speed+' m/s');
+ }
+ buttons.forEach((button,index)=>button.onclick=()=>{
+  away=!!index;elapsed=0;
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  // Example responses for two agents starting at the same relative position.
+  slider.value=away?12:5;
+  sync();repaint();
+ });
+ function plan(on){
+  diagram=on;view.setAttribute('aria-pressed',String(on));
+  root.dataset.angle=on?'plan':'street';
+ }
+ view.onclick=()=>{plan(!diagram);repaint()};
+ function load(){
+  if(started)return;
+  started=true;
+  const image=file=>new Promise((resolve,reject)=>{
+   const pic=new Image();
+   pic.onload=()=>resolve(pic);pic.onerror=reject;pic.src='assets/media/'+file+'.webp';
+  });
+  Promise.all([image('crossing'),image('road-users')]).then(([a,b])=>{
+   road=a;actors=b;repaint();
+  }).catch(()=>{plan(true);view.hidden=true;$('.view-reset').hidden=true;repaint()});
+ }
+ const D=720/27,angle=14*Math.PI/180,ca=Math.cos(angle),sa=Math.sin(angle);
+ const k=Math.sin(32*Math.PI/180),zScale=Math.cos(32*Math.PI/180);
+ const P=(x,y,z=0)=>[360+(x*ca+y*sa)*D,152-((z-1)*zScale+(-x*sa+y*ca)*k)*D];
+ function oval(x,y,w,h,tint){
+  c.save();c.translate(x,y);c.rotate(Math.atan2(sa*k,ca));c.scale(w,h);
+  const g=c.createRadialGradient(0,0,.1,0,0,1);
+  g.addColorStop(0,tint);g.addColorStop(.64,tint.slice(0,7)+'5c');g.addColorStop(1,tint.slice(0,7)+'00');
+  c.fillStyle=g;c.fillRect(-1,-1,2,2);c.restore();
+ }
+ function segment(start,end,color,width=2,dash=[]){
+  c.beginPath();c.setLineDash(dash);c.moveTo(...start);c.lineTo(...end);
+  c.lineWidth=width;c.strokeStyle=color;c.stroke();c.setLineDash([]);
+ }
+ function prediction(){
+  const t=Math.max(0,Math.min(1.35,(elapsed-.34)*.53));
+  return {t,speed,remaining:14-speed*t,y:.5+(away?1:-1)*t*1.7};
+ }
+ function draw(){
+  if(diagram||!road)return false;
+  const {t,remaining,y}=prediction(),x=7.21-remaining-2.31;
+  const [u,v]=P(x,-1.8),[a,b]=P(7.21,y);
+  c.drawImage(road,0,0,720,304);
+  // Predicted end positions use the same starting point and horizon.
+  const baselineEnd=-6.79+baseline*1.35,selectedEnd=-6.79+speed*1.35;
+  segment(P(-6.79,-1.8),P(baselineEnd,-1.8),'#f5fbffab',2,[7,6]);
+  segment(P(-6.79,-1.8),P(selectedEnd,-1.8),'#42efcb44',13);
+  segment(P(-6.79,-1.8),P(selectedEnd,-1.8),'#78fae1',2.2);
+  segment(P(selectedEnd,-2.36),P(selectedEnd,-1.24),'#8affdd',3);
+  // The atlas and background share an orthographic camera, in metres.
+  oval(u,v,D*2.88,D*.78,'#04101ef0');
+  for(const d of [-1.45,1.45])oval(...P(x+d,-2.682),12,3,'#050a12db');
+  oval(u+4,v-1,D*2.4,D*.59,'#00030ae2');
+  for(const s of [-1,1]){
+   oval(...P(x+3.46,-1.8+.71*s),D*1.55,D*.4,'#cff2ff8f');
+   oval(...P(x-2.48,-1.8+.73*s),D*.53,D*.27,speed<baseline?'#fc3310af':'#e32c1155');
+  }
+  c.drawImage(actors,0,0,384,224,u-3*D,v-2.36*D,6*D,3.5*D);
+  oval(...P(x+2.23,-2.44,.68),9,4,'#b0efffbd');
+  if(speed<baseline)oval(...P(x-2.25,-2.46,.76),10,5,'#ff440dd9');
+  const pose=Math.floor(t*1.7/1.44*12)%12+(away?12:0);
+  oval(a,b+1,12,5,'#000516ca');
+  c.drawImage(actors,128*(pose%6),224+136*Math.floor(pose/6),128,136,a-D,b-1.735*D,2*D,2.125*D);
+  // A tracked agent, with direction visible even when motion is paused.
+  const amber='#ffce79',dir=away?1:-1;
+  for(const i of [-1,1])for(const j of [0,1]){
+   const xx=a+i*16,yy=b-49+55*j;
+   segment([xx,yy],[xx-i*8,yy],amber);segment([xx,yy],[xx,yy+8*(1-2*j)],amber);
+  }
+  const tip=P(8.43,y+dir*1.04,.1);
+  segment(P(8.43,y-dir*.8,.1),tip,amber,2.5);
+  for(const i of [-1,1])segment(tip,P(8.43+i*.205,y+dir*.54,.1),amber,2.5);
+  return true;
+ }
+ sync();
+ return {draw,load,sync,plan,prediction,tick(dt){
+  const before=prediction().t;
+  elapsed=(elapsed+dt)%4.65;
+  return diagram||before!==prediction().t;
+ }};
+}
 
 // Each exhibit owns its clock. A paused or offscreen exhibit schedules no frames.
 (()=>{
  const {sin,cos,PI,max,min,abs}=Math,clamp=(x,a,b)=>min(b,max(a,x));
- const mint='#67f4dc',sky='#88c7ff',gold='#ffc078',white='#eaf5ff',lilac='#ceadff';
+ const mint='#67f4dc',sky='#88c7ff',gold='#ffc078',white='#eaf5ff';
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  for(const root of document.querySelectorAll('[data-lab]')){
   const get=s=>root.querySelector(s),kind=root.dataset.lab,canvas=get('canvas'),c=canvas.getContext('2d');
   if(!c)continue;
-  canvas.width=1080;canvas.height=594;c.scale(1.5,1.5);
-  const slider=get('input'),out=get('output'),play=get('.lab-play'),video=get('video');
+  canvas.width=1080;canvas.height=kind==='dual'?456:594;c.scale(1.5,1.5);
+  const slider=get('input'),out=get('output'),play=get('.lab-play'),video=get('video[data-clip]'),capture=get('.capture');
+  const filming=()=>root.dataset.view==='film';
   const name=root.closest('.pub').querySelector('h3').textContent;
   let active=false,paused=reduced.matches||!!navigator.connection?.saveData,clock=0,phase=0,raf=0,prev=0;
-  const homeYaw=video ? -.39:kind==='dual'?.34:-.155,homePitch=video ? .43:kind==='dual'?.67:.34;
+  const homeYaw=video ? -.39:kind==='dual'?-.24:-.155,homePitch=video ? .43:kind==='dual'?.67:.34;
   let cloud,centers,layer,pixels,dirty=true,auto=true,yaw=homeYaw,pitch=homePitch,drag,loading=false;
   function line(a,b,color,width=2){
    c.beginPath();c.moveTo(...a);c.lineTo(...b);c.strokeStyle=color;c.lineWidth=width;c.stroke();
@@ -1914,7 +2039,10 @@ const expressway=(()=>{
    }catch{loading=false;paused=true;sync();get('.scene-label').textContent='Retry with Play'}
    finally{loading=false}
   }
+  const crossing=kind==='dual'?crossingDemo(root,c,slider,out,paint):null;
   function orbit(dx,dy){
+   if(!dx&&!dy)return;
+   crossing?.plan(true);
    yaw=video?yaw+dx:clamp(yaw+dx,-.62,.62);pitch=clamp(pitch+dy,video?-.35:kind==='esp'?.17:.38,video?1.45:1.04);auto=false;dirty=true;paint();
   }
   {
@@ -1931,7 +2059,7 @@ const expressway=(()=>{
     const d={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.09],ArrowDown:[0,-.09]}[e.key];
     if(d){e.preventDefault();orbit(...d)}
    };
-   get('.view-reset').onclick=()=>{yaw=homeYaw;pitch=homePitch;auto=dirty=true;paint()};
+   get('.view-reset').onclick=()=>{yaw=homeYaw;pitch=homePitch;auto=dirty=true;crossing?.plan(false);paint()};
   }
   // Perspective camera in road coordinates. X follows traffic, Y crosses lanes, Z is height.
   function drive(){
@@ -1966,7 +2094,7 @@ const expressway=(()=>{
      poly(ids.map(l=>pts[l]),color,'#07101f36');
     }
    }
-   function vehicle(x,y,color,truck=false,angle=0){
+   function vehicle(x,y,color,truck=false,angle=0,braking=false){
     const u=cos(angle),v=sin(angle),l=truck?115:80;
     const loc=(a,b,z)=>[x+a*u-b*v,y+a*v+b*u,z];
     const part=(a,b,z,w,h,d,top,side,end,taper=0)=>block(...loc(a,b,z),w,h,d,top,side,end,angle,taper);
@@ -2040,6 +2168,13 @@ const expressway=(()=>{
       face(Array.from({length:14},(_,i)=>[axle+radius*cos(i*PI/7),side*20,8+radius*sin(i*PI/7)]),col);
      }
     }
+    if(braking){
+     for(const i of [-1,1]){
+      const lamp=P(...loc(-38,i*13,15));
+      glow(...lamp,21,'#ff3719e0');disk(...lamp,2.7,'#ff6445');
+     }
+     segment(loc(-30,6,19),loc(-30,-6,19),'#ff3e1a',2.2);
+    }
     const sign=front?1:-1;
     for(const i of [-1,1]){
      const lamp=loc(sign*l/2,i*11,14);
@@ -2047,7 +2182,7 @@ const expressway=(()=>{
      segment(loc(sign*l/2,i*7,14),loc(sign*l/2,i*14,14),front?'#ddffff':'#ff685c',2.6);
     }
    }
-   const cap=+slider.value,speed=min(10,cap),time=clock%expressway.end,t=time-expressway.origin;
+   const cap=+slider.value,speed=crossing?.prediction().speed,time=clock%expressway.end,t=time-expressway.origin;
    const ramp=x=>max(0,x-466)**2*.0031;
    const cameraX=355-D*sa*cp;
    c.save();c.beginPath();c.rect(0,0,720,304);c.clip();c.lineJoin='round';
@@ -2163,7 +2298,8 @@ const expressway=(()=>{
    }
    const fleet=[],egoX=182+time*19;
    if(dual){
-    const x=82+clock*50,travel=240*speed/10,y=188+66*sin(phase*1.1);
+    const pose=crossing.prediction(),x=523-pose.remaining*29.5,y=235-(pose.y+1.8)*23;
+    const travel=(1.35-pose.t)*speed*29.5;
     for(let i=108;i<275;i+=18)ground(527,i,71,10,'#b3c9df8c');
     const beam=c.createLinearGradient(...P(x,235),...P(x+285,235));
     beam.addColorStop(0,'#3fffe996');beam.addColorStop(1,'#24d9ff00');
@@ -2175,12 +2311,12 @@ const expressway=(()=>{
      for(let i=0;i<=40;i++)c.lineTo(...P(x+f*128*cos(i*PI/20),235+f*93*sin(i*PI/20),2));
      c.strokeStyle='rgba(92,255,234,'+(.78*(1-f))+')';c.lineWidth=2;c.stroke();
     }
-    for(let i=0;i<240;i+=16)ground(x+i,234,8,3,sky);
-    ground(x,214,travel,42,'#67f4dc35');
-    segment([x,235,2],[x+travel,235,2],mint,3);
-    for(let i=1;i<=4;i++)disk(...P(x+travel*i/4,235,2),4,mint);
-    fleet.push([430,144,sky],[x,235,mint]);
-    const step=sin(phase*7)*4;
+    for(let i=0;i<(1.35-pose.t)*295;i+=16)ground(x+40+i,234,8,3,sky);
+    ground(x+40,214,travel,42,'#67f4dc35');
+    segment([x+40,235,2],[x+40+travel,235,2],mint,3);
+    for(let i=1;i<=4;i++)disk(...P(x+40+travel*i/4,235,2),4,mint);
+    fleet.push([272,122,sky,false,PI],[x,235,mint]);
+    const step=sin(pose.t*7)*4;
     for(const i of [-1,1]){
      segment([563+i*4,y,17],[563+i*4,y+step*i,1],white,4);
      segment([563+i*6,y,30],[563+i*8,y-step*i,19],gold,4);
@@ -2224,7 +2360,7 @@ const expressway=(()=>{
      for(const end of [a,b])segment([end,123,4],[end,137,4],gold,2);
     }
     fleet.push([truckX,145,'#ff792e','slow'],[egoX,235,'#009bff','ego'],
-     [x(t),lane(t,2),white,false,Math.atan2(lane(t+.02,2)-lane(t-.02,2),x(t+.02)-x(t-.02))]);
+     [x(t),lane(t,2),white,false,Math.atan2(lane(t+.02,2)-lane(t-.02,2),x(t+.02)-x(t-.02)),expressway.pose(time,0).lights]);
    }
    fleet.sort((a,b)=>perspective(a[0],a[1])[2]-perspective(b[0],b[1])[2]).forEach(v=>vehicle(...v));
    const shade=c.createLinearGradient(0,0,0,304);
@@ -2239,20 +2375,9 @@ const expressway=(()=>{
     label('EGO',x,y+6,'#c7ffff',18,'center');
    }
    c.restore();
-   if(dual){
-    label('Pedestrian at crossing',655,39,gold,18,'right');
-    for(const [i,title,value,color] of [[0,'Planner',10,sky],[1,'LLM cap',cap,lilac],[2,'Selected',speed,mint]]){
-     const left=34+i*232;
-     label(title,left,334,color,17);
-     label(value+' m/s',left,370,white,26);
-     rect(left,380,145,4,'#7899c64d',2);
-     rect(left,380,145*value/15,4,color,2);
-     if(i<2)label(i?'→':'min',left+163,357,'#89a4c4',21);
-    }
-    out.value=cap+' m/s';slider.setAttribute('aria-valuetext',cap+' m/s, selected speed '+speed+' m/s');
-   }else{
+   if(!dual){
     const error=min(2,abs(cap-2)).toFixed(1);
-    label(time<3.35?'Accelerating':time<expressway.cut?'Overtaking':time<6?'Cutting in':'Taking the exit',655,39,white,18,'right');
+    label(time<expressway.accelerate?'Accelerating':time<expressway.cut?'Overtaking':time<expressway.cut+expressway.change?'Braking into the gap':'Taking the exit',655,39,white,18,'right');
     label(t<2?'Observed  …':'Observed  2.0 s',27,333,mint,19);label('Forecast  '+cap.toFixed(1)+' s',27,366,gold,19);
     for(const [v,col,y] of [[t<2?max(0,t):2,mint,327],[cap,gold,360]]){
      line([203,y],[442,y],'#577294',2);
@@ -2264,20 +2389,17 @@ const expressway=(()=>{
    }
   }
   function paint(){
+   if(filming())return;
    c.clearRect(0,0,720,396);c.save();
-   if(video)replay();else drive();
+   if(video)replay();else if(!crossing?.draw())drive();
    c.restore();
   }
   function loop(now){
    if(now-prev>=48){
     const dt=min(.12,(now-prev)/1000);prev=now;phase+=dt;
     if(video&&auto&&!drag&&!reduced.matches){yaw-=dt*.115;dirty=true}
-    if(kind==='dual'){
-     // Roll out the selected speed for one approach, then restart.
-     clock+=dt*min(+slider.value,10)/10;
-     if(clock>3.9)clock=0;
-    }else clock+=dt;
-    paint();
+    if(!crossing)clock+=dt;
+    if(!crossing||crossing.tick(dt))paint();
    }
    raf=requestAnimationFrame(loop);
   }
@@ -2286,6 +2408,16 @@ const expressway=(()=>{
    const run=active&&!$('cab').open&&!document.hidden&&!paused&&(!theater.open||theater.contains(root));
    play.textContent=paused?'▶':'Ⅱ';
    play.setAttribute('aria-label',(paused?'Play ':'Pause ')+name);
+   if(capture){
+    if(filming()&&active&&!capture.poster)capture.poster=capture.dataset.still;
+    if(filming()&&run){
+     if(!capture.src)capture.src=capture.dataset.film;
+     if(capture.paused)capture.play().catch(e=>{
+      if(e.name==='NotAllowedError'&&filming()&&capture.paused){paused=true;sync()}
+     });
+    }else if(!capture.paused)capture.pause();
+    if(filming())return;
+   }
    if(video&&centers){
     if(run)video.play().catch(()=>{if(!document.hidden&&active&&!paused&&video.paused){paused=true;sync()}});
     else video.pause();
@@ -2294,6 +2426,14 @@ const expressway=(()=>{
    if(run&&(!video||centers)){prev=performance.now();raf=requestAnimationFrame(loop)}
   }
   slider.oninput=()=>{
+   crossing?.sync(true);
+   if(filming()){
+    paused=true;sync();
+    if(!capture.src){capture.src=capture.dataset.film;capture.load()}
+    capture.currentTime=+slider.value;
+    out.value=(+slider.value).toFixed(1)+' s';
+    return;
+   }
    if(video){
     if(!centers)return;
     paused=true;video.currentTime=+slider.value;sync();
@@ -2301,7 +2441,7 @@ const expressway=(()=>{
   };
   play.onclick=()=>{paused=!paused;if(video&&!centers)load();sync()};
   const theater=$('theater'),expand=get('.expand');
-  expand.onclick=()=>{
+  if(expand)expand.onclick=()=>{
    const spacer=document.createElement('div');
    spacer.style.height=root.offsetHeight+'px';root.before(spacer);
    theater.append(root);showDialog('theater');sync();
@@ -2311,16 +2451,49 @@ const expressway=(()=>{
   };
   const cab=$('cab');
   if(kind==='esp'){
-   let request=0;
+   let request=0,forecast=3.2;
+   const mode=get('.view-mode'),camera=get('.camera');
+   function progress(){
+    if(!filming())return;
+    if(capture.readyState>=1)camera.textContent=capture.currentTime<2.5?'Left camera':'Front camera';
+    slider.value=capture.currentTime;
+    out.value=capture.currentTime.toFixed(1)+' s';
+   }
+   capture.ontimeupdate=capture.onloadeddata=capture.onseeked=progress;
+   function view(film){
+    if(film)forecast=+slider.value;
+    root.dataset.view=film?'film':'plot';
+    get('.track-label').textContent=film?'Replay':'Forecast';
+    mode.textContent=film?'Forecast':'Footage';
+    slider.min=film?0:.5;slider.max=film?10.9:4.5;slider.step=film?.05:.1;
+    slider.removeAttribute('aria-valuetext');
+    slider.setAttribute('aria-label',film?'ESP footage time in seconds':'Predicted lane crossing in seconds');
+    if(film)progress();else slider.value=forecast;
+    sync();
+   }
+   mode.onclick=()=>view(!filming());
+   capture.onerror=()=>{
+    if(filming())view(false);
+    mode.hidden=true;
+   };
    async function open(){
     if(cab.open)return;
     const run=++request,origin=canvas.getBoundingClientRect();
+    const preview=document.createElement('canvas');
+    preview.width=768;preview.height=432;
+    const snapshot=preview.getContext('2d');
+    if(filming()&&capture.readyState>=2)snapshot.drawImage(capture,0,0,768,432);
+    else if(filming()&&capture.poster){
+     const still=new Image();
+     still.onload=()=>snapshot.drawImage(still,0,0,768,432);
+     still.src=capture.poster;
+    }else snapshot.drawImage(canvas,0,0,canvas.width,456,0,0,768,432);
     const screen=cab.querySelector('.windshield canvas'),buttons=cab.querySelectorAll('button:not(.close)');
     const loading=cab.querySelector('.cab-loading');
     loading.hidden=false;loading.textContent='Entering the cab…';
     cab.dataset.state='loading';delete cab.dataset.renderer;delete cab.dataset.speed;
     for(const b of buttons)b.disabled=true;
-    screen.width=canvas.width;screen.height=456;screen.getContext('2d').drawImage(canvas,0,0);
+    screen.width=preview.width;screen.height=preview.height;screen.getContext('2d').drawImage(preview,0,0);
     showDialog('cab');
     const bounds=cab.getBoundingClientRect(),motion=reduced.matches;
     if(!motion)cab.animate([{transform:'translate('+(origin.x+origin.width/2-innerWidth/2)+'px,'+(origin.y+origin.height/2-innerHeight/2)+'px) scale('+origin.width/bounds.width+')',opacity:.72},{transform:'none',opacity:1}],{duration:570,easing:'cubic-bezier(.2,.8,.2,1)'});
@@ -2329,27 +2502,27 @@ const expressway=(()=>{
      image.onload=()=>resolve(image);image.onerror=()=>resolve(null);
      image.src='assets/media/'+path;
     });
-    const assets={dash:load('dash.webp'),mirror:load('mirror.webp'),sky:load('sky.jpg'),woodland:load('woodland.jpg')};
+    const assets={traffic:load('traffic.webp'),dash:load('dash.webp'),mirror:load('mirror.webp'),sky:load('sky.jpg'),woodland:load('woodland.jpg')};
     try{
-     // Start all five requests together. Give textures a short head start
+     // Start the module and all textures together. Give textures a short head start
      // without letting a missing image block the procedural fallback.
      let deadline;
      const grace=new Promise(resolve=>{deadline=setTimeout(resolve,1300)});
      const layers=Promise.all(Object.values(assets)).then(()=>clearTimeout(deadline));
      const [{driveTruck}]=await Promise.all([
-      import('./assets/driver.js?v=babfe525425b'),Promise.race([layers,grace])
+      import('./assets/driver.js?v=577c257db454'),Promise.race([layers,grace])
      ]);
      if(run!==request||!cab.open)return;
      loading.hidden=true;
      for(const b of buttons)b.disabled=false;
-     driveTruck(cab,canvas,motion,expressway,assets);
+     driveTruck(cab,preview,motion,expressway,assets);
     }catch(error){
      if(run!==request||!cab.open)return;
      loading.hidden=false;loading.textContent='Driver view could not load. Check your connection and reload the page.';
      console.warn(error);
     }
    }
-   expand.onclick=get('.drive').onclick=open;
+   get('.drive').onclick=open;
    let start;
    canvas.addEventListener('pointerdown',e=>{if(e.isPrimary&&e.button===0)start=[e.clientX,e.clientY]});
    canvas.addEventListener('pointermove',e=>{if(start&&Math.hypot(e.clientX-start[0],e.clientY-start[1])>5)start=null});
@@ -2359,6 +2532,7 @@ const expressway=(()=>{
   cab.addEventListener('toggle',sync);
   function visible(on){
    active=on;
+   if(active)crossing?.load();
    if(active&&video&&!centers&&!navigator.connection?.saveData)load();
    if(active&&video&&!centers&&navigator.connection?.saveData)get('.scene-label').textContent='Play to load';
    sync();
@@ -2372,12 +2546,12 @@ const expressway=(()=>{
 })();
 
 (()=>{
- // The chronological route visits Shanghai twice. The picker remains newest first.
- const rows=all('.journey li button'),list=select('.timeline'),reel=select('.reel'),trip=select('.trip');
+ // The map follows its own clock. The list below moves only on user input.
+ const trip=select('.trip');
  const map=select('.map canvas'),c=map.getContext('2d'),{points,areas}={"points":[[840,344.4],[126.1,236.8],[845,477.8],[885.3,400.6],[161.2,273.3],[833.2,339],[148.1,265.9]],"areas":["M845,342 843,343 844,345 843,347 842,349 840,349 838,348 837,346 838,344 837,342 837,340 839,340 838,338 838,336 839,334 841,335 840,337 841,339 843,340 845,341Z","M135,240 132,246 129,251 124,246 121,245 118,240 116,235 114,234 114,231 119,230 123,232 129,232 132,237 135,240Z","M852,480 850,481 848,480 847,478 849,477 847,477 847,479 845,479 847,480 848,482 848,484 846,484 845,482 846,484 846,486 845,488 843,487 843,489 841,489 840,487 841,489 839,490 837,489 838,491 836,491 836,493 834,492 834,494 832,494 830,495 829,497 827,496 828,498 826,498 826,500 828,500 828,502 830,502 829,504 827,505 825,504 824,502 823,500 823,498 824,496 822,495 823,493 825,492 826,490 828,489 828,487 829,485 831,484 832,482 831,480 831,478 832,476 833,474 833,472 834,470 833,468 834,466 833,464 835,463 837,463 839,464 839,462 839,460 841,459 843,460 845,460 847,459 849,459 851,459 850,461 849,463 849,465 851,465 853,464 854,462 856,462 858,462 860,462 859,460 861,459 863,460 865,461 867,461 868,463 869,465 870,467 869,469 867,470 869,470 868,472 868,474 866,474 864,475 862,476 860,475 862,476 860,477 858,477 857,479 856,477 855,479 855,481 853,480Z","M884,399 886,399 888,401 888,403 886,403 885,405 883,404 881,403 882,401 883,399ZM887,397 885,398 883,397 885,396 887,397Z","M189,223 189,228 187,230 188,234 189,240 187,243 188,250 186,250 184,249 182,250 178,251 175,253 170,254 170,257 170,261 173,264 175,269 172,273 170,273 169,280 167,279 164,278 159,278 154,277 152,279 150,276 148,276 142,271 140,273 135,272 137,265 142,260 134,256 131,253 133,249 132,246 135,240 136,230 140,231 142,227 146,219 146,215 147,213 152,214 153,217 158,213 158,209 159,203 163,205 167,205 166,209 172,212 171,216 177,215 181,213 187,219 189,223Z","M839,334 839,336 837,337 835,337 836,339 837,341 835,341 835,343 833,343 831,343 829,343 827,342 827,340 829,338 829,336 827,335 829,334 830,332 832,332 831,330 833,329 834,331 836,331 838,331 837,333 839,334Z"]};
- points.reverse();areas.push(areas[4]);areas.reverse();
- const route=[6,5,3,4,3,2,1,0],regions=areas.map(path=>new Path2D(path));
- const clamp=x=>Math.min(1,Math.max(0,x)),bounded=i=>Math.max(0,Math.min(rows.length-1,i));
+ areas.push(areas[4]); // Both German stops use the same country outline.
+ const route=[0,1,3,2,3,4,5,6],regions=areas.map(path=>new Path2D(path));
+ const clamp=x=>Math.min(1,Math.max(0,x));
  const mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
  const arc=(a,b,rise)=>{
   const length=Math.hypot(a[0]-b[0],a[1]-b[1]);
@@ -2387,8 +2561,8 @@ const expressway=(()=>{
   return t=>mix(mix(a,m,t),mix(m,b,t),t);
  };
  const path=route.map((id,i)=>arc(points[id],points[route[(i+1)%route.length]],[248,114,0,0,246,350,112,200][i]));
- let active=0,step=route.length-1,point=points[0],flight=null,elapsed=0;
- let playing=!reduced.matches,visible=false,last=0,frame,timer,rowHeight,centering=false;
+ let step=0,point=points[route[0]],flight=null,elapsed=0;
+ let playing=!reduced.matches,visible=false,last=0,frame,timer;
  function line(curve,t0,t1,ink,width){
   c.beginPath();for(let j=0;j<=32;j++)c.lineTo(...curve(t0+(t1-t0)*j/32));
   c.strokeStyle=ink;c.lineWidth=width;c.stroke();
@@ -2404,7 +2578,7 @@ const expressway=(()=>{
   if(!flight){
    const alpha=reduced.matches?1:clamp((1780-elapsed)/750);
    if(alpha>0){
-    const scale=[1,1.9,1,2.4,1,1.2,2][active],[x,y]=points[active];
+    const active=route[step],scale=[2,1.2,1,2.4,1,1.9,1][active],[x,y]=points[active];
     c.save();c.translate(x,y);c.scale(scale,scale);c.translate(-x,-y);
     c.globalAlpha=alpha;c.fillStyle='#49edc4cd';c.strokeStyle='#adfff1';
     c.lineWidth=1.6/scale;c.fill(regions[active]);c.stroke(regions[active]);c.restore();
@@ -2423,36 +2597,8 @@ const expressway=(()=>{
   for(const p of points)dot(p,3.8,'#e1f4ff');
   dot(point,8,'#09233d');dot(point,6.6,'#f2ffff');dot(point,4.2,'#15c1ab');
  }
- // Native inertial scrolling and snap points keep touch and trackpad input local.
- function curveRows(){
-  const center=list.scrollTop/rowHeight;
-  rows.forEach((b,i)=>{
-   const v=Math.max(-2,Math.min(i-center,2)),d=Math.abs(v),css=b.parentElement.style;
-   css.setProperty('--turn',(reduced.matches?0:-v*21)+'deg');
-   css.setProperty('--size',reduced.matches?1:1-.055*d);
-   css.setProperty('--fade',1-clamp(d)*.24);
-  });
-  return bounded(Math.round(center));
- }
- function center(instant){
-  const top=rowHeight*active;
-  centering=Math.abs(list.scrollTop-top)>1;
-  list.scrollTo({top,behavior:instant||reduced.matches?'instant':'smooth'});
-  curveRows();
- }
- function selectRow(i,move){
-  active=i;
-  rows.forEach((b,k)=>{
-   b.setAttribute('aria-pressed',String(i===k));b.tabIndex=i===k?0:-1;
-  });
-  if(move)center(false);
- }
- function measure(){
-  rowHeight=rows[0].parentElement.offsetHeight;
-  center(true);
- }
  function arrive(){
-  flight=null;point=points[active];elapsed=0;render();
+  flight=null;point=points[route[step]];elapsed=0;render();
  }
  function animate(now){
   if(now-last<30){frame=requestAnimationFrame(animate);return}
@@ -2460,15 +2606,15 @@ const expressway=(()=>{
   if(flight){
    if(elapsed>=flight.ms)arrive();
    else render();
-  }else if(playing&&elapsed>=1900){
+  }else if(elapsed>=1900){
    const i=(step+1)%route.length;
    flight={curve:path[step],ms:Math.abs(point[0]-points[route[i]][0])>245?1850:1100};
-   elapsed=0;step=i;selectRow(route[step],true);
+   elapsed=0;step=i;
   }else render();
   schedule();
  }
  function schedule(){
-  if(!visible||document.hidden||reduced.matches||(!flight&&!playing&&elapsed>=1780))return;
+  if(!visible||document.hidden||reduced.matches||!playing)return;
   // No animation loop during the dwell at a stop.
   if(!flight&&elapsed<1030){
    timer=setTimeout(()=>{elapsed=1030;last=performance.now();frame=requestAnimationFrame(animate)},1030-elapsed);
@@ -2480,38 +2626,67 @@ const expressway=(()=>{
   trip.setAttribute('aria-label',playing?'Pause journey':'Play journey');
   last=performance.now();schedule();
  }
- function stop(){
-  if(playing){playing=false;sync()}
+ trip.onclick=()=>{playing=!playing;sync()};
+ render();sync();
+ if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(map);
+ else{visible=true;sync()}
+ document.addEventListener('visibilitychange',sync);
+ reduced.addEventListener('change',()=>{playing=!reduced.matches;arrive();sync()});
+})();
+(()=>{
+ // Keep three entire roles in view at both ends, including the first load.
+ const rows=all('.journey li button'),list=select('.timeline'),reel=select('.reel');
+ const bounded=i=>Math.max(0,Math.min(rows.length-1,i));
+ let active=1,rowHeight,centering=false;
+ const offset=()=>rowHeight*Math.max(0,Math.min(rows.length-3,active-1));
+ // Native inertial scrolling and snap points keep touch and trackpad input local.
+ function curveRows(){
+  const center=1+list.scrollTop/rowHeight;
+  rows.forEach((b,i)=>{
+   const v=i===active&&Math.abs(center-i)>=1?0:Math.max(-2,Math.min(i-center,2)),d=Math.abs(v),css=b.parentElement.style;
+   css.setProperty('--turn',(reduced.matches?0:-v*13)+'deg');
+   css.setProperty('--size',reduced.matches?1:1-.025*d);
+   css.setProperty('--fade',1-Math.min(1,d)*.1);
+  });
+  return bounded(Math.round(center));
  }
- function jump(i,move){
-  stop();
-  if(i!==active||move){
-   step=route.indexOf(i);selectRow(i,move);elapsed=0;
-   if(reduced.matches||point===points[i])arrive();
-   else flight={curve:arc(point,points[i]),ms:510};
-   sync();
-  }
+ function center(instant){
+  const top=offset();
+  centering=Math.abs(list.scrollTop-top)>1;
+  list.scrollTo({top,behavior:instant||reduced.matches?'instant':'smooth'});
+  curveRows();
  }
- reel.classList.add('ready');selectRow(0,false);measure();render();sync();
+ function selectRow(i,move){
+  active=i;
+  reel.style.setProperty('--slot',i===0?0:i===rows.length-1?2:1);
+  rows.forEach((b,k)=>{
+   b.setAttribute('aria-pressed',String(i===k));b.tabIndex=i===k?0:-1;
+  });
+  if(move)center(false);
+ }
+ function measure(){
+  rowHeight=rows[0].parentElement.offsetHeight;
+  center(true);
+ }
+ reel.classList.add('ready');selectRow(1,false);measure();
  if('ResizeObserver' in window)new ResizeObserver(measure).observe(list);
  else addEventListener('resize',measure);
  list.addEventListener('scroll',()=>{
   const i=curveRows();
   if(centering){
-   if(Math.abs(list.scrollTop-active*rowHeight)<=1)centering=false;
-  }else if(i!==active)jump(i,false);
+   if(Math.abs(list.scrollTop-offset())<=1)centering=false;
+  }else if(i!==active)selectRow(i,false);
  },{passive:true});
  list.addEventListener('wheel',e=>{
   if(e.ctrlKey||!e.deltaY)return;
-  centering=false;stop();
+  centering=false;
  },{passive:true});
- list.addEventListener('focusin',stop);
  let drag=null;
  // A pointer press on a moving row should never scroll the surrounding document.
  list.addEventListener('mousedown',e=>{if(e.button===0)e.preventDefault()});
  list.addEventListener('pointerdown',e=>{
   if(!e.isPrimary||e.button!==0)return;
-  centering=false;stop();
+  centering=false;
   if(e.pointerType==='mouse')drag={y:e.clientY,top:list.scrollTop,id:e.pointerId};
  });
  list.addEventListener('pointermove',e=>{
@@ -2525,26 +2700,20 @@ const expressway=(()=>{
  function release(e){
   if(!drag||drag.id!==e.pointerId)return;
   if(drag.moved){
-   const i=curveRows();list.classList.remove('dragging');jump(i,true);
+   const i=curveRows();list.classList.remove('dragging');selectRow(i,true);
   }
   drag=null;
  }
  for(const name of ['pointerup','pointercancel','lostpointercapture'])list.addEventListener(name,release);
- rows.forEach((b,i)=>b.onclick=()=>{jump(i,true);b.focus({preventScroll:true})});
+ rows.forEach((b,i)=>b.onclick=()=>{selectRow(i,true);b.focus({preventScroll:true})});
  list.onkeydown=e=>{
   const i={ArrowDown:active+1,ArrowUp:active-1,PageDown:active+2,PageUp:active-2,Home:0,End:rows.length-1}[e.key];
   if(i==null||e.metaKey||e.altKey||e.ctrlKey)return;
-  e.preventDefault();jump(bounded(i),true);rows[active].focus({preventScroll:true});
+  e.preventDefault();selectRow(bounded(i),true);rows[active].focus({preventScroll:true});
  };
- trip.onclick=()=>{
-  playing=!playing;
-  if(!playing&&flight){jump(curveRows(),true)}
-  sync();
- };
- if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(map);
- else{visible=true;sync()}
- document.addEventListener('visibilitychange',sync);
- reduced.addEventListener('change',()=>{playing=!reduced.matches;center(true);arrive();sync()});
+ reduced.addEventListener('change',measure);
+})();
+(()=>{
  const berlin=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit'});
  function tick(){$('berlin').textContent=berlin.format(new Date())}
  tick();setInterval(tick,30000);
