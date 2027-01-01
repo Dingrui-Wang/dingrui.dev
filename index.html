@@ -15,13 +15,13 @@
 <meta property="og:description" content="Explore Dingrui’s research on world models, autonomous driving and robot learning through a conversation with DR-42.">
 <meta property="og:url" content="https://dingrui.dev/">
 <meta property="og:image" content="https://dingrui.dev/assets/media/overview.jpg">
-<link rel="preload" href="style.css?v=28968ba92e9c" as="style">
+<link rel="preload" href="style.css?v=fd0f45f0d476" as="style">
 <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 if((!location.hash||location.hash==="#home")&& !matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.dataset.welcome='start';
 try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme');if(theme==="light"||theme==="dark")document.documentElement.dataset.theme=theme}catch{}
 </script>
-<link rel="stylesheet" href="style.css?v=28968ba92e9c">
+<link rel="stylesheet" href="style.css?v=fd0f45f0d476">
 <noscript><style>.composer,.intro,.actions button,.scroll-cue,.ask-small,footer button,.experiment,.loader,.atlas,.coffee{display:none!important}.sky{display:none}.bio{display:block}.mast{position:static;opacity:1;visibility:visible;transform:none;pointer-events:auto}.mast .tabs{display:flex;flex-wrap:wrap}.mast{flex-wrap:wrap}</style></noscript>
 </head>
 <body>
@@ -60,7 +60,7 @@ try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.
 <a href="#about" class="skip">Skip to profile</a>
 <header class="mast" id="mast">
   <a class="brand" href="#home">Dingrui Wang</a>
-  <nav class="tabs" aria-label="Main"><a href="#about">About</a><a href="#publications">Research</a><a href="#videos">Personal projects</a><a href="#experience">Experience</a></nav>
+  <nav class="tabs" aria-label="Main"><a href="#about"><span>About</span></a><a href="#publications"><span>Research</span></a><a href="#videos"><span>For fun</span></a><a href="#experience"><span>Experience</span></a></nav>
   <div class="actions">
    <button type="button" class="round about-model" data-panel="panel" title="Inside DR-42" aria-label="Inside DR-42"><svg class="icon wave" aria-hidden="true"><use href="#i-wave"/></svg></button>
    <button id="theme" class="round" type="button" aria-label="Switch to light mode" title="Switch theme"><svg class="icon sun" aria-hidden="true"><use href="#i-sun"/></svg> <svg class="icon moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
@@ -185,10 +185,14 @@ try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.
        <div class="body">
         <p class="venue">ECCV 2026</p>
         <h3>Target-Bench</h3>
+        <a class="award" href="https://eccv26woop.github.io/">
+         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v5a6 6 0 0 1-12 0ZM6 5H2q0 7 6 7m10-7h4q0 7-6 7M12 14v5m-4 2h8m-6-2h4"/></svg>
+         <span>Also won <strong>Best Paper</strong> at the<br>World Models in the Loop Workshop</span>
+        </a>
         <p class="research-question">Can a video model reach the person by the sofa?</p>
         <p class="research-copy">Give a world model one frame and a goal. It imagines the walk. We recover camera poses from the video and compare the resulting path with the robot’s recorded route.</p>
         <p class="plinks"><a href="https://arxiv.org/abs/2511.17792">arXiv</a><a href="https://github.com/TUM-AVS/target-bench">Code</a><a href="https://target-bench.github.io/">Leaderboard</a><a href="https://huggingface.co/datasets/target-bench/dataset">Dataset</a><button type="button" class="ask-small" data-ask="How does Target-Bench work?">Ask DR-42</button></p>
-        <details class="citation"><summary>Paper details</summary><p>Target-Bench: Can Video World Models Achieve Mapless Path Planning with Semantic Targets?</p><p class="authors"><b>Dingrui Wang</b>*, Zhihao Liang*, Hongyuan Ye*, Zhexiao Sun*, Zhaowei Lu, Yuchen Zhang, Yuyu Zhao, Yuan Gao, Marvin Seegert, Finn Schäfer, Haotong Qin, Wei Li, Luigi Palmieri, Felix Jahncke, Mattia Piccinini, Johannes Betz</p><p class="note">European Conference on Computer Vision, 2026 · * equal contribution</p></details>
+        <details class="citation"><summary>Paper details</summary><p>Target-Bench: Can Video World Models Achieve Mapless Path Planning with Semantic Targets?</p><p class="authors"><b>Dingrui Wang</b>, Zhihao Liang, Hongyuan Ye, Zhexiao Sun, Zhaowei Lu, Yuchen Zhang, Yuyu Zhao, Yuan Gao, Marvin Seegert, Finn Schäfer, Haotong Qin, Wei Li, Luigi Palmieri, Felix Jahncke, Mattia Piccinini, Johannes Betz</p><p class="note">European Conference on Computer Vision, 2026</p></details>
        </div>
        <figure class="experiment" data-lab="target" aria-label="Target-Bench interactive demonstration">
         <div class="viewport">
@@ -210,7 +214,7 @@ try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.
         <p class="venue">IROS 2025</p>
         <h3>DualAD</h3>
         <p class="research-question">Where does an LLM fit in a driving stack?</p>
-        <p class="research-copy">I think of DualAD as an early LLM harness for driving. It turns the traffic scene into text and uses the model’s speed advice to cap a rule-based planner.</p>
+        <p class="research-copy">DualAD was one of the first attempts to build an LLM harness for autonomous driving. It translates traffic scenes into text so the model can set a speed limit for a rule-based planner when it detects a hazard.</p>
         <p class="plinks"><a href="https://arxiv.org/abs/2409.18053">arXiv</a><a href="https://github.com/TUM-AVS/DualAD">Code</a><a href="https://dualad.github.io/">Project</a><button type="button" class="ask-small" data-ask="How does DualAD work?">Ask DR-42</button></p>
         <details class="citation"><summary>Paper details</summary><p>DualAD: Dual-Layer Planning for Reasoning in Autonomous Driving</p><p class="authors"><b>Dingrui Wang</b>, Marc Kaufeld, Johannes Betz</p><p class="note">IEEE/RSJ International Conference on Intelligent Robots and Systems, 2025</p></details>
        </div>
@@ -233,35 +237,28 @@ try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.
         <p class="venue">ICRA 2024</p>
         <h3>ESP</h3>
         <p class="research-question">Will the sedan cut across to catch the exit?</p>
-        <p class="research-copy">The sedan is closing on a slow truck. The left lane is clear, yet the driver stays put. With an exit ahead, ESP uses these clues to anticipate a cut-in across the truck’s path.</p>
+        <p class="research-copy">The white sedan is gaining on the orange truck. The left lane is clear, yet the driver stays put. With an exit ahead, ESP uses these clues to anticipate a cut-in in front of the blue ego truck.</p>
         <p class="plinks"><a href="https://arxiv.org/abs/2405.04100">arXiv</a><a href="https://ieeexplore.ieee.org/document/10610002">IEEE</a><a href="https://github.com/Dingrui-Wang/ESP-Dataset">Code</a><a href="https://esp-dataset.github.io/">Dataset</a><button type="button" class="ask-small" data-ask="How does ESP work?">Ask DR-42</button></p>
         <details class="citation"><summary>Paper details</summary><p>ESP: Extro-Spective Prediction for Long-term Behavior Reasoning in Emergency Scenarios</p><p class="authors"><b>Dingrui Wang</b>, Zheyuan Lai, Yuda Li, Yi Wu, Yuexin Ma, Johannes Betz, Ruigang Yang, Wei Li</p><p class="note">IEEE International Conference on Robotics and Automation, 2024</p></details>
        </div>
        <figure class="experiment" data-lab="esp" aria-label="ESP interactive demonstration">
         <div class="viewport">
-         <canvas width="720" height="396" tabindex="0" aria-label="ESP 3D scene. Use arrow keys to orbit."></canvas>
-         <span class="scene-label">Drag to orbit</span>
+         <canvas width="720" height="396" tabindex="0" aria-label="ESP highway. Drag to orbit or press Enter to drive the blue truck."></canvas>
+         <button type="button" class="drive" aria-haspopup="dialog">▶ &nbsp;Drive the truck</button>
          <button class="view-reset" type="button" aria-label="Reset ESP view">↺</button>
         </div>
         <div class="lab-controls">
          <button type="button" class="lab-play" aria-label="Play ESP">▶</button>
          <label>Forecast<input type="range" min=".5" max="4.5" step=".1" value="3.2" aria-label="Predicted lane crossing in seconds"></label><output>3.2 s</output>
-         <button class="expand" type="button" aria-label="Expand demo" title="Expand demo"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></button>
+         <button class="expand" type="button" aria-label="Drive the truck" title="Drive the truck"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></button>
         </div>
-        <figcaption>Figure 1, simulated · Gold shows the predicted route to the exit. Mint traces the sedan’s actual path. Adjust the predicted crossing time.</figcaption>
+        <figcaption>Figure 1, simulated · Drag to orbit or click to drive the blue truck. Gold shows the sedan’s predicted path. Mint shows its actual path.</figcaption>
        </figure>
       </li>
     </ol>
   </section>
   <section id="videos" aria-labelledby="personal-title">
-   <h2 class="chapter" id="personal-title">Personal projects</h2>
-   <div class="film-copy">
-    <span class="kicker">AI animation</span>
-    <h3 id="film-title">Stick Figure vs. Math</h3>
-    <p>I used Claude Opus 5.5 and Remotion to make this tribute to Alan Becker’s <a href="https://www.bilibili.com/video/BV1ph4y1g75E/" rel="noopener noreferrer" target="_blank">Animation vs. Math</a>.</p>
-    <a class="film-link" href="https://www.bilibili.com/video/BV1seaz6NEDV/" target="_blank" rel="noopener noreferrer"><svg class="icon bilibili" aria-hidden="true"><use href="#i-bilibili"/></svg> Watch on Bilibili ↗</a>
-    <span class="film-count">10K+ views</span>
-   </div>
+   <h2 class="chapter" id="personal-title">For fun</h2>
    <div class="film">
     <a class="poster" href="https://www.bilibili.com/video/BV1seaz6NEDV/"><span class="sr">Play Stick Figure vs. Math on this page</span>
      <img data-src="assets/media/animation-math.jpg" width="1920" height="1080" loading="lazy" alt="">
@@ -277,14 +274,14 @@ try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.
      <canvas aria-hidden="true" width="1728" height="864" data-land="AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADw/wP9/wAAAAAAAAAAAAAAAAAAAAAAAACA87////8PAAACYAEAAAcAAAAAAAAAAABATP/j////AwD4AAAAAABwAAAAAAAAAAAADoD44P///wMAIAAAAAAA4AAAAAAAAAAAAPiz/gDw//8BAAAAAHAAwP8PAN4AAAAAAIAPslsD4P//AQAAAAAMAP7/fwYMAAAAAACA/+P9B8D//wAAAAAABrz///8P/AAAAPw/OPnPoX7A//8AAIB/AAD8//////8fOAP+//8fx2f0gP8HAADg/yf/3/////////8/+/////8feIP/gQgA8H/2////////////EPj/////b/4APwAPAPz8/v//////////fwD+/////0FAAB4AAAA///////////////8A/v7///8APgAYAACAP////////////6cPAHyA////AD4BAAAAADv+/////////wdiAACwAPz//wH8AwAAAAY4/f////////8DeAAABAD4//8f/gcAAAAMAv//////////ADgAAAAA4P//f/4fAACAGf///////////wcYAAAAAOD////+HwAAgJz///////////8PCAAAAADg////fzAAAADg////////////HwAAAAAAgP////9wAAAA/P///////////wsAAAAAAAD/////AwAAAPD///z///////8JAAAAAAAA////fwEAAADw54/+////////CAAAAAAAgP///x8AAACAP8wP+P//////HwwAAAAAAID///8PAAAAAB+y7////////x8EAAAAAAAA////BwAAAIAPIvn//////z8EBAAAAAAAAP///wMAAAAADxDx////////CAYAAAAAAAD+//8DAAAAAPIHAP7/////f4gHAAAAAAAA+P//AQAAAAD/AwD//////39AAAAAAAAAAPD//wAAAACA/x8D////////IAAAAAAAAADQ/2cAAAAAgP///////////wAAAAAAAAAA4H+AAAAAAMD///9//v////8AAAAAAAAAAEA/gAIAAADg//9//vD///9/AAAAAAAAAABAPwAAAAAA8P////4J/P//fwAAAAAAAAAAgD7AAAAAAPj////8H/j//58AAAAAAAAAAAA8CAIAAAD4/////R/4H/8CAAAAAAAAAAAAfAwwAAAA+P////kf4A9/AgAAAAAAAAAAAPAHAAAAAPj////zB+AH/oAAAAAAAAAAAAAAJwAAAAD4////8wHgAfqBAAAAAAAAAAAAADwAAAAA+P////8AwAH4AQEAAAAAAAAAAAAwAAAAAPj///8fAMAB6AEAAAAAAAAAAAAAIPgGAADw/////wGAAYgAAAAAAAAAAAAAAMD+BwAA4P////8AgAIIAAQAAAAAAAAAAAAA/g8AAMD/////AAACECACAAAAAAAAAAAAAPx/AACAif//fwAAADZwAAAAAAAAAAAAAAD+/wAAAAD8/38AAAAoOAAAAAAAAAAAAAAA/v8BAAAA/P8fAAAAGD4IAAAAAAAAAAAAAP//AQAAAPz/DwAAADA+CAAAAAAAAAAAAAD//w8AAAD8/wcAAABgnEADAAAAAAAAAACA//9/AAAA+P8HAAAAYADBHwIAAAAAAAAAgP///wEAAPj/AwAAAAAAAL4FAAAAAAAAAAD///8BAADw/wMAAAAABwA+AAAAAAAAAAAA/v//AQAA8P8HAAAAAAACQCAAAAAAAAAAAP7//wAAAPD/BwAAAAAAAAgAAAAAAAAAAAD8/38AAADw/wcAAAAAAOAIAAAAAAAAAAAA/P9/AAAA+P+HAAAAAAD8GAAAAAAAAAAAAPD/fwAAAPj/4wAAAAAA/hkAAAAAAAAAAADg/z8AAAD4/+EAAAAAAP8/AAAAAAAAAAAAwP8/AAAA8P/gAAAAAID/fwAAAAAAAAAAAMD/PwAAAPD/YAAAAADw//8AAAAAAAAAAADg/wcAAADg/2AAAAAA8P//AQAAAAAAAAAA4P8DAAAA4H8AAAAAAPD//wEAAAAAAAAAAOD/AwAAAOB/AAAAAADw//8DAAAAAAAAAADg/wEAAADAPwAAAAAA8P//AwAAAAAAAAAA4P8AAAAAwB8AAAAAAOD//wMAAAAAAAAAAOB/AAAAAIAPAAAAAADgg/8BAAAAAAAAAADwLwAAAACAAAAAAAAAIAD+ABAAAAAAAAAA8B8AAAAAAAAAAAAAAAAA/AAgAAAAAAAAAPAPAAAAAAAAAAAAAAAAADgAwAAAAAAAAADwAwAAAAAAAAAAAAAAAAAAAEAAAAAAAAAA+AAAAAAAAAAAAAAAAAAAYAAQAAAAAAAAAPAAAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAB4AAAAAAAAAAAAAAAAAAAAAAYAAAAAAAAA+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAQAAAAAAAAAfACDwP/8fAAAAAAAAAAAAgAEAAAAAAID4/wf//////wUAAAAAAAAAAKADAAAAgPv////j//////8/AA=="></canvas>
     </div>
    </div>
-   <ol class="timeline" aria-label="Experience in chronological order">
-    <li><button type="button"><img class="logo" data-src="assets/logos/tju.png" alt="" loading="lazy"><span><b>Tianjin University</b><span class="sub">BSc Process Equipment and Control Engineering</span><span class="place">Tianjin</span></span><span class="when">2017 – 21</span></button></li>
-    <li><button type="button"><img class="logo" data-src="assets/logos/kuleuven.png" alt="" loading="lazy"><span><b>KU Leuven</b><span class="sub">MSc Electromechanical Engineering, with distinction</span><span class="place">Leuven</span></span><span class="when">2021 – 22</span></button></li>
-    <li><button type="button"><img class="logo" data-src="assets/logos/hkustgz.png" alt="" loading="lazy"><span><b>HKUST (Guangzhou)</b><span class="sub">Research assistant · interpretable AI for driving</span><span class="place">Guangzhou</span></span><span class="when">2022 – 23</span></button></li>
-    <li><button type="button"><img class="logo" data-src="assets/logos/inceptio.png" alt="" loading="lazy"><span><b>Inceptio Technology</b><span class="sub">Research intern · motion prediction</span><span class="place">Shanghai</span></span><span class="when">2023</span></button></li>
-    <li><button type="button"><img class="logo" data-src="assets/logos/tum.png" alt="" loading="lazy"><span><b>Technical University of Munich</b><span class="sub">Computer Science PhD · Autonomous Vehicle Systems Lab</span><span class="place">Munich</span></span><span class="when">2023 –</span></button></li>
-    <li><button type="button"><img class="logo" data-src="assets/logos/bytedance.png" alt="" loading="lazy"><span><b>ByteDance</b><span class="sub">Research intern</span><span class="place">Beijing</span></span><span class="when">2026</span></button></li>
+   <ol class="timeline" aria-label="Experience from newest to oldest">
     <li><button type="button"><img class="logo" data-src="assets/logos/neura.png" alt="" loading="lazy"><span><b>NEURA Robotics</b><span class="sub">AI engineering intern · robot learning</span><span class="place">Metzingen</span></span><span class="when">2026 –</span></button></li>
+    <li><button type="button"><img class="logo" data-src="assets/logos/bytedance.png" alt="" loading="lazy"><span><b>ByteDance</b><span class="sub">Research intern</span><span class="place">Beijing</span></span><span class="when">2026</span></button></li>
+    <li><button type="button"><img class="logo" data-src="assets/logos/tum.png" alt="" loading="lazy"><span><b>Technical University of Munich</b><span class="sub">Computer Science PhD · Autonomous Vehicle Systems Lab</span><span class="place">Munich</span></span><span class="when">2023 –</span></button></li>
+    <li><button type="button"><img class="logo" data-src="assets/logos/inceptio.png" alt="" loading="lazy"><span><b>Inceptio Technology</b><span class="sub">Research intern · motion prediction</span><span class="place">Shanghai</span></span><span class="when">2023</span></button></li>
+    <li><button type="button"><img class="logo" data-src="assets/logos/hkustgz.png" alt="" loading="lazy"><span><b>HKUST (Guangzhou)</b><span class="sub">Research assistant · interpretable AI for driving</span><span class="place">Guangzhou</span></span><span class="when">2022 – 23</span></button></li>
+    <li><button type="button"><img class="logo" data-src="assets/logos/kuleuven.png" alt="" loading="lazy"><span><b>KU Leuven</b><span class="sub">MSc Electromechanical Engineering, with distinction</span><span class="place">Leuven</span></span><span class="when">2021 – 22</span></button></li>
+    <li><button type="button"><img class="logo" data-src="assets/logos/tju.png" alt="" loading="lazy"><span><b>Tianjin University</b><span class="sub">BSc Process Equipment and Control Engineering</span><span class="place">Tianjin</span></span><span class="when">2017 – 21</span></button></li>
    </ol>
   </div>
  </section>
@@ -313,12 +310,28 @@ try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.
  <div id="rail" role="slider" aria-orientation="vertical" aria-label="Page position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><i></i></div>
  <canvas id="rover" width="320" height="320" aria-hidden="true"></canvas>
 </div>
+<dialog id="cab" aria-label="ESP truck driving simulation">
+ <div class="cab-bar"><strong>ESP <span> / Driver view</span></strong>
+  <button type="button" class="pause">Pause</button>
+  <button type="button" class="restart">Restart</button>
+  <button type="button" class="close round" aria-label="Close driver view"><svg class="icon x" aria-hidden="true"><use href="#i-x"/></svg></button>
+ </div>
+ <div class="windshield">
+  <canvas aria-label="View from the truck. Hold Down to brake or Up to accelerate. The truck stays in the right lane."></canvas>
+  <div class="result" hidden><div role="status"></div><button type="button">Try again</button></div>
+ </div>
+ <div class="pedals">
+  <button type="button" data-pedal="brake"><kbd>↓</kbd> Brake</button>
+  <span>Hold to change speed</span>
+  <button type="button" data-pedal="gas">Accelerate <kbd>↑</kbd></button>
+ </div>
+</dialog>
 <dialog id="theater" aria-label="Expanded research demo"><button class="close round" aria-label="Close demo"><svg class="icon x" aria-hidden="true"><use href="#i-x"/></svg></button></dialog>
 <dialog id="booking" aria-label="Book a coffee chat">
  <div class="bar"><a href="https://calendly.com/dingruiwang62/30min" target="_blank" rel="noopener">Open in Calendly ↗</a><button type="button" class="round close" aria-label="Close booking"><svg class="icon x" aria-hidden="true"><use href="#i-x"/></svg></button></div>
  <iframe title="Available 30-minute coffee chats with Dingrui Wang" referrerpolicy="strict-origin-when-cross-origin"></iframe>
 </dialog>
-<dialog id="menu" aria-label="Navigation"><button class="round close" aria-label="Close menu"><svg class="icon x" aria-hidden="true"><use href="#i-x"/></svg></button><a href="#about">About</a><a href="#publications">Research</a><a href="#videos">Personal projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></dialog>
+<dialog id="menu" aria-label="Navigation"><button class="round close" aria-label="Close menu"><svg class="icon x" aria-hidden="true"><use href="#i-x"/></svg></button><a href="#about">About</a><a href="#publications">Research</a><a href="#videos">For fun</a><a href="#experience">Experience</a><a href="#contact">Contact</a></dialog>
 <dialog id="panel" aria-labelledby="panelTitle">
  <div class="bar"><h2 id="panelTitle"><svg class="icon wave" aria-hidden="true"><use href="#i-wave"/></svg> Inside DR-42</h2><button class="round close" aria-label="Close panel"><svg class="icon x" aria-hidden="true"><use href="#i-x"/></svg></button></div>
  <div class="detail">
@@ -366,7 +379,7 @@ try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.
 </dialog>
 <script type="module">
 (()=>{
-const PROFILE=[{"id":"about","title":"TUM profile","url":"https://www.mos.ed.tum.de/en/avs/team/dingrui-wang/","match":"who is|introduc|about dingrui|about him|bio(graphy)?\\b|profile|summary|overview|background|who.s|who are|dingrui wang$|^dingrui[?! .]*$|tell me about (him|yourself|dingrui)|介绍|是谁|简介|个人资料|背景|你好|^hi[!. ]*$|^hello|ding ?rui$|\\bwang\\b|名字|姓名|认识一下","en":"Dingrui Wang is a Computer Science PhD student at the Technical University of Munich (TUM). He works with Prof. Johannes Betz in the Autonomous Vehicle Systems Lab. He studies how autonomous vehicles and robots can use world models to predict what happens next and plan their actions.","zh":"Dingrui Wang 是慕尼黑工业大学（TUM）计算机科学博士生，在 Autonomous Vehicle Systems Lab 跟随 Johannes Betz 教授研究世界模型。他关注自动驾驶汽车和机器人如何预测接下来会发生什么，并据此规划行动。"},{"id":"research","title":"Research interests","url":"#about","match":"research (interest|focus|area|direction|topic)|what (is|does|are).*(research|work|stud(y|ying)|focus)|focus|interests?|world models?|autonomous|driving|robot learning|video generation|motion prediction|simulation|^research|方向|研究|兴趣|自动驾驶|世界模型|机器人学习|做什么|做啥|视频生成|ai interests|autonomy|self.driving|future prediction|研究领域|研究重点","en":"Dingrui studies world models for autonomous driving and robot learning. He uses video generation to predict future scenes and multimodal language models to reason about driving decisions. One central question is whether a model that generates realistic video can also plan a path to a goal. His research includes motion prediction, planning and end-to-end driving.","zh":"Dingrui 研究自动驾驶与机器人学习中的世界模型。他用视频生成来预测未来场景，用多模态语言模型推理驾驶决策。一个核心问题是，能生成逼真视频的模型，能否也规划出通往目标的路径？他的研究还涉及运动预测、规划和端到端驾驶。"},{"id":"papers","title":"Publications","url":"#publications","match":"publications?|papers?|published|conference|recent work|pubs|latest work|list.*work|articles|wrote|written|publishing|论文|文章|发表|代表作|近作|成果|arxiv|research output|publications|journal|会议|期刊","en":"Three highlighted papers are Target-Bench (ECCV 2026), DualAD (IROS 2025) and ESP (ICRA 2024). They test path planning with video world models, combine a rule-based planner with language reasoning, and study long-term prediction in emergency driving scenarios, respectively.","zh":"主页收录了三篇代表作。Target-Bench（ECCV 2026）评测视频世界模型的路径规划，DualAD（IROS 2025）把规则规划与语言模型推理结合，ESP（ICRA 2024）研究紧急驾驶场景中的长期行为预测。"},{"id":"target","title":"Target-Bench · ECCV 2026","url":"https://target-bench.github.io/","match":"target[ -]?bench|semantic targets?|benchmark|leaderboard|mapless|robot-collected|path planning|eccv|most recent paper|latest paper|newest paper|450|语义目标|排行榜|评测|路径规划|最新论文|最新的论文|targetbench|target bench|target benchmark|地图|场景数量","en":"Target-Bench (ECCV 2026) asks whether video world models can plan a route to a named destination without a map. Its 450 robot-collected scenarios span 47 semantic categories. The benchmark evaluates semantic reasoning, spatial estimation and planning against reference motion from SLAM. Dingrui is one of four equal-contribution authors. The public project includes a dataset, code and an automated leaderboard.","zh":"Target-Bench（ECCV 2026）检验视频世界模型能否在没有地图时规划到达指定语义目标的路径。它包含机器人采集的 450 个场景，覆盖 47 个语义类别，使用 SLAM 轨迹作为运动参考，评估语义推理、空间估计和规划。Dingrui 是四位共同贡献作者之一。项目提供数据集、代码和自动排行榜。"},{"id":"dualad","title":"DualAD · IROS 2025","url":"https://dualad.github.io/","match":"dual[ -]?ad|iros|nuplan|rule.based|two.layer|dual.layer|motion planner|planner|双层|规则规划|分层规划","en":"DualAD (IROS 2025) studies driving decisions with two layers. A rule-based motion planner handles routine situations. A text encoder describes the scene for a language model that can reason about harder decisions. The layers are tested together in closed-loop driving on nuPlan. Authors are Dingrui Wang, Marc Kaufeld and Johannes Betz.","zh":"DualAD（IROS 2025）把驾驶规划分成两层。规则运动规划器处理日常场景，文本编码器把场景描述给语言模型，让它推理更复杂的驾驶决策。两层在 nuPlan 上进行闭环测试。作者为 Dingrui Wang、Marc Kaufeld 和 Johannes Betz。"},{"id":"esp","title":"ESP · ICRA 2024","url":"https://esp-dataset.github.io/","match":"\\besp\\b|icra|emergenc|emergent|long.term|extro.spective|紧急|应急|长期行为","en":"ESP is a dataset and paper on predicting long-term behavior in driving emergencies. It focuses on subtle changes in past motion that could signal an emergency before it becomes obvious. The paper was presented at ICRA 2024 and the dataset is public.","zh":"ESP 是面向紧急驾驶场景的长期行为预测论文和数据集。它关注历史运动中的细微变化能否在危险变得明显之前预示紧急事件。该论文发表于 ICRA 2024，数据集已公开。"},{"id":"projects","title":"Open projects","url":"#publications","match":"projects?|code|github|open.source|repos?|datasets?|demos?|software|build|开源|项目|代码|数据集|仓库","en":"You can explore the Target-Bench evaluation leaderboard and dataset, try DualAD’s planning code, or find the ESP emergency driving dataset. Dingrui’s public GitHub profile is Dingrui-Wang. Each paper links to its code.","zh":"可以查看 Target-Bench 评测排行榜与数据集、DualAD 规划代码，以及 ESP 紧急驾驶数据集。Dingrui 的 GitHub 用户名是 Dingrui-Wang，主页的论文区有各个公开版本的链接。"},{"id":"industry","title":"Experience","url":"#experience","match":"experience|career|industry|industr(y|ial)|intern|employer|where (has|did|does).*work|working (at|on)|robotics|neura|byte[ -]?dance|inceptio|job|companies|company|cv\\b|résumé|resume|now|current|work history|经历|经验|实习|工作|公司|现在|最近|字节|嬴彻|简历|任职|where did he intern|worked|past roles|employment|previous role|career|经历|干过|干什么|履历|在哪上班","en":"Dingrui interned at Inceptio Technology in Shanghai in 2023, working on motion prediction. In 2026 he was a research intern at ByteDance. In November 2026, he joined NEURA Robotics as an AI engineering intern working on robot learning.","zh":"Dingrui 于 2026 年 11 月加入 NEURA Robotics，担任 AI 工程实习生，研究机器人学习。2026 年早些时候他在字节跳动做研究实习。2023 年他在上海嬴彻科技实习，研究运动预测，同年开始在慕尼黑工业大学读博。"},{"id":"education","title":"Education & lab","url":"#experience","match":"educat|universit|studied|studies|studying|college|master|bachelor|degree|ph\\.?d|doctor|lab|supervisor|advis[eo]r|betz|munich|\\btum\\b|leuven|hkust|tianjin|where is|学校|博士|本科|导师|毕业|硕士|教育|学历|大学|实验室|哪里|school|his major|alumn|academic|degrees?|when did he start|what did he study|读博|研究生|专业|读书|读的|读过|在哪读|什么学历|学历|where (did|does|has|is).*stud(y|ied)|where.*go to school|在哪上学|在哪念|求学|读了什么|读哪","en":"Dingrui earned a BSc in Process Equipment and Control Engineering at Tianjin University (2017–21) and an MSc with distinction in Electromechanical Engineering at KU Leuven (2021–22). He worked on interpretable AI for driving at HKUST (Guangzhou) as a research assistant in 2022–23. Since 2023 he has been a Computer Science PhD student at the Technical University of Munich, supervised by Prof. Johannes Betz at the Autonomous Vehicle Systems Lab.","zh":"Dingrui 于 2023 年进入慕尼黑工业大学计算机科学博士项目，导师为 Autonomous Vehicle Systems Lab 的 Johannes Betz 教授。2022–23 年他在香港科技大学（广州）担任研究助理，研究可解释驾驶 AI。他在鲁汶大学以优异成绩取得机电工程硕士学位（2021–22），此前在天津大学取得过程装备与控制工程学士学位（2017–21）。"},{"id":"contact","title":"Contact Dingrui","url":"#contact","match":"contact|e-?mail|reach|message|collaborat|connect|hire|linkedin|scholar profile|social|联系方式|联系|邮箱|邮件|合作|招募|怎么找|get in touch|write to him|contact info|约谈|怎么找|合作方式|support (?:his|dingrui)|get involved|合作机会|参与研究|coffee chat|book a (?:call|meeting|time)|schedule a (?:call|chat|meeting)|calendly|预约|约咖啡","en":"Use Book a coffee chat in the Contact section to choose an available 30-minute Google Meet slot on Calendly. You can also email Dingrui at dingrui.wang@tum.de. DR-42 cannot make bookings or send messages.","zh":"在主页的 Contact 区点击 Book a coffee chat，即可通过 Calendly 选择可用时间，预约 30 分钟的 Google Meet。也可以发邮件到 dingrui.wang@tum.de。DR-42 无法代为预约或发送消息。"},{"id":"cs336","title":"Stanford CS336","url":"https://cs336.stanford.edu/","match":"cs[ -]?336|斯坦福|stanford","en":"Stanford CS336, Language Modeling from Scratch, inspired DR-42. This independent project shows tokenization, next-token probabilities and inference timing. This version uses a pretrained Qwen model. Course inspiration implies no institutional affiliation.","zh":"斯坦福大学的 CS336 课程（从零构建语言模型）启发了 DR-42 这个独立项目。点击 View trace 可以观察分词、下一个 token 的候选概率和推理耗时。这一版使用 Qwen 预训练模型。"},{"id":"dr42","title":"Inside DR-42","url":"#system","match":"dr[ -]?42|how (do you work|are you built|does this work|does this site)|this (assistant|site|website|agent|model)|inference|qwen|tokeniz|pretrain|pre.train|gpu|you powered|model are you|voice input|这个网站|推理系统|预训练|语音|你是什么|你是谁|用的什么模型|who built you|which llm|how were you trained|training data|training the model|llama.cpp|assistant|chatbot|speech input|asr|语音助手|网站|谁训练|训练模型|how.*trained|model weights|where.*model|portfolio assistant|你怎么|什么大模型|\\bcpu\\b|hardware|how.*(?:run|built|served)|parallelism|parallel infer|concurren|quantization|context (?:length|window)|per slot|token probab|decode speed|prefill|using.*model|what.*model.*use|算力|硬件|用什么模型|并行|并发|量化|上下文窗口|解码|大模型推理|哪个模型|用什么跑|分词器|你.*模型|自研模型|自己.*训练","en":"DR-42 is Dingrui’s portfolio assistant. It matches questions to public biographical and research notes, then streams text generated by a pretrained Qwen model using llama.cpp. X-ASR handles English and Chinese voice input. The system panel displays tokenization, candidate probabilities and timings. Qwen supplied the pretrained weights. This version does not use a model trained from scratch by Dingrui. No fine-tuning on personal data was used.","zh":"DR-42 是 Dingrui 的个人主页助手。第一版从公开资料中检索相关内容，使用 llama.cpp 运行 Qwen 预训练模型并流式返回结果，通过 X-ASR 识别中英文语音。系统面板可查看真实分词、候选 token 和耗时。尚未使用 Dingrui 自己训练的模型。 个人公开资料在推理时检索，没有用来微调权重。"},{"id":"bytedance","title":"ByteDance · 2026","url":"#experience","match":"byte[ -]?dance|字节","en":"Dingrui worked as a research intern at ByteDance in Beijing in 2026.","zh":"Dingrui 于 2026 年在北京的字节跳动担任研究实习生。"},{"id":"neura","title":"NEURA Robotics","url":"#experience","match":"\\bneura\\b|纽拉","en":"Dingrui joined NEURA Robotics in Metzingen in November 2026 as an AI engineering intern working on robot learning. Specific internal projects are not listed on his public profile.","zh":"Dingrui 于 2026 年 11 月加入位于 Metzingen 的 NEURA Robotics，担任 AI 工程实习生，研究机器人学习。个人主页没有披露具体内部项目。"},{"id":"inceptio","title":"Inceptio Technology","url":"#experience","match":"inceptio|嬴彻","en":"In 2023 Dingrui was a research intern at Inceptio Technology in Shanghai. His work there focused on motion prediction.","zh":"2023 年，Dingrui 在上海的嬴彻科技（Inceptio Technology）担任研究实习生，研究运动预测。"},{"id":"bilibili","title":"Bilibili · Dingrui Wang","url":"https://space.bilibili.com/3546840993631170","match":"bili\\s*bili|哔哩哔哩|[bＢ]\\s*站|视频账号|视频主页|social media|video channel|parkring|火柴人|stick figure|animation vs\\.? math|BV1seaz6NEDV","en":"Dingrui publishes AI videos as parkring on Bilibili. He used Claude Opus 5.5 and Remotion for Stick Figure vs. Math, a tribute to Alan Becker’s Animation vs. Math that has passed 10,000 views. Watch it in the AI animation section of this page.","zh":"Dingrui 的 B 站账号是 parkring。他用 Claude Opus 5.5 和 Remotion 制作了《眩晕瘫坐，Opus 5.5 制作〈火柴人 VS 数学〉》，致敬 Alan Becker 的原作，播放量已过万。可以在个人主页的 AI animation 区观看。"},{"id":"xprofile","title":"X · @dingrui_wang42","url":"https://x.com/dingrui_wang42","match":"twitter|dingrui_wang42|x\\.com|\\bx (?:account|profile|handle)\\b|\\bon x\\b|推特|[xX] ?(?:账号|帐号|主页|平台)","en":"Dingrui’s X handle is @dingrui_wang42. His X profile is linked beside his name on this page.","zh":"Dingrui 的 X（推特）账号是 @dingrui_wang42，个人简介旁有直达链接。"}];
+const PROFILE=[{"id":"about","title":"TUM profile","url":"https://www.mos.ed.tum.de/en/avs/team/dingrui-wang/","match":"who is|introduc|about dingrui|about him|bio(graphy)?\\b|profile|summary|overview|background|who.s|who are|dingrui wang$|^dingrui[?! .]*$|tell me about (him|yourself|dingrui)|介绍|是谁|简介|个人资料|背景|你好|^hi[!. ]*$|^hello|ding ?rui$|\\bwang\\b|名字|姓名|认识一下","en":"Dingrui Wang is a Computer Science PhD student at the Technical University of Munich (TUM). He works with Prof. Johannes Betz in the Autonomous Vehicle Systems Lab. He studies how autonomous vehicles and robots can use world models to predict what happens next and plan their actions.","zh":"Dingrui Wang 是慕尼黑工业大学（TUM）计算机科学博士生，在 Autonomous Vehicle Systems Lab 跟随 Johannes Betz 教授研究世界模型。他关注自动驾驶汽车和机器人如何预测接下来会发生什么，并据此规划行动。"},{"id":"research","title":"Research interests","url":"#about","match":"research (interest|focus|area|direction|topic)|what (is|does|are).*(research|work|stud(y|ying)|focus)|focus|interests?|world models?|autonomous|driving|robot learning|video generation|motion prediction|simulation|^research|方向|研究|兴趣|自动驾驶|世界模型|机器人学习|做什么|做啥|视频生成|ai interests|autonomy|self.driving|future prediction|研究领域|研究重点","en":"Dingrui studies world models for autonomous driving and robot learning. He uses video generation to predict future scenes and multimodal language models to reason about driving decisions. One central question is whether a model that generates realistic video can also plan a path to a goal. His research includes motion prediction, planning and end-to-end driving.","zh":"Dingrui 研究自动驾驶与机器人学习中的世界模型。他用视频生成来预测未来场景，用多模态语言模型推理驾驶决策。一个核心问题是，能生成逼真视频的模型，能否也规划出通往目标的路径？他的研究还涉及运动预测、规划和端到端驾驶。"},{"id":"papers","title":"Publications","url":"#publications","match":"publications?|papers?|published|conference|recent work|pubs|latest work|list.*work|articles|wrote|written|publishing|论文|文章|发表|代表作|近作|成果|arxiv|research output|publications|journal|会议|期刊","en":"Three highlighted papers are Target-Bench (ECCV 2026), DualAD (IROS 2025) and ESP (ICRA 2024). They test path planning with video world models, combine a rule-based planner with language reasoning, and study long-term prediction in emergency driving scenarios, respectively.","zh":"主页收录了三篇代表作。Target-Bench（ECCV 2026）评测视频世界模型的路径规划，DualAD（IROS 2025）把规则规划与语言模型推理结合，ESP（ICRA 2024）研究紧急驾驶场景中的长期行为预测。"},{"id":"target","title":"Target-Bench · ECCV 2026","url":"https://target-bench.github.io/","match":"target[ -]?bench|world models in the loop|best paper|最佳论文|semantic targets?|benchmark|leaderboard|mapless|robot-collected|path planning|eccv|most recent paper|latest paper|newest paper|450|语义目标|排行榜|评测|路径规划|最新论文|最新的论文|targetbench|target bench|target benchmark|地图|场景数量","en":"Target-Bench (ECCV 2026) asks whether video world models can plan a route to a named destination without a map. Its 450 robot-collected scenarios span 47 semantic categories. The benchmark evaluates semantic reasoning, spatial estimation and planning against reference motion from SLAM. It also won the Best Paper Award at the World Models in the Loop Workshop at ECCV 2026. The public project includes a dataset, code and an automated leaderboard.","zh":"Target-Bench（ECCV 2026）检验视频世界模型能否在没有地图时规划到达指定语义目标的路径。它包含机器人采集的 450 个场景，覆盖 47 个语义类别，使用 SLAM 轨迹作为运动参考，评估语义推理、空间估计和规划。该论文还获得了 ECCV 2026 的 World Models in the Loop Workshop 最佳论文奖。项目提供数据集、代码和自动排行榜。"},{"id":"dualad","title":"DualAD · IROS 2025","url":"https://dualad.github.io/","match":"dual[ -]?ad|llm harness|iros|nuplan|rule.based|two.layer|dual.layer|motion planner|planner|双层|规则规划|分层规划","en":"Dingrui describes DualAD (IROS 2025) as an early LLM harness for autonomous driving. A rule-based motion planner handles routine situations. A text encoder describes the scene for a language model that can reason about harder decisions. The layers are tested together in closed-loop driving on nuPlan. Authors are Dingrui Wang, Marc Kaufeld and Johannes Betz.","zh":"Dingrui 将 DualAD（IROS 2025）视为在自动驾驶中构建 LLM harness 的早期尝试之一。它把驾驶规划分成两层。规则运动规划器处理日常场景，文本编码器把场景描述给语言模型，让它推理更复杂的驾驶决策。两层在 nuPlan 上进行闭环测试。作者为 Dingrui Wang、Marc Kaufeld 和 Johannes Betz。"},{"id":"esp","title":"ESP · ICRA 2024","url":"https://esp-dataset.github.io/","match":"\\besp\\b|icra|emergenc|emergent|long.term|extro.spective|紧急|应急|长期行为","en":"ESP is a dataset and paper on predicting long-term behavior in driving emergencies. It focuses on subtle changes in past motion that could signal an emergency before it becomes obvious. The paper was presented at ICRA 2024 and the dataset is public.","zh":"ESP 是面向紧急驾驶场景的长期行为预测论文和数据集。它关注历史运动中的细微变化能否在危险变得明显之前预示紧急事件。该论文发表于 ICRA 2024，数据集已公开。"},{"id":"projects","title":"Open projects","url":"#publications","match":"projects?|code|github|open.source|repos?|datasets?|demos?|software|build|开源|项目|代码|数据集|仓库","en":"You can explore the Target-Bench evaluation leaderboard and dataset, try DualAD’s planning code, or find the ESP emergency driving dataset. Dingrui’s public GitHub profile is Dingrui-Wang. Each paper links to its code.","zh":"可以查看 Target-Bench 评测排行榜与数据集、DualAD 规划代码，以及 ESP 紧急驾驶数据集。Dingrui 的 GitHub 用户名是 Dingrui-Wang，主页的论文区有各个公开版本的链接。"},{"id":"industry","title":"Experience","url":"#experience","match":"experience|career|industry|industr(y|ial)|intern|employer|where (has|did|does).*work|working (at|on)|robotics|neura|byte[ -]?dance|inceptio|job|companies|company|cv\\b|résumé|resume|now|current|work history|经历|经验|实习|工作|公司|现在|最近|字节|嬴彻|简历|任职|where did he intern|worked|past roles|employment|previous role|career|经历|干过|干什么|履历|在哪上班","en":"Dingrui interned at Inceptio Technology in Shanghai in 2023, working on motion prediction. In 2026 he was a research intern at ByteDance. In November 2026, he joined NEURA Robotics as an AI engineering intern working on robot learning.","zh":"Dingrui 于 2026 年 11 月加入 NEURA Robotics，担任 AI 工程实习生，研究机器人学习。2026 年早些时候他在字节跳动做研究实习。2023 年他在上海嬴彻科技实习，研究运动预测，同年开始在慕尼黑工业大学读博。"},{"id":"education","title":"Education & lab","url":"#experience","match":"educat|universit|studied|studies|studying|college|master|bachelor|degree|ph\\.?d|doctor|lab|supervisor|advis[eo]r|betz|munich|\\btum\\b|leuven|hkust|tianjin|where is|学校|博士|本科|导师|毕业|硕士|教育|学历|大学|实验室|哪里|school|his major|alumn|academic|degrees?|when did he start|what did he study|读博|研究生|专业|读书|读的|读过|在哪读|什么学历|学历|where (did|does|has|is).*stud(y|ied)|where.*go to school|在哪上学|在哪念|求学|读了什么|读哪","en":"Dingrui earned a BSc in Process Equipment and Control Engineering at Tianjin University (2017–21) and an MSc with distinction in Electromechanical Engineering at KU Leuven (2021–22). He worked on interpretable AI for driving at HKUST (Guangzhou) as a research assistant in 2022–23. Since 2023 he has been a Computer Science PhD student at the Technical University of Munich, supervised by Prof. Johannes Betz at the Autonomous Vehicle Systems Lab.","zh":"Dingrui 于 2023 年进入慕尼黑工业大学计算机科学博士项目，导师为 Autonomous Vehicle Systems Lab 的 Johannes Betz 教授。2022–23 年他在香港科技大学（广州）担任研究助理，研究可解释驾驶 AI。他在鲁汶大学以优异成绩取得机电工程硕士学位（2021–22），此前在天津大学取得过程装备与控制工程学士学位（2017–21）。"},{"id":"contact","title":"Contact Dingrui","url":"#contact","match":"contact|e-?mail|reach|message|collaborat|connect|hire|linkedin|scholar profile|social|联系方式|联系|邮箱|邮件|合作|招募|怎么找|get in touch|write to him|contact info|约谈|怎么找|合作方式|support (?:his|dingrui)|get involved|合作机会|参与研究|coffee chat|book a (?:call|meeting|time)|schedule a (?:call|chat|meeting)|calendly|预约|约咖啡","en":"Use Book a coffee chat in the Contact section to choose an available 30-minute Google Meet slot on Calendly. You can also email Dingrui at dingrui.wang@tum.de. DR-42 cannot make bookings or send messages.","zh":"在主页的 Contact 区点击 Book a coffee chat，即可通过 Calendly 选择可用时间，预约 30 分钟的 Google Meet。也可以发邮件到 dingrui.wang@tum.de。DR-42 无法代为预约或发送消息。"},{"id":"cs336","title":"Stanford CS336","url":"https://cs336.stanford.edu/","match":"cs[ -]?336|斯坦福|stanford","en":"Stanford CS336, Language Modeling from Scratch, inspired DR-42. This independent project shows tokenization, next-token probabilities and inference timing. This version uses a pretrained Qwen model. Course inspiration implies no institutional affiliation.","zh":"斯坦福大学的 CS336 课程（从零构建语言模型）启发了 DR-42 这个独立项目。点击 View trace 可以观察分词、下一个 token 的候选概率和推理耗时。这一版使用 Qwen 预训练模型。"},{"id":"dr42","title":"Inside DR-42","url":"#system","match":"dr[ -]?42|how (do you work|are you built|does this work|does this site)|this (assistant|site|website|agent|model)|inference|qwen|tokeniz|pretrain|pre.train|gpu|you powered|model are you|voice input|这个网站|推理系统|预训练|语音|你是什么|你是谁|用的什么模型|who built you|which llm|how were you trained|training data|training the model|llama.cpp|assistant|chatbot|speech input|asr|语音助手|网站|谁训练|训练模型|how.*trained|model weights|where.*model|portfolio assistant|你怎么|什么大模型|\\bcpu\\b|hardware|how.*(?:run|built|served)|parallelism|parallel infer|concurren|quantization|context (?:length|window)|per slot|token probab|decode speed|prefill|using.*model|what.*model.*use|算力|硬件|用什么模型|并行|并发|量化|上下文窗口|解码|大模型推理|哪个模型|用什么跑|分词器|你.*模型|自研模型|自己.*训练","en":"DR-42 is Dingrui’s portfolio assistant. It matches questions to public biographical and research notes, then streams text generated by a pretrained Qwen model using llama.cpp. X-ASR handles English and Chinese voice input. The system panel displays tokenization, candidate probabilities and timings. Qwen supplied the pretrained weights. This version does not use a model trained from scratch by Dingrui. No fine-tuning on personal data was used.","zh":"DR-42 是 Dingrui 的个人主页助手。第一版从公开资料中检索相关内容，使用 llama.cpp 运行 Qwen 预训练模型并流式返回结果，通过 X-ASR 识别中英文语音。系统面板可查看真实分词、候选 token 和耗时。尚未使用 Dingrui 自己训练的模型。 个人公开资料在推理时检索，没有用来微调权重。"},{"id":"bytedance","title":"ByteDance · 2026","url":"#experience","match":"byte[ -]?dance|字节","en":"Dingrui worked as a research intern at ByteDance in Beijing in 2026.","zh":"Dingrui 于 2026 年在北京的字节跳动担任研究实习生。"},{"id":"neura","title":"NEURA Robotics","url":"#experience","match":"\\bneura\\b|纽拉","en":"Dingrui joined NEURA Robotics in Metzingen in November 2026 as an AI engineering intern working on robot learning. Specific internal projects are not listed on his public profile.","zh":"Dingrui 于 2026 年 11 月加入位于 Metzingen 的 NEURA Robotics，担任 AI 工程实习生，研究机器人学习。个人主页没有披露具体内部项目。"},{"id":"inceptio","title":"Inceptio Technology","url":"#experience","match":"inceptio|嬴彻","en":"In 2023 Dingrui was a research intern at Inceptio Technology in Shanghai. His work there focused on motion prediction.","zh":"2023 年，Dingrui 在上海的嬴彻科技（Inceptio Technology）担任研究实习生，研究运动预测。"},{"id":"bilibili","title":"Bilibili · Dingrui Wang","url":"https://space.bilibili.com/3546840993631170","match":"bili\\s*bili|哔哩哔哩|[bＢ]\\s*站|视频账号|视频主页|social media|video channel|parkring|火柴人|stick figure|animation vs\\.? math|BV1seaz6NEDV","en":"Dingrui publishes AI videos as parkring on Bilibili. Watch Stick Figure vs. Math in the For fun section of this page.","zh":"Dingrui 的 B 站账号是 parkring。可以在个人主页的 For fun 区观看《火柴人 VS 数学》。"},{"id":"xprofile","title":"X · @dingrui_wang42","url":"https://x.com/dingrui_wang42","match":"twitter|dingrui_wang42|x\\.com|\\bx (?:account|profile|handle)\\b|\\bon x\\b|推特|[xX] ?(?:账号|帐号|主页|平台)","en":"Dingrui’s X handle is @dingrui_wang42. His X profile is linked beside his name on this page.","zh":"Dingrui 的 X（推特）账号是 @dingrui_wang42，个人简介旁有直达链接。"}];
 const $=id=>document.getElementById(id);
 const select=sel=>document.querySelector(sel);
 const all=sel=>[...document.querySelectorAll(sel)];
@@ -1630,7 +1643,8 @@ const companion=(()=>{
   if(y!==undefined){e.preventDefault();scrollTo({top:y,behavior:'instant'})}
  };
  function bump(el,sign){
-  el.classList.add('prism');setTimeout(()=>el.classList.remove('prism'),1200);
+  if(el.classList.contains('prism'))return;
+  el.classList.add('prism');
   el.animate?.([{transform:'none'},{transform:'translateX('+sign*5+'px) rotate('+sign*5+'deg)',color:'var(--accent)'},{transform:'none'}],{duration:420,easing:'ease-out'});
   if(el===theme){
    for(const icon of theme.querySelectorAll('svg'))icon.animate?.([
@@ -1646,6 +1660,7 @@ const companion=(()=>{
   }
  }
  const about=$('about'),research=$('publications');
+ const links=all('.mast .tabs a,.mast .about-model');
  let bar=0,walk=0,side=1,bitten=false,exit,previousPose;
  function move(now){
   frame=0;
@@ -1690,20 +1705,20 @@ const companion=(()=>{
   }else if(bar||onBar&&!dock){
    const a=brand.getBoundingClientRect(),z=theme.getBoundingClientRect();
    const width=innerWidth<600?34:38,lo=a.right+width*.33,hi=z.left+z.width*.5-width*.43;
-   const duration=max(1450,min(3550,(hi-lo)*3.2));
+   const duration=max(2700,(hi-lo)*7.3);
    if(onBar){
     bar=1;walk+=dt;
     if(walk>=duration&&!bitten){bump(side>0?theme:brand,side);bitten=true}
     if(walk>=duration+670){walk=0;side*=-1;bitten=false}
    }else bar=clamp(bar-dt/355);
-   const p=ease(clamp(walk/duration)),lift=ease(clamp((walk-duration+290)/290))*(1-ease(clamp((walk-duration-140)/300)));
+   const p=clamp(walk/duration);
    const edge=ease(clamp(bar/.36)),across=ease(clamp((bar-.36)/.64));
    x+=(lo+(hi-lo)*(side>0?p:1-p)-x)*across;
-   y+=(h-width/2-1-y)*edge-10*lift*across;
+   y+=((h+mast.getBoundingClientRect().top)/2-y)*edge;
    size+=(width-size)*edge;
-   turn=turn*(1-edge)-side*lift*.19;
+   turn*=1-edge;
    angle-=PI*(side>0?0:1)*across+side*PI*ease(clamp((walk-duration-370)/300))*across;
-   pace=(hi-lo)*p*.0042;
+   pace=(hi-lo)*p*.0037;
    wake();
   }else if(dock||inside){
    dock=clamp(dock+(inside?1:-1)*dt/610);
@@ -1717,6 +1732,11 @@ const companion=(()=>{
    angle+=Math.atan2(sin(scene.yaw-angle),cos(scene.yaw-angle))*landing;
    tilt+=(scene.pitch-tilt)*landing;pace=dock===1?scene.stride:dock*.43;
    if(dock<1&&(dock>0||onBar))wake();
+  }
+  // Lift only the nearby glyphs. Keep each link's hit area stationary.
+  if(onBar)for(const link of links){
+   const b=link.getBoundingClientRect();
+   link.classList.toggle('lift',x>b.left-42&&x<b.right+42);
   }
   previousPose={x,y,angle,tilt,pace,size};
   rover.dataset.location=dock===1?'scene':exit||dock||bar&&bar<1?'crossing':bar?'nav':'rail';
@@ -1739,6 +1759,737 @@ const companion=(()=>{
  }};
 })();
 
+// Meshes use metres, +Y up, +Z along the highway. One static vertex buffer
+// holds the road, the sedan and the lorry. Only model transforms change per frame.
+function highway3D(hud,road,sign,sky,wood){
+ const canvas=document.createElement('canvas');
+ const g=canvas.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'low-power'});
+ if(!g)return;
+ const program=g.createProgram();
+ function shader(type,source){
+  const s=g.createShader(type);
+  g.shaderSource(s,'#version 300 es\n'+source);g.compileShader(s);
+  if(!g.getShaderParameter(s,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(s));
+  g.attachShader(program,s);g.deleteShader(s);
+ }
+ shader(g.VERTEX_SHADER,`
+ layout(location=0) in vec3 position;
+ layout(location=1) in vec3 normal;
+ layout(location=2) in vec3 color;
+ layout(location=3) in vec3 surface;
+ uniform vec4 lens,model;
+ uniform vec3 eye;
+ out vec3 p,n,albedo;
+ out vec2 uv;
+ flat out int kind;
+ void main(){
+  mat2 r=mat2(model.z,-model.w,model.w,model.z);
+  vec3 world=position;
+  world.xz=r*position.xz+model.xy;
+  p=world-eye;
+  n=normal;n.xz=r*n.xz;
+  uv=surface.xy;kind=int(surface.z);albedo=color;
+  if(kind==9){p=position;gl_Position=vec4(position.xy,1.,1.);}
+  else gl_Position=vec4(p.xy*lens.xy+vec2(0.,lens.z*p.z),1.0003*p.z-.25,p.z);
+ }`);
+ shader(g.FRAGMENT_SHADER,`
+ precision highp float;
+ in vec3 p,n,albedo;
+ in vec2 uv;
+ flat in int kind;
+ out vec4 pixel;
+ uniform sampler2D sky,wood,road,signboard;
+ uniform float brake;
+ uniform vec4 car,lorry,lens;
+ vec3 pano(vec3 v){
+  return texture(sky,vec2(.538+atan(v.x,v.z)*.15915,.488-asin(clamp(v.y,-1.,1.))*.31831)).rgb;
+ }
+ float shadow(vec2 pt,vec2 radii){
+  vec2 q=pt/radii;
+  return smoothstep(.66,1.04,max(abs(q.x),abs(q.y)));
+ }
+ void main(){
+  if(kind==9){
+   vec3 v=normalize(vec3(p.x/lens.x,(p.y-lens.z)/lens.y,1.));
+   vec3 s=pano(normalize(v*vec3(1.,2.55,1.)));
+   s=mix(vec3(.83,.88,.90),s,smoothstep(-.02,.16,v.y));
+   float ridge=.056+.027*sin(v.x*12.)+.018*cos(36.*v.x)+.008*cos(82.*v.x);
+   s=mix(vec3(.54,.65,.68),s,smoothstep(ridge-.008,ridge+.001,v.y));
+   pixel=vec4(s,1.);return;
+  }
+  vec3 N=normalize(n),V=normalize(-p),L=normalize(vec3(.72,.86,.46));
+  if(dot(N,V)<0.)N=-N;
+  float sun=max(0.,dot(N,L));
+  vec3 light=vec3(.61,.65,.71)+vec3(.56,.51,.39)*sun+.1*N.y;
+  vec3 c=albedo*light;
+  if(kind==1){
+   vec3 asphalt=texture(road,uv).rgb;
+   c=(asphalt-.34)*1.12+vec3(.37,.384,.395);
+   c+=.7*(texture(road,uv*vec2(4.,2.5)).rrr-.34);
+   float cover=texture(wood,vec2(uv.y*.46+.04*sin(8.*uv.y),.24+(uv.x-.3)*.65+.08*cos(4.5*uv.y))).a;
+   c*=1.-.34*cover*smoothstep(-.22,.63,uv.x);
+   c*=.98+.07*sin(uv.x*19.);
+  }else if(kind==2){
+   vec4 leaf=texture(wood,uv);
+   if(leaf.a<.43)discard;
+   c=leaf.rgb*albedo*(1.28-.53*uv.y);
+  }else if(kind==3){
+   c=texture(signboard,uv).rgb*.92;
+  }else if(kind==4||kind==5){
+   vec3 R=reflect(-V,N);
+   vec3 env=pano(R);
+   vec3 hedge=texture(wood,vec2(.5+R.x*1.6,.64-R.y*1.62)).rgb;
+   env=mix(hedge*.62,env,smoothstep(.03,.46,R.y));
+   float fresnel=pow(1.-clamp(dot(N,V),0.,1.),4.);
+   c=mix(c,env,kind==4?.22+.52*fresnel:.08+.34*fresnel);
+   c+=vec3(.99,.88,.65)*pow(max(0.,dot(R,L)),74.);
+  }else if(kind==6){
+   c=albedo+brake*vec3(.58,.095,.035);
+  }else if(kind==7){
+   c=albedo*(.29+texture(road,uv*vec2(4.,1.)).r*1.3);
+   c*=.81+.39*sin(uv.y*3.14);
+  }else if(kind==8){
+   c=albedo;
+  }
+  if(kind==1||kind==8){
+   vec2 d=p.xz-car.xy;
+   d=mat2(car.z,car.w,-car.w,car.z)*d;
+   c*=.39+.61*shadow(d-vec2(-.28,1.95),vec2(1.48,2.95));
+   c*=.32+.68*shadow(p.xz-lorry.xy-vec2(-1.,3.8),vec2(2.85,5.75));
+  }
+  float haze=1.-exp(-.0038*max(0.,p.z-19.));
+  c=mix(c,vec3(.78,.84,.86),haze);
+  pixel=vec4(c,1.);
+ }`);
+ g.linkProgram(program);
+ if(!g.getProgramParameter(program,g.LINK_STATUS))throw Error(g.getProgramInfoLog(program));
+ g.useProgram(program);
+ const loc=name=>g.getUniformLocation(program,name),textures=[];
+ let gone=false;
+ function texture(key,unit,source){
+  const texture=g.createTexture();textures.push(texture);
+  g.uniform1i(loc(key),unit);
+  function upload(img){
+   if(gone)return;
+   g.activeTexture(g.TEXTURE0+unit);g.bindTexture(g.TEXTURE_2D,texture);
+   if(!img)g.texImage2D(g.TEXTURE_2D,0,g.RGBA,1,1,0,g.RGBA,g.UNSIGNED_BYTE,new Uint8Array(key==='sky'?[146,190,224,255]:[66,99,53,0]));
+   else g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,img);
+   g.generateMipmap(g.TEXTURE_2D);
+  }
+  if(source.then){upload();source.then(img=>{if(img)upload(img)})}
+  else upload(source);
+ }
+ texture('sky',0,sky);texture('wood',1,wood);texture('road',2,road);texture('signboard',3,sign);
+ const {sin,cos,PI,max,min}=Math;
+ const vertices=[],zero=[0,0],one=[1,1];
+ function quad(a,b,c,d,hex,m=0,coords=[zero,[1,0],one,[0,1]],normals){
+  const u=b.map((v,i)=>v-a[i]),v=d.map((x,i)=>x-a[i]);
+  const normal=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+  const col=[hex>>16,(hex>>8)&255,hex&255].map(x=>x/255);
+  const corners=[a,b,c,d];
+  for(const i of [0,1,2,0,2,3])vertices.push(...corners[i],...(normals?.[i]||normal),...col,...coords[i],m);
+ }
+ function solid(x,y,z,w,h,d,col,m=0){
+  const pts=Array.from({length:8},(_,i)=>[x+(i&1?w/2:-w/2),y+(i&2?h:0),z+(i&4?d/2:-d/2)]);
+  for(const face of [[0,1,3,2],[4,5,7,6],[1,3,7,5],[0,2,6,4],[2,3,7,6],[0,1,5,4]])quad(...face.map(i=>pts[i]),col,m);
+ }
+ function strip(x,x2,z,z2,col,y=.012){
+  quad([x,y,z],[x2,y,z],[x2,y,z2],[x,y,z2],col,8);
+ }
+ const count=()=>vertices.length/12;
+ quad([-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1],0,9);
+ quad([-10,0,-10],[4.5,0,-10],[4.5,0,520],[-10,0,520],0,1,[[-2.16,-1],[1.7,-1],[1.7,60],[-2.16,60]]);
+ strip(-9.43,-9.24,0,480,0xfad04d);
+ strip(1.82,1.99,0,140,0xf7f6ef);
+ for(let z=0;z<470;z+=15){
+  for(const x of [-5.625,-1.875])strip(x-.09,x+.09,z,z+6,0xe9ebe6);
+  if(z>=135)for(const d of [4,11])strip(1.82,1.99,z+d,z+d+3.5,0xe9ebe6);
+ }
+ quad([4.49,0,139],[4.5,0,139],[49,0,500],[4.49,0,500],0x5b5c5e,8);
+ quad([4.3,.01,139],[4.48,.01,139],[49,.01,500],[48.8,.01,500],0xe9ebe6,8);
+ for(const side of [-1,1]){
+  const x=side<0?-10:4.5,end=side<0?450:139;
+  const edge=z=>x+(side>0?max(0,z-end)*.124:0);
+  for(let z=0;z<480;z+=10){
+   const hill=(z,d)=>[edge(z)+side*d,d<2?-.05:d*(.16+.11*sin(z*.039+side)+.05*cos(z*.14)),z];
+   for(const d of [0,12,24,36,48])quad(hill(z,d),hill(z+10,d),hill(z+10,d+12),hill(z,d+12),0x536331,7);
+  }
+  for(const [h,y,col] of [[.33,.48,0xb7c2c3],[.08,.56,0x687379],[.03,.79,0xf0f0ec]])solid(x,y,end/2,.13,h,end,col);
+  for(let z=1;z<end;z+=4){
+   solid(x+side*.1,0,z,.12,.87,.13,0x9ca5a5);
+   if(z%12===1){
+    solid(x,.79,z,.13,.23,.09,0xf6f7e7);
+    solid(x,.86,z-.05,.11,.08,.04,0xf4af24,8);
+   }
+   if(side<0)for(let k=0;k<4;k++)solid(x-.26,.7,z+k,.29,.88,.06,0x17653d);
+  }
+ }
+ for(const z of [118]){
+  solid(5.2,0,z,.3,8.5,.3,0xaab3b3);
+  solid(2.3,7.3,z,6.1,.29,.3,0xc0c4c6);
+  quad([-1,8.65,z-.26],[5,8.65,z-.26],[5,5.85,z-.26],[-1,5.85,z-.26],0,3);
+ }
+ const green=count();
+ for(const side of [-1,1])for(let row=0;row<3;row++)for(let i=0;i<72;i++){
+  const z=i*5.7+row*1.8+1.7*cos(i*781+side),d=row===0?2.36+1.2*sin(341*i):row*8+2.6*cos(i*67+side),x=side<0?-10-d:4.7+d+max(0,z-139)*.124;
+  const h=row===0?3.05+.77*sin(314*i+side):5+row*3+3.3*sin(i*44+row)+2*cos(i*79+side),w=row===0?3.05:h*(.54+.12*sin(i*41));
+  const y=row===0?-.66:row*.82-1.6,u=(i%2)/2,uv=[[u,0],[u+.5,0],[u+.5,1],[u,1]];
+  const a=side*(.49+.26*sin(i*214));
+  const pt=(s,b)=>[x+s*w*cos(a),y+b*h,z+s*w*sin(a)];
+  quad(pt(-1,1),pt(1,1),pt(1,0),pt(-1,0),row===0?0xe9eddd:0xbfc6bf,2,uv);
+ }
+ const sedan=count();
+ // Body sections: longitudinal position, half width, belt height and roof.
+ const sections=[[-.03,.78,.85,.96],[.13,.91,.94,1.02],[.64,.94,.97,1.075],[1.4,.95,1,1.44],[1.69,.95,1,1.49],[2.45,.95,.97,1.49],[2.8,.95,.94,1.43],[3.58,.94,.86,.98],[4.23,.9,.8,.86],[4.52,.76,.67,.71]];
+ const rings=sections.map(([z,w,b,h])=>{
+  const half=[[w*.89,.19,z],[w,.33,z],[w,.69*b,z],[w*.97,b,z],[w*.92,b+.035,z],[w*.77,h-.048,z],[w*.62,h,z],[0,h+.025,z]];
+  return [...half.slice(0,-1).map(([x,y,z])=>[-x,y,z]),...half.reverse()];
+ });
+ const normals=rings.map((row,i)=>row.map(([x,y,z],j)=>{
+  const left=row[max(0,j-1)],right=row[min(row.length-1,j+1)],a=rings[max(i-1,0)][j],b=rings[min(i+1,rings.length-1)][j];
+  const dx=right[0]-left[0],dy=right[1]-left[1],s=(b[1]-a[1])/(b[2]-a[2]);
+  return [-dy,dx,-dx*s];
+ }));
+ for(let i=0;i<rings.length-1;i++)for(let j=0;j<14;j++){
+  const glass=(i===2||i===6)?j>=4&&j<=9:i>2&&i<6&&(j===4||j===9);
+  const corners=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]];
+  quad(...corners.map(([a,b])=>rings[a][b]),glass?0x152631:0xf3f4f3,glass?4:5,undefined,corners.map(([a,b])=>normals[a][b]));
+ }
+ solid(0,.22,.025,1.62,.73,.11,0xe9ebee,5);
+ solid(0,.21,-.032,1.72,.13,.08,0x1d2123);
+ solid(0,.38,-.045,1.72,.12,.06,0xd7d8d6,5);
+ solid(0,.51,-.042,.49,.16,.03,0x174688);
+ for(let j=0;j<6;j++)solid(j*.06-.15,.55,-.06,.029,.08,.01,0xd6eaf7);
+ solid(0,.74,-.05,.12,.054,.04,0xb3b4b3,5);
+ for(const i of [-1,1]){
+  solid(.61*i,.67,-.061,.49,.136,.05,0x550715);
+  solid(.62*i,.35,-.087,.28,.035,.02,0x991821);
+  solid(i,1,2.97,.25,.12,.17,0xe7eeed,5);
+  solid(.755*i,.97,2.13,.09,.46,.09,0x151f26);
+  for(const z of [.82,3.69]){
+   for(let j=0;j<22;j++){
+    const pt=(k,r,d)=>[i*d,.335+r*sin(k*PI/11),z+r*cos(k*PI/11)];
+    quad(pt(j,.33,.7),pt(j,.33,.97),pt(j+1,.33,.97),pt(j+1,.33,.7),0x19191b);
+    quad(pt(j,.33,.973),pt(j,.21,.973),pt(j+1,.21,.973),pt(j+1,.33,.973),0x151518);
+    quad(pt(j,.21,.973),pt(j,0,.973),pt(j+1,0,.973),pt(j+1,.21,.973),j%2?0xb7bdbe:0x56595d);
+   }
+  }
+  for(let j=0;j<2;j++)solid(i*.61,.71+.055*j,-.092,.42,.028,.023,0x990611,6);
+ }
+ solid(0,1.36,1.23,.61,.035,.08,0x6f0203,6);
+ solid(0,.84,-.044,1.52,.012,.018,0x6f7a7c,5);
+ solid(0,.61,-.051,1.5,.012,.015,0x76828a,5);
+ solid(0,.34,-.065,.76,.035,.021,0x232933);
+ for(const side of [-1,1]){
+  solid(.61*side,.254,-.077,.21,.048,.03,0x868c88,5);
+  solid(side*.965,.65,.315,.035,.124,.4,0xba1219,6);
+ }
+ const truck=count();
+ solid(0,.21,5,2.5,.55,10,0x252928);
+ solid(0,.8,4.2,2.52,3.2,8.4,0xff8938);
+ solid(0,.7,9.7,2.45,2.71,2.4,0xf36c11,5);
+ solid(0,.44,0,2.54,.12,.29,0xb5b7bc);
+ for(const i of [-1,1]){
+  for(let j=0;j<24;j++)solid(i*1.275,.9,j*.35,.044,3,.06,0xc76520);
+  for(const z of [1,2,7,10])solid(i*.96,.02,z,.55,.88,.92,0x141619);
+  solid(i*.88,.58,-.12,.6,.18,.11,0xd12b17);
+  for(const x of [.06,.61,1.23])solid(i*x,.82,-.06,.045,3.19,.08,0xd1d2cb);
+  for(let j=0;j<6;j++){
+   solid(i*.41,1.1+j*.48,-.067,.32,.034,.036,0x939699);
+   solid(i*.87,1.1+j*.48,-.069,.18,.045,.04,0xdfd1bf);
+  }
+  for(let j=0;j<6;j++)solid(i*1.18,.92+j*.51,-.1,.085,.29,.05,0xf5ebca);
+ }
+ solid(0,.54,-.15,.49,.22,.08,0xffcb43);
+ const end=count();
+ const buffer=g.createBuffer();
+ g.bindBuffer(g.ARRAY_BUFFER,buffer);g.bufferData(g.ARRAY_BUFFER,new Float32Array(vertices),g.STATIC_DRAW);vertices.length=0;
+ for(let i=0;i<4;i++){g.enableVertexAttribArray(i);g.vertexAttribPointer(i,3,g.FLOAT,false,48,i*12)}
+ g.enable(g.DEPTH_TEST);g.depthFunc(g.LEQUAL);
+ const lens=loc('lens'),eye=loc('eye'),brake=loc('brake'),car=loc('car'),lorry=loc('lorry'),model=loc('model');
+ canvas.setAttribute('aria-hidden','true');canvas.style.position='absolute';canvas.style.inset='0';hud.style.position='relative';hud.before(canvas);
+ return {
+  paint(W,H,Y,F,height,dist,t,sedanPose,offset,lights,quality){
+   const scale=min(1.33,1536/W,hud.width/W)*quality;
+   const w=Math.round(W*scale),h=Math.round(H*scale);
+   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;g.viewport(0,0,w,h)}
+   const {x,gap,angle}=sedanPose;
+   const s=[x+.42,gap+offset,cos(angle),sin(angle)],b=[-3.33,50+t*16-dist+offset,1,0];
+   g.uniform4f(lens,2*F/W,2*F/H,1-2*Y/H,0);g.uniform3f(eye,-.42,height,dist-offset);
+   g.uniform4f(car,...s);g.uniform4f(lorry,...b);g.uniform1f(brake,+lights);
+   g.clear(g.DEPTH_BUFFER_BIT);
+   function draw(from,to,pose){g.uniform4f(model,...pose);g.drawArrays(g.TRIANGLES,from,to-from)}
+   draw(sedan,truck,[x,gap+dist,s[2],s[3]]);
+   draw(truck,end,[-3.75,50+t*16,1,0]);
+   draw(6,green,[0,0,1,0]);draw(green,sedan,[0,0,1,0]);draw(0,6,[0,0,1,0]);
+  },
+  lost:()=>g.isContextLost(),
+  dispose(){
+   gone=true;g.deleteBuffer(buffer);textures.forEach(tex=>g.deleteTexture(tex));g.deleteProgram(program);canvas.remove();
+   g.getExtension('WEBGL_lose_context')?.loseContext();
+  }
+ };
+}
+
+// A short, deterministic longitudinal simulation. Positions in metres refer to
+// the ego front bumper and the sedan's rear bumper. No steering input.
+function driveTruck(box,preview,reduced){
+ if(box.open)return;
+ const q=s=>box.querySelector(s),screen=q('canvas'),result=q('.result'),pause=q('.pause');
+ const {sin,cos,PI,max,min,abs}=Math,clamp=x=>max(0,min(1,x)),ease=x=>clamp(x)**2*(3-2*clamp(x));
+ const origin=preview.getBoundingClientRect();
+ showDialog('cab');
+ const bounds=box.getBoundingClientRect();
+ if(!reduced)box.animate([{transform:'translate('+(origin.x+origin.width/2-innerWidth/2)+'px,'+(origin.y+origin.height/2-innerHeight/2)+'px) scale('+origin.width/bounds.width+')',opacity:.72},{transform:'none',opacity:1}],{duration:570,easing:'cubic-bezier(.2,.8,.2,1)'});
+ let c=screen.getContext('2d'),W,H=600,X,Y,F,eye,dist,speed,t,arrival,paused,done,closest,reaction,accel;
+ let frame,last,seed=13,back;
+ const random=()=>((seed=seed*16807%2147483647)/2147483647);
+ const boxFill=(x,y,w,h,col,r=0)=>{
+  c.fillStyle=col;if(!r)c.fillRect(x,y,w,h);else{c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
+ };
+ const path=(pts,col,width=0)=>{
+  c.beginPath();for(const p of pts)c.lineTo(...p);
+  if(width){c.strokeStyle=col;c.lineWidth=width;c.stroke()}else{c.fillStyle=col;c.fill()}
+ };
+ const oval=(x,y,w,h,col)=>{c.beginPath();c.ellipse(x,y,w,h,0,0,2*PI);c.fillStyle=col;c.fill()};
+ function grad(a,b,...stops){
+  const g=c.createLinearGradient(0,a,0,b);stops.forEach((v,i)=>g.addColorStop(i/(stops.length-1),v));return g;
+ }
+ function halo(x,y,r,col){
+  const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,col.slice(0,7)+'00');boxFill(x-r,y-r,r*2,r*2,g);
+ }
+ function txt(s,x,y,size,color='#fff',weight=650){
+  c.font=weight+' '+size+'px Manrope, sans-serif';c.textAlign='center';c.fillStyle=color;c.fillText(s,x,y);
+ }
+ function cache(w,h,draw){
+  const target=document.createElement('canvas'),old=c;
+  target.width=Math.ceil(w);target.height=h;c=target.getContext('2d');draw();c=old;return target;
+ }
+ // Build small reusable foliage, asphalt and sign textures once at entry.
+ let trees,panorama;
+ const load=name=>new Promise(resolve=>{
+  const img=new Image();
+  img.onload=()=>resolve(img);img.onerror=()=>resolve(null);
+  img.src='assets/media/'+name+'.jpg';
+ });
+ const sky=load('sky').then(img=>panorama=img);
+ const wood=load('woodland').then(img=>{
+  if(!img)return null;
+  const atlas=cache(img.width,img.height,()=>{
+   c.drawImage(img,0,0);
+   const pixels=c.getImageData(0,0,img.width,img.height),d=pixels.data;
+   for(let i=0;i<d.length;i+=4)if(d[i+2]>d[i+1]+8){
+    d[i]=66;d[i+1]=88;d[i+2]=36;d[i+3]=0;
+   }
+   c.putImageData(pixels,0,0);
+  });
+  trees=[0,1].map(i=>cache(384,384,()=>c.drawImage(atlas,i*512,0,512,512,0,0,384,384)));
+  return atlas;
+ });
+ const road=cache(512,256,()=>{
+  const im=c.createImageData(512,256);
+  for(let i=0;i<im.data.length;i+=4){
+   const x=(i/4%512)/512,l=87+random()*16-8*Math.cos((x-.5)*4*PI)**6+sin(x*42)*2;
+   im.data.set([l-4,l,l+4,255],i);
+  }
+  c.putImageData(im,0,0);
+ });
+ const sign=cache(600,280,()=>{
+  boxFill(0,0,600,280,'#007557',14);boxFill(6,6,588,268,'white',12);boxFill(14,14,572,252,'#007153',8);
+  c.lineJoin='round';
+  // 出口 in strokes so the sign works even without CJK system fonts.
+  for(const p of [[[114,46],[114,169]],[[65,56],[65,100],[163,100],[163,56]],[[55,121],[55,169],[173,169],[173,121]],[[225,56],[344,56],[344,165],[225,165],[225,50]]])path(p,'white',12);
+  txt('E X I T   4 2',201,231,45);
+  path([[415,202],[538,79]],'white',24);
+  path([[442,70],[547,70],[547,175]],'white',24);
+ });
+ let engine,slow=0,quality=1;
+ try{engine=highway3D(screen,road,sign,sky,wood)}catch(e){console.warn('Using canvas fallback',e)}
+ box.dataset.renderer=engine?'webgl':'canvas';
+ function resize(){
+  const b={width:screen.clientWidth,height:screen.clientHeight};
+  if(!b.height)return;
+  W=H*b.width/b.height;X=W/2;
+  const scale=min(1.65,1600/W,Math.max(1,b.height*devicePixelRatio/H));
+  screen.width=Math.round(W*scale);screen.height=Math.round(H*scale);
+  c.setTransform(screen.width/W,0,0,screen.height/H,0,0);c.lineJoin='round';
+  seed=733;
+  back=cache(W,600,()=>{
+   boxFill(0,0,W,600,grad(0,340,'#4e8ec3','#91c7ea','#e6ede8','#ffe4bd'));
+   for(let i=0;i<33;i++){
+    const x=random()*W,y=random()*190;
+    for(let j=0;j<38;j++)oval(x+random()*168,y+random()*15,10+random()*67,random()*14,'#fffef518');
+   }
+   halo(W*.76,130,260,'#fff1c58c');
+   for(let i=0;i<5;i++){
+    const pts=[[0,600]];
+    for(let x=0;x<W+5;x+=3){
+     const u=x/W;
+     pts.push([x,206+i*17-abs(u-.5)*100+26*sin(11*u+i*4)+13*sin(21*u+i)+6*sin(52*u)+random()*6]);
+    }
+    pts.push([W,600]);path(pts,['#93b7c1','#82a8af','#709998','#598482','#507468'][i]);
+   }
+  });
+  paint();
+ }
+ // Perspective with a small left offset for the driver. Z moves down the road.
+ const P=(x,z,h=0)=>[X+(x+.42)*F/max(.3,z),Y+(eye-h)*F/max(.3,z)];
+ function strip(left,right,a,b,h,color){
+  path([P(left,a,h),P(right,a,h),P(right,b,h),P(left,b,h)],color);
+ }
+ function environment(){
+
+  if(panorama){
+   c.drawImage(panorama,886,248,448,245,0,0,W,Y+1);
+   const hills=[[0,Y+1]];
+   for(let x=0;x<W+4;x+=4)hills.push([x,Y-21+9*sin(.015*x)+4*sin(.055*x)+2*sin(x)]);
+   hills.push([W,Y+1]);path(hills,'#91a7a5');
+  }
+  else c.drawImage(back,0,Y-255);
+  boxFill(0,Y,W,H,grad(Y,Y+150,'#82977d','#84904b','#667836'));
+  const start=max(2,eye*F/(H-Y));
+  // Scroll a perspective texture in world coordinates, not in frame time.
+  for(let y=Math.floor(Y);y<H;y+=2){
+   const z=eye*F/max(1,y+1-Y),w=3.75*F/z;
+   const u=X+.42*F/z-w/2;
+   c.drawImage(road,0,((dist+z)*31)%255,512,1,u-2*w,y,w*3,2);
+  }
+  strip(-10.2,-9.375,start,400,0,'#616767');
+  strip(1.875,4.42,start,400,0,'#65686a');
+  for(const x of [-7.5,-3.75,0]){
+   for(const a of [-.87,.87])strip(x+a-.19,x+a+.19,start,300,0,'#161b201a');
+   strip(x-1.865,x-1.77,start,300,0,'#11191e45');
+  }
+  for(const x of [-5.625,-1.875])for(let i=-1;i<17;i++){
+   const z=i*15-dist%15;if(z+6>start)strip(x-.15,x,max(start,z),z+6,0,'#e9ebdf');
+  }
+  strip(-9.4,-9.22,start,350,0,'#ffd44a');
+  const exit=max(start,139-dist);
+  strip(1.79,1.94,start,exit,0,'#f8f6e8');
+  for(let z=exit;z<300;z+=7)strip(1.79,1.94,z,z+3.4,0,'#f8f6e8');
+  const edge=z=>4.35+max(0,dist+z-139)*.16;
+  path([P(4.3,exit),P(edge(exit),exit),P(edge(400),400),P(4.3,400)],'#626665');
+  path([P(edge(exit),exit),P(edge(400),400)],'#edeee1',2);
+  for(let z=18-dist%18;z<160;z+=18){
+   if(z<start)continue;
+   const shade=side=>P(side,z+.85*side);
+   path([P(-10,z-3),shade(-5),P(-9,z+5)],'#06170f22');
+   if(trees&&z<exit){
+    const [u,v]=P(.96,z),w=8*F/z;
+    c.save();c.globalAlpha=.31;c.globalCompositeOperation='multiply';
+    c.drawImage(trees[0],u-w*.5,v,w,w*.18);c.restore();
+   }
+  }
+  for(const side of [-1,1]){
+   const x=side<0?-10.2:4.8;
+   if(trees)for(let j=1;j>=0;j--)for(let i=34;i>=0;i--){
+    const k=Math.floor(dist/6)+i,z=k*6-dist;
+    if(z<2)continue;
+    const drift=side>0?max(0,dist+z-139)*.16:0;
+    const [u,v]=P(x+side*(4+j*9+2*sin(k)+drift),z);
+    const size=(6+2*sin(k*78)+j*5+sin(k*5))*F/z;
+    if(u+size<0||u-size>W)continue;
+    c.drawImage(trees[(k+j)%2],u-size*.5,v-size*1.28,size,size*1.32);
+    if(!j){
+     const w=size*.52;
+     c.drawImage(trees[(k+1)%2],u-w*.66,v-w*.34,w*1.4,w*.41);
+    }
+   }
+   const end=side<0?300:exit;
+   if(end>start){
+    const panel=(a,b,color)=>path([P(x,start,a),P(x,start,b),P(x,end,b),P(x,end,a)],color);
+    for(let z=4-dist%4;z<min(180,end);z+=4){
+     if(z<start)continue;
+     const [a,b]=P(x,z,.83),r=F/z;
+     boxFill(a,b,.12*r,.83*r,'#5a6668');
+     boxFill(a,b,.052*r,.83*r,'#adb6b7');
+     if(side<0)boxFill(a,b-.86*r,.22*r,.95*r,'#196649');
+    }
+    panel(.47,.83,'#65747a');panel(.59,.71,'#a8b7b9');panel(.78,.83,'#e1e2d6');panel(.48,.52,'#d7ddd7');
+    for(let z=12-dist%12;z<min(140,end);z+=12){
+     if(z<start)continue;
+     const [a,b]=P(x,z,.99),r=F/z;
+     boxFill(a,b,.15*r,.2*r,'#f3f5e1');boxFill(a,b+.03*r,.13*r,.1*r,'#ffa925');
+    }
+   }
+  }
+  const z=118-dist;
+  if(z>2){
+   const r=F/z,[u,v]=P(5.3,z,8.35);
+   boxFill(u,v,.29*r,r*8.35,'#535857');boxFill(u,v,.14*r,r*8.35,'#c7cecb');
+   boxFill(u-6*r,v+.42*r,6.35*r,.24*r,'#979e9f');
+   c.drawImage(sign,u-6.3*r,v-.35*r,6*r,2.8*r);
+   if(z>6)strip(-1,4.4,z+1,z+2,0,'#1e2c3b39');
+  }
+  halo(X,Y,W*.36,'#e1ebdf55');
+ }
+ function lorry(x,z){
+  const [u,v]=P(x,z),r=F/z;
+  c.save();c.translate(u,v);c.scale(r,r);
+  oval(0,0,1.65,.17,'#1b2527b0');
+  boxFill(-1.16,-.95,2.32,.93,'#151921');
+  boxFill(-1.27,-4,2.54,3.54,'#803920');
+  boxFill(-1.2,-3.92,2.4,3.17,grad(-4,-.7,'#fba156','#d36a2d','#b15626'));
+  for(const i of [-1,1]){
+   boxFill(.7*i-.4,-.64,.8,.18,'#d72f21');
+   for(const d of [.04,.45,1.12])boxFill(d*i,-3.92,.045,3.16,'#c6b8a4');
+   for(let j=0;j<6;j++)boxFill(1.2*i,-3.88+j*.56,.07,.29,'#ffeede');
+  }
+  boxFill(-.25,-.67,.5,.21,'#e5a84b');
+  c.restore();
+ }
+ // The sedan rotates into the lane. Project the silhouette, side glass, roof
+ // and rear separately so the visible side changes during the manoeuvre.
+ function sedan(x,z,angle,braking){
+  const u=cos(angle),v=sin(angle);
+  const local=(a,b,h)=>P(x+a*u+b*v,z+b*u-a*v,h);
+  const body=(ps,col,w)=>path(ps.map(p=>local(...p)),col,w);
+  const side=(x+.42)*u-z*v<0?1:-1;
+  body([[-1,-.2,0],[1.1,-.2,0],[1.4,4.7,0],[-1,4.7,0]],'#171a20a1');
+  for(const b of [.82,3.8]){
+   const [a,y]=local(.83*side,b,.32),r=F/(z+b);
+   oval(a,y,r*.2,r*.33,'#161c21');oval(a,y,.11*r,.18*r,'#6a727b');
+  }
+  const [a,b]=local(0,0,1.1),r=F/z;
+  const wall=(pts,col)=>body(pts.map(([w,d,h])=>[w*side,d,h]),col);
+  wall([[.9,0,.24],[.94,3.9,.24],[.84,4.6,.47],[.85,4.3,.96],[.67,2.8,1.47],[.69,1.5,1.48],[.89,0,1]],grad(b-r*.25,b+.85*r,'#f3f5ef','#9fa9ae','#596772'));
+  wall([[.84,.85,1],[.7,1.57,1.43],[.69,2.7,1.43],[.85,3.59,.98]],'#1f303e');
+  body([[-.69,1.53,1.45],[.69,1.53,1.45],[.63,2.68,1.48],[-.63,2.68,1.48]],'#f6f7ed');
+  body([[-.86,.42,1.04],[-.7,1.51,1.46],[.7,1.51,1.46],[.86,.42,1.04]],grad(b-.5*r,b,'#7c9aa9','#1e303e','#1b232c'));
+  for(let i=1;i<7;i++)body([[-.67,.43+i*.13,1.05+i*.05],[.67,.43+i*.13,1.05+i*.05]],'#bfd6e62b',.7);
+  body([[-.91,0,.98],[-.86,.42,1.04],[.86,.42,1.04],[.91,0,.98]],'#fafaf5');
+  for(const i of [-1,1])body([[.94*i,2.8,1.05],[1.05*i,2.8,1.15],[1.15*i,2.8,1.14],[1.12*i,2.8,1.02]],'#b2c1ca');
+  for(const i of [1.01,3.54]){
+   const [u,v]=local(.95*side,i,.33),scale=F/(z+i);
+   oval(u,v,scale*.156,scale*.31,'#151921');oval(u,v,scale*.084,scale*.21,'#869099');
+  }
+  c.save();c.translate(a,b);c.scale(r,r);
+  boxFill(-.92,.1,1.84,.8,grad(.1,.9,'#e5e9e9','#cdd6dc','#f3f3ec','#929ea6'),.13);
+  boxFill(-.83,.77,1.66,.15,'#2e3439',.06);
+  boxFill(-.55,.47,1.1,.022,'#88939b');
+  boxFill(-.23,.51,.46,.15,'#124ca2',.015);
+  txt('A·6D 42',0,.627,.112);
+  oval(0,.29,.066,.049,'#626d76');oval(0,.29,.044,.031,'#e3eaed');
+  for(const i of [-1,1]){
+   c.save();c.scale(i,1);
+   path([[.23,.28],[.9,.16],[.88,.41],[.38,.42]],'#65141c');
+   path([[.28,.29],[.86,.22],[.79,.35],[.4,.36]],braking?'#ff3b23':'#c92d26');
+   boxFill(.52,.72,.24,.036,'#8d1d1b');
+   if(braking){
+    halo(.66,.32,.5,'#ff2600ad');boxFill(.43,.285,.37,.036,'#ffdcc0');
+   }
+   c.restore();
+  }
+  if(braking)boxFill(-.29,-.31,.58,.035,'#ff342a');
+  c.restore();
+ }
+ let approach;
+ const cut=3.65,cruise=80/3.6;
+ function traffic(){
+  const time=max(0,t-cut),braking=min(1.7,time);
+  // Integrate the car's deceleration once, then coast to the off-ramp.
+  const rear=16+t*cruise-3.55*braking**2-7.1*braking*(time-braking);
+  const bend=clamp((rear-139)/28);
+  return {x:-3.75*(1-ease(time/1.26))+bend*bend*4.5,gap:rear-dist,angle:.22*sin(PI*clamp(time/1.26))+.2*bend};
+ }
+ function cab(inset,gap){
+  c.save();c.translate(0,inset);
+  const gleam=c.createLinearGradient(0,0,W,0);
+  gleam.addColorStop(0,'#0008127a');gleam.addColorStop(.24,'#142d3600');gleam.addColorStop(.79,'#fffada11');gleam.addColorStop(1,'#1119216a');
+  boxFill(0,0,W,475,gleam);
+  path([[W*.72,0],[W*.88,0],[W*.61,466],[W*.52,466]],'#fff9e50b');
+  path([[W*.34,452],[W*.84,441],[W,394],[W,444]],'#e4edec16');
+  // Windscreen tint, pillars, mirrors and the instrument binnacle.
+  boxFill(0,0,W,105,grad(0,105,'#021d3666','#0c384400'));
+  path([[0,0],[W,0],[W,16],[X,8],[0,20]],'#121b24');
+  for(const side of [0,1]){
+   c.save();if(side){c.translate(W,0);c.scale(-1,1)}
+   const trim=c.createLinearGradient(0,0,W*.06,0);
+   for(const [k,v] of [[0,'#02060b'],[.47,'#181e24'],[.72,'#393f46'],[.76,'#13181d'],[1,'#10151d']])trim.addColorStop(k,v);
+   path([[0,0],[W*.054,0],[W*.021,510],[0,540]],trim);
+   path([[W*.053,0],[W*.064,0],[W*.029,510],[W*.021,510]],'#354354');
+   if(W>690){
+    boxFill(0,246,76,15,grad(246,261,'#747679','#13171d','#181921'),5);
+    boxFill(17,167,84,206,grad(167,373,'#434951','#070a0d','#0d131b'),20);
+    for(const [y,h] of [[174,141],[320,45]]){
+     c.save();c.beginPath();c.roundRect(24,y,71,h,12);c.clip();c.translate(24,y);c.scale(1,h/141);
+     boxFill(0,0,71,141,grad(0,141,'#749abc','#bad5dd','#394d2f','#334c24','#516937'));
+     path([[0,141],[41,61],[71,82],[71,141]],'#565b60');
+     path([[4,141],[41,61],[10,141]],'#c5cbc6');
+     path([[0,102],[41,61],[0,94]],'#979f9d');
+     for(let j=0;j<7;j++){
+      const v=(j+dist%15/15)/7;
+      boxFill(32-18*v,61+94*v*v,1+v*1.5,9*v,'#d7dcde');
+     }
+     path([[71,0],[58,8],[53,48],[50,141],[71,141]],grad(0,141,'#558bb0','#1b5180','#082139'));
+     for(let j=0;j<12;j++)boxFill(58+j,25,1,80,'#3f6587');
+     boxFill(0,0,71,141,grad(0,141,'#93b7d04a','#acbcc425','#070f2077'));c.restore();
+    }
+   }
+   c.restore();
+  }
+  const dash=grad(458,600,'#4e5861','#1c252f','#0a121a','#172330');
+  path([[0,454],[W*.26,461],[W*.65,463],[W,451],[W,600],[0,600]],dash);
+  for(const x of [W*.22,W*.78]){
+   path([[x-40,466],[x+45,450],[x+W*.15,447]],'#141c28',5);
+   path([[x-W*.14,451],[x+W*.14,444]],'#131a1c',4);
+  }
+  path([[0,464],[W*.22,469],[W*.42,470],[W,459]],'#858782',1.7);
+  for(const x of [X-345,X+231])for(let i=0;i<6;i++)path([[x-12+i*2,471+i*3],[x+129-i*2,471+i*3]],'#171d24',2);
+  boxFill(0,509,W,3,'#748493');boxFill(0,514,W,4,'#10232e');
+  for(const x of [X-340,X+265])for(let i=0;i<8;i++)boxFill(x,530+i*6,74,3,'#060b11',2);
+  boxFill(X-194,470,388,173,grad(470,555,'#79818b','#1d252c','#101318'),55);
+  boxFill(X-191,475,382,173,grad(475,590,'#0f1318','#131921','#192029'),55);
+  boxFill(X-176,493,352,131,'#020a11',28);
+  for(const side of [-1,1]){
+   const x=X+side*111;
+   for(let i=0;i<=44;i++){
+    const a=PI*(.8+1.4*i/44),r=i%4?44:39;
+    path([[x+ 49*cos(a),558+ 49*sin(a)],[x+r*cos(a),558+r*sin(a)]],i<speed*1.25?'#73e5ff':'#495e6d',i%4?1:3);
+   }
+   for(let j=0;j<7;j++){
+    const u=PI*(.8+1.4*j/6);txt(String(j*(side<0?20:5)),x+34*cos(u),561+34*sin(u),8,'#dce4ec');
+   }
+   const a=PI*(.8+1.4*(side<0?speed*3.6/130:.35+accel*.06));
+   path([[x,558],[x+40*cos(a),558+40*sin(a)]],'#ff6a42',3);oval(x,558,6,6,'#6794a7');
+  }
+  txt(String(Math.round(speed*3.6)),X,558,53);txt('km/h',X,582,15,'#bde6fc');
+  c.lineCap='round';
+  const ring=c.createRadialGradient(X,714,223,X,714,261);
+  for(const [k,col] of [[0,'#06080b'],[.35,'#171c20'],[.66,'#282d31'],[.85,'#54585a'],[1,'#090d0e']])ring.addColorStop(k,col);
+  for(const [w,col] of [[39,'#070a0c'],[36,ring]]){
+   c.beginPath();c.arc(X,714,242,PI*1.1,PI*1.9);c.strokeStyle=col;c.lineWidth=w;c.stroke();
+  }
+  c.setLineDash([2,4]);c.beginPath();c.arc(X,714,228,PI*1.1,PI*1.9);c.strokeStyle='#7d7978';c.lineWidth=1;c.stroke();
+  c.restore();
+  if(inset<20){
+   const danger=gap<12&&t>cut&&t<8;
+   if(danger&&!done)boxFill(0,0,W,118,grad(0,118,'#bb1b156e','#dc2d1600'));
+   const message=t<cut?'Right lane   ·   Truck':(danger?'Cut-in':'White sedan')+'   ·   '+max(0,gap).toFixed(1)+' m';
+   if(!done){boxFill(X-119,35,238,38,danger?'#921e10e8':'#051e32be',19);txt(paused?'Paused':message,X,61,18)}
+  }
+ }
+ function paint(){
+  if(!W||!box.open)return;
+  const a=1-ease(arrival),car=traffic(),offset=1.6+a*9;
+  F=min(850,W*.78)*(1-.13*a);eye=2.41+a*3.6;
+  Y=235-94*a+accel*1.4+(reduced?0:.6*sin(dist*.58));
+  if(engine){
+   c.clearRect(0,0,W,H);
+   engine.paint(W,H,Y,F,eye,dist,t,car,offset,t>cut&&t<cut+1.7,quality);
+   if(t>cut&&t<cut+1.7&&car.gap<21){
+    for(const i of [-1,1]){
+     const [a,b]=P(car.x+i*.61,car.gap+offset,.75);
+     halo(a,b,.51*F/(car.gap+offset),'#ff340081');
+    }
+   }
+  }else{
+   environment();
+   lorry(-3.75,50+t*16-dist+offset);
+   sedan(car.x,car.gap+offset,car.angle,t>cut&&t<cut+1.7);
+  }
+  cab(a*205,car.gap);
+  if(a>.01){
+   const zoom=1+.64*(1-a);
+   c.save();c.globalAlpha=a;c.translate(X,H/2);c.scale(zoom,zoom);
+   c.drawImage(preview,0,0,preview.width,456,-X,-H/2,W,H);c.restore();
+  }
+  box.dataset.speed=Math.round(speed*3.6);
+ }
+ const held=new Map(),buttons=[...box.querySelectorAll('[data-pedal]')];
+ function controls(){
+  for(const b of buttons)b.classList.toggle('on',[...held.values()].includes(b.dataset.pedal));
+ }
+ function clear(){held.clear();controls()}
+ function finish(hit){
+  done=true;clear();pause.disabled=true;
+  const title=document.createElement('strong');
+  title.textContent=hit?'Collision':'Cut-in avoided';
+  const timing=reaction==null?'No braking':reaction<0?'Braked before the cut-in':'Braked '+reaction.toFixed(2)+' s after the cut-in';
+  q('[role=status]').replaceChildren(title,timing+' · Minimum gap '+max(0,closest).toFixed(1)+' m');
+  result.hidden=false;box.dataset.state=hit?'collision':'clear';
+  if(hit&&approach){
+   q('[role=status]').append(document.createElement('br'),'Replay · just before impact');
+   [t,dist,speed]=approach;
+  }
+  q('.result button').focus({preventScroll:true});
+ }
+ function step(dt){
+  t+=dt;
+  const pedals=[...held.values()],brake=pedals.includes('brake');
+  if(brake&&reaction==null)reaction=t-cut;
+  const goal=brake?-7.4:pedals.includes('gas')?2.45:0;
+  accel+=(goal-accel)*(1-Math.exp(-dt*12));
+  const next=max(0,min(96/3.6,speed+accel*dt));
+  dist+=(speed+next)*dt/2;speed=next;
+  const {gap,x}=traffic();
+  if(abs(x)<2.13){
+   if(gap>5.85)approach=[t,dist,speed];
+   closest=min(closest,gap);
+   if(gap<=0){finish(true);return}
+  }
+  if(t>=8.8)finish(false);
+ }
+ function loop(now){
+  if(!box.open||done||paused)return;
+  let dt=min(.12,(now-last)/1000);
+  if(dt>=.022){
+   // Lower the 3D resolution independently of the instruments. On machines
+   // without hardware acceleration, keep the same physics in the 2D renderer.
+   if(engine){
+    slow=dt>.062?slow+1:max(0,slow-1);
+    if(slow>=5&&quality===1){quality=.66;slow=0}
+    if(engine.lost()||slow>=7){
+     engine.dispose();engine=null;box.dataset.renderer='canvas';
+    }
+   }
+   last=now;
+   if(arrival<1)arrival=min(1,arrival+dt/1.05);
+   else while(dt>0&&!done){const h=min(dt,1/90);step(h);dt-=h}
+   paint();
+  }
+  if(!done)frame=requestAnimationFrame(loop);
+ }
+ function toggle(){
+  if(done)return;
+  paused=!paused;clear();pause.textContent=paused?'Resume':'Pause';
+  box.dataset.state=paused?'paused':'running';cancelAnimationFrame(frame);paint();
+  if(!paused){last=performance.now();frame=requestAnimationFrame(loop)}
+ }
+ function restart(){
+  cancelAnimationFrame(frame);clear();closest=Infinity;reaction=null;
+  approach=null;speed=cruise;t=dist=accel=0;paused=done=false;result.hidden=true;
+  pause.disabled=false;pause.textContent='Pause';pause.focus({preventScroll:true});box.dataset.state='running';
+  last=performance.now();paint();frame=requestAnimationFrame(loop);
+ }
+ const ctl=new AbortController(),on=(target,event,fn)=>target.addEventListener(event,fn,{signal:ctl.signal});
+ for(const b of buttons){
+  on(b,'keydown',e=>{if(e.code==='Enter'||e.code==='Space'){e.preventDefault();e.stopPropagation();if(!paused&&!done)held.set(e.code,b.dataset.pedal);controls()}});
+  on(b,'contextmenu',e=>e.preventDefault());
+  on(b,'pointerdown',e=>{
+   if(done||paused||e.button!==0)return;
+   b.setPointerCapture(e.pointerId);held.set(e.pointerId,b.dataset.pedal);controls();
+  });
+  for(const event of ['pointerup','pointercancel','lostpointercapture'])on(b,event,e=>{held.delete(e.pointerId);controls()});
+ }
+ function key(e){
+  const pedal={ArrowDown:'brake',KeyS:'brake',ArrowUp:'gas',KeyW:'gas',Space:'brake'}[e.code];
+  if(e.code==='KeyR'&&e.type==='keydown'&&!e.repeat)restart();
+  if(!pedal||e.metaKey||e.ctrlKey||e.altKey)return;
+  e.preventDefault();
+  if(e.type==='keyup')held.delete(e.code);
+  else if(!done&&!paused)held.set(e.code,pedal);
+  controls();
+ }
+ on(box,'keydown',key);on(box,'keyup',key);
+ on(pause,'click',toggle);on(q('.restart'),'click',restart);on(q('.result button'),'click',restart);
+ on(window,'blur',clear);on(document,'visibilitychange',()=>{if(document.hidden&&!paused&&!done)toggle()});
+ on(window,'resize',resize);
+ on(box,'close',()=>{cancelAnimationFrame(frame);ctl.abort();engine?.dispose();clear();screen.width=1;screen.height=1;result.hidden=true});
+ arrival=reduced?1:0;restart();resize();
+ Promise.all([wood,sky]).then(()=>{if(!ctl.signal.aborted&&paused)paint()});
+}
+
 // Each exhibit owns its clock. A paused or offscreen exhibit schedules no frames.
 (()=>{
  const {sin,cos,PI,max,min,abs}=Math,clamp=(x,a,b)=>min(b,max(a,x));
@@ -1751,8 +2502,8 @@ const companion=(()=>{
   const slider=get('input'),out=get('output'),play=get('.lab-play'),video=get('video');
   const name=root.closest('.pub').querySelector('h3').textContent;
   let active=false,paused=reduced.matches||!!navigator.connection?.saveData,clock=0,phase=0,raf=0,prev=0;
-  const homeYaw=video ? -.39:kind==='dual'?.34:.145,homePitch=video ? .43:kind==='dual'?.67:.52;
-  let cloud,centers,backdrop,yaw=homeYaw,pitch=homePitch,drag,loading=false;
+  const homeYaw=video ? -.39:kind==='dual'?.34:-.155,homePitch=video ? .43:kind==='dual'?.67:.34;
+  let cloud,centers,layer,pixels,dirty=true,auto=true,yaw=homeYaw,pitch=homePitch,drag,loading=false;
   function line(a,b,color,width=2){
    c.beginPath();c.moveTo(...a);c.lineTo(...b);c.strokeStyle=color;c.lineWidth=width;c.stroke();
   }
@@ -1781,21 +2532,36 @@ const companion=(()=>{
    disk(x,y,r,g);
   }
   function room(){
-   if(backdrop){c.drawImage(backdrop,0,0,720,396);return}
    if(!centers)return;
    fit();glow(350,165,350,'#166bab70');
    for(let i=-6;i<=8;i++){
     line(project([i*.1,.19,-.22]),project([i*.1,.19,1.52]),'#658bb328',1);
     line(project([-.65,.19,.1*i+.6]),project([.7,.19,.1*i+.6]),'#658bb328',1);
    }
-   // Reproject only when the viewer orbits. Keep the 24k-point room cached between steps.
-   for(let i=0;i<cloud.length;i+=6){
-    const [x,y]=project([cloud[i]/255-.5,cloud[i+1]/255-.5,cloud[i+2]/170]);
-    c.fillStyle='rgba('+(13+cloud[i+3]*.88)+','+(59+cloud[i+4]*.88)+','+(110+cloud[i+5]*.85)+',.78)';
-    c.fillRect(x,y,2,2);
+   // Draw all samples into one reusable RGBA buffer. Fractional coverage
+   // of the four edges keeps slow rotations smooth between pixel centers.
+   if(dirty){
+    const data=pixels.data,w=pixels.width,h=pixels.height;
+    data.fill(0);
+    for(let i=0;i<cloud.length;i+=6){
+     const x=cloud[i],y=cloud[i+1],z=cloud[i+2];
+     const u=(360+zoom*(z*cy+x*sy))*1.5-1.5;
+     const v=(origin+zoom*(y*cp+(x*cy-z*sy)*sp))*1.5-1.5;
+     if(u<0||v<0||u>=w-4||v>=h-4)continue;
+     const ix=u|0,iy=v|0,fx=u-ix,fy=v-iy;
+     for(let row=0;row<4;row++){
+      const opacity=203*(row===0?1-fy:row===3?fy:1);
+      let j=((iy+row)*w+ix)*4;
+      for(let col=0;col<4;col++,j+=4){
+       const a=opacity*(col===0?1-fx:col===3?fx:1);
+       if(a<data[j+3])continue;
+       data[j]=cloud[i+3];data[j+1]=cloud[i+4];data[j+2]=cloud[i+5];data[j+3]=a;
+      }
+     }
+    }
+    layer.putImageData(pixels,0,0);dirty=false;
    }
-   backdrop=document.createElement('canvas');backdrop.width=canvas.width;backdrop.height=canvas.height;
-   backdrop.getContext('2d').drawImage(canvas,0,0);
+   c.drawImage(layer.canvas,0,0,720,396);
   }
   function replay(){
    room();
@@ -1818,13 +2584,10 @@ const companion=(()=>{
    c.strokeStyle='#9ffffdc9';c.stroke();
    for(let i=1;i<path.length;i++){
     line(path[i-1],path[i],'#072733',6);line(path[i-1],path[i],i<=k?mint:'#c6deff',2);
-    disk(...path[i],3.8,white);
    }
    line(path[k],[px,py],mint,3);
    const [gx,gy]=path[path.length-1];
-   glow(gx,gy,41,'#ffa33d86');line([gx,gy],[gx,gy-52],gold,1.7);
-   disk(gx,gy-52,6,gold);disk(gx,gy-52,3,white);
-   glow(px,py,58,'#00ffe381');
+   glow(gx,gy,25,'#4ef5bb70');disk(gx,gy,5.5,'#61ffb9');
    label('291   /   Veo 3.1',24,371,white,18);
    companion.pose(c,px,py-36*cp*zoom/440,yaw,pitch,pos[2],151*zoom/440);
   }
@@ -1835,7 +2598,13 @@ const companion=(()=>{
     const [r,clip]=await Promise.all([fetch('assets/media/vggt291.txt'),fetch(video.dataset.clip)]);
     if(!r.ok||!clip.ok)throw Error();
     const [data,blob]=await Promise.all([r.json(),clip.blob()]);
-    cloud=Uint8Array.from(atob(data.points),x=>x.charCodeAt(0));centers=data.centers;
+    cloud=Float32Array.from(atob(data.points),x=>x.charCodeAt(0));centers=data.centers;
+    for(let i=0;i<cloud.length;i+=6){
+     cloud[i]=cloud[i]/255-.5;cloud[i+1]=cloud[i+1]/255-.5;cloud[i+2]=cloud[i+2]/170-.63;
+     cloud[i+3]=13+cloud[i+3]*.88;cloud[i+4]=59+cloud[i+4]*.88;cloud[i+5]=110+cloud[i+5]*.85;
+    }
+    const surface=document.createElement('canvas');surface.width=canvas.width;surface.height=canvas.height;
+    layer=surface.getContext('2d');pixels=layer.createImageData(canvas.width,canvas.height);
     // The silent clip is small enough to seek even on hosts without byte ranges.
     video.muted=true;video.preload='auto';video.src=URL.createObjectURL(blob);
     video.onseeked=paint;video.onloadeddata=paint;
@@ -1844,7 +2613,7 @@ const companion=(()=>{
    finally{loading=false}
   }
   function orbit(dx,dy){
-   yaw=video?yaw+dx:clamp(yaw+dx,-.62,.62);pitch=clamp(pitch+dy,video?-.35:.38,video?1.45:1.04);backdrop=null;paint();
+   yaw=video?yaw+dx:clamp(yaw+dx,-.62,.62);pitch=clamp(pitch+dy,video?-.35:kind==='esp'?.17:.38,video?1.45:1.04);auto=false;dirty=true;paint();
   }
   {
    canvas.onpointerdown=e=>{
@@ -1860,15 +2629,17 @@ const companion=(()=>{
     const d={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.09],ArrowDown:[0,-.09]}[e.key];
     if(d){e.preventDefault();orbit(...d)}
    };
-   get('.view-reset').onclick=()=>orbit(homeYaw-yaw,homePitch-pitch);
+   get('.view-reset').onclick=()=>{yaw=homeYaw;pitch=homePitch;auto=dirty=true;paint()};
   }
   // Perspective camera in road coordinates. X follows traffic, Y crosses lanes, Z is height.
   function drive(){
    const ca=cos(yaw),sa=sin(yaw),cp=cos(pitch),sp=sin(pitch);
+   const dual=kind==='dual',F=dual?995:405,D=dual?1170:490+abs(sa)*185;
+   const center=dual?185:209-110*max(0,sp-.33);
    const perspective=(x,y,z=0)=>{
     x-=355;y-=190;
-    const depth=x*sa-y*ca,s=995/(1170+depth*cp-z*sp);
-    return [360+(x*ca+y*sa)*s,185-(depth*sp+z*cp)*s,s];
+    const depth=x*sa-y*ca,s=F/max(12,D+depth*cp-z*sp);
+    return [360+(x*ca+y*sa)*s,center-(depth*sp+z*cp)*s,s];
    };
    const P=(...p)=>perspective(...p).slice(0,2);
    function poly(points,fill,edge){
@@ -1886,8 +2657,8 @@ const companion=(()=>{
      const f=i&4?1-taper:1,a=(i&1?1:-1)*.5*w*f,b=(i&2?1:-1)*.5*h*f;
      return [x+a*u-b*v,y+a*v+b*u,z+(i&4?d:0)];
     });
-    const sx=(355-x-1170*sa*cp)*u+(190-y+1170*ca*cp)*v;
-    const sy=-(355-x-1170*sa*cp)*v+(190-y+1170*ca*cp)*u;
+    const sx=(355-x-D*sa*cp)*u+(190-y+D*ca*cp)*v;
+    const sy=-(355-x-D*sa*cp)*v+(190-y+D*ca*cp)*u;
     const i=sx>0?1:0,j=sy>0?2:0;
     for(const [ids,color] of [[[i,i+2,i+6,i+4],end],[[j,j+1,j+5,j+4],front],[[4,5,7,6],top]]){
      poly(ids.map(l=>pts[l]),color,'#07101f36');
@@ -1897,26 +2668,50 @@ const companion=(()=>{
     const u=cos(angle),v=sin(angle),l=truck?115:80;
     const loc=(a,b,z)=>[x+a*u-b*v,y+a*v+b*u,z];
     const part=(a,b,z,w,h,d,top,side,end,taper=0)=>block(...loc(a,b,z),w,h,d,top,side,end,angle,taper);
+    if(!dual){
+     const shade=truck?19:12;
+     poly([[-l/2,-19],[l/2,-19],[l/2-shade,19+shade],[-l/2-shade,19+shade]].map(([a,b])=>loc(a,b,1)),'#100e307a');
+    }
     poly([[-l/2,-19],[l/2,-19],[l/2+9,24],[-l/2+3,24]].map(([a,b])=>loc(a,b,1)),'#010817bd');
     // Work in the vehicle frame. Cull the far lamps and wheels and paint
     // the two disjoint truck assemblies in camera order.
-    const dx=355-1170*sa*cp-x,dy=190+1170*ca*cp-y;
+    const dx=355-D*sa*cp-x,dy=190+D*ca*cp-y;
     const front=dx*u+dy*v>0,side=dy*u-dx*v>0?1:-1;
     const face=(points,col)=>poly(points.map(p=>loc(...p)),col,'#05132455');
     if(truck){
      part(0,0,6,l,38,10,'#273b50','#213650','#16243f');
+     const ego=truck==='ego';
      const cargo=()=>{
-      part(-16,0,16,83,40,36,'#d7e6fb','#7c99bc','#456586');
-      for(let i=-52;i<25;i+=10){
-       segment(loc(i,side*20,18),loc(i,side*20,51),'#566f934f',1.4);
-       segment(loc(i,-20,52),loc(i,20,52),'#7287a568',1);
+      part(-16,0,16,83,40,36,ego?'#668fee':'#ffe5be',ego?'#1542a3':'#d99b74',ego?'#0c2874':'#965960');
+      for(let i=-52;i<25;i+=9){
+       segment(loc(i,side*20,18),loc(i,side*20,51),'#1717352e',1.3);
+       segment(loc(i,-20,52),loc(i,20,52),'#fff9d944',1);
       }
-      segment(loc(-56,side*20,18),loc(24,side*20,18),color,2);
+      const stripe=(a,b,z,h,col)=>segment(loc(a,side*20,z),loc(b,side*20,z),col,h);
+      stripe(-56,24,51,1.5,'#fff2d6');stripe(-56,24,19,3,color);
+      if(ego){
+       stripe(-56,-20,32,3,'#40caff');
+       for(let i=0;i<3;i++){
+        const a=i*10-20;
+        face([[a,side*20,26],[a+9,side*20,39],[a+15,side*20,39],[a+6,side*20,26]],i===2?'#ccfcff':'#54d4ff');
+       }
+      }
+      if(!front)for(const y of [-17,0,17])segment(loc(-57,y,18),loc(-57,y,51),'#ffffff87',1.2);
      };
      const cab=()=>{
-      part(42,0,16,30,39,12,color,color,color);
-      part(42,0,28,30,38,15,'#bddff6','#152a47','#203d50',.15);
-      part(42,0,43,26,33,3,color,color,color);
+      part(42,0,15,30,39,13,color,color,color);
+      part(42,0,28,30,38,14,'#87b8de','#10223d','#193959',.18);
+      part(42,0,42,26,33,4,ego?'#9df4ff':'#ffce87',color,color);
+      segment(loc(32,side*19,28),loc(34,side*16,42),color,6);
+      segment(loc(39,side*18,39),loc(51,side*18,39),'#8edbff',1.6);
+      if(front){
+       segment(loc(57,-13,20),loc(57,13,20),'#1c2546',4);
+       segment(loc(57,-17,27),loc(57,17,27),'#fffadb',1.5);
+      }
+      if(ego){
+       part(42,0,46,13,16,4,'#a1eeff','#072964','#002443');
+       part(42,0,50,9,13,3,'#eefaff','#48e8ff','#48e8ff');
+      }
      };
      if(front){cargo();cab()}else{cab();cargo()}
     }else{
@@ -1950,84 +2745,121 @@ const companion=(()=>{
      segment(loc(sign*l/2,i*7,14),loc(sign*l/2,i*14,14),front?'#ddffff':'#ff685c',2.6);
     }
    }
-   const dual=kind==='dual',cap=+slider.value,speed=min(10,cap),t=clock%8-3;
+   const cap=+slider.value,speed=min(10,cap),t=clock%8-3;
    const ramp=x=>max(0,x-466)**2*.0031;
-   const cameraX=355-1170*sa*cp;
+   const cameraX=355-D*sa*cp;
    c.save();c.beginPath();c.rect(0,0,720,304);c.clip();c.lineJoin='round';
-   if(dual){
-    rect(0,0,720,304,'#060e25');
-    glow(350,160,368,'#035da3b0');
-    // Night intersection. Windows, facade strips and lamp pools use the same camera as the car.
-    const buildings=Array.from({length:19},(_,i)=>i-6);
-    buildings.sort((a,b)=>abs(98*b-cameraX)-abs(98*a-cameraX));
-    for(const i of buildings){
-     const x=98*i,h=60+(i+6)*61%135;
-     block(x,-10,0,77,62,h,'#233c75','#0d2044','#0a152f');
-     for(let k=9;k<h-7;k+=12){
-      const on=(i+k)%3;
-      segment([x-33,22,k],[x+33,22,k],on?'#5474ad6e':'#64cfff8c',2);
-      for(let j=0;j<5;j++)if((i*3+j+k)%5===0)segment([x-32+j*13,22,k],[x-24+j*13,22,k],on?'#b8defc':'#ffb98a',3);
+   // The environment changes only on orbit. Cache at native resolution after
+   // the exhibit first enters the viewport and reuse it for the moving fleet.
+   if(!dirty)c.drawImage(layer.canvas,0,0,720,304);
+   else{
+    // Extend the receding end of the road beyond the viewport at oblique angles.
+    const west=!dual&&sa<-.3?-2342:-550,east=!dual&&sa>.3?3000:1350,span=east-west;
+    if(dual){
+     rect(0,0,720,304,'#060e25');
+     glow(350,160,368,'#035da3b0');
+     // Night intersection. Windows, facade strips and lamp pools use the same camera as the car.
+     const buildings=Array.from({length:19},(_,i)=>i-6);
+     buildings.sort((a,b)=>abs(98*b-cameraX)-abs(98*a-cameraX));
+     for(const i of buildings){
+      const x=98*i,h=60+(i+6)*61%135;
+      block(x,-10,0,77,62,h,'#233c75','#0d2044','#0a152f');
+      for(let k=9;k<h-7;k+=12){
+       const on=(i+k)%3;
+       segment([x-33,22,k],[x+33,22,k],on?'#5474ad6e':'#64cfff8c',2);
+       for(let j=0;j<5;j++)if((i*3+j+k)%5===0)segment([x-32+j*13,22,k],[x-24+j*13,22,k],on?'#b8defc':'#ffb98a',3);
+      }
+      segment([x-38,22,6],[x-38,22,h],i%3?'#1f88e5':'#925dff',2);
+      ground(x-37,25,62,10,'#398aff4a');
      }
-     segment([x-38,22,6],[x-38,22,h],i%3?'#1f88e5':'#925dff',2);
-     ground(x-37,25,62,10,'#398aff4a');
-    }
-    for(let i=-30;i<1360;i+=50){
-     segment([i,32],[i,550],'#83cbff26',1);
-     if(i<520)segment([-530,i+61],[1330,i+61],'#83cbff26',1);
-    }
-   }else{
-    // Elevated coastal road at sunset. Distant landscape, water and a cable-stayed bridge.
-    const sky=c.createLinearGradient(0,0,0,304);
-    for(const [k,col] of [[0,'#614898'],[.27,'#ed8879'],[.42,'#ffc079'],[.43,'#814b8d'],[1,'#211943']])sky.addColorStop(k,col);
-    rect(0,0,720,304,sky);glow(461,78,157,'#ffd678c9');disk(461,78,38,'#ffe7a4');
-    for(let k=0;k<3;k++){
-     c.beginPath();c.moveTo(0,132);
-     for(let i=0;i<740;i+=9)c.lineTo(i,86+k*18+15*sin(i*.023+k)+4*sin(i*.1)+10*cos(i*.017));
-     c.lineTo(720,145);c.lineTo(0,145);c.fillStyle=['#a45a82','#70477c','#45376a'][k];c.fill();
-    }
-    for(let i=0;i<90;i++){
-     const x=(i*173)%750-10;
-     rect(x,145+i*29%154,8+i%30,1.3,abs(x-455)<51?'#ffcd9566':'#f3c1ff22');
-    }
-    for(const i of [0,1]){
-     const x=70+i*694;
-     for(const side of [-1,1])for(let n=1;n<9;n++){
-      segment([x,-16,240-n*14],[x+side*n*43,-16,4],'#ffdcc9b0',1.45);
+     for(let i=-30;i<1360;i+=50){
+      segment([i,32],[i,550],'#83cbff26',1);
+      if(i<520)segment([-530,i+61],[1330,i+61],'#83cbff26',1);
      }
-     block(x,-16,-100,20,20,359,'#f8cbac','#684776','#39295c');
-     segment([x-10,-5,8],[x-10,-5,259],'#ffc299',2.4);
+    }else{
+     // Project the solar direction and the ridges at infinity with the road camera.
+     const horizon=center-F*sp/cp;
+     const distant=(bearing,elevation)=>{
+      const depth=cos(bearing-yaw),z=Math.tan(elevation),k=F/(depth*cp-z*sp);
+      return [360+k*sin(bearing-yaw),center-k*(depth*sp+z*cp)];
+     };
+     const [sx,sy]=distant(.09,.052);
+     const sky=c.createLinearGradient(0,horizon-150,0,horizon+270);
+     for(const [k,col] of [[0,'#497faa'],[.27,'#c7e4f2'],[.357,'#feebc5'],[.358,'#749461'],[1,'#253e30']])sky.addColorStop(k,col);
+     rect(0,0,720,304,sky);
+     if(horizon>0){
+      glow(sx,sy,110,'#ffecabde');disk(sx,sy,13/cp,'#fff9d6');
+      for(let k=0;k<3;k++){
+       c.beginPath();c.moveTo(-20,horizon);
+       for(let i=-20;i<=740;i+=4){
+        const a=yaw+Math.atan((i-360)*cp/F);
+        const ridge=.052-.016*k+.012*sin(16*a+k)+.009*cos(29*a+3*k)+.004*sin(123*a+5*k);
+        c.lineTo(...distant(a,ridge));
+       }
+       c.lineTo(740,horizon);c.fillStyle=['#88a4a8ba','#749181','#577857'][k];c.fill();
+      }
+     }
+     for(let j=3;j>=0;j--)for(let i=-90;i<150;i++){
+      const x=i*18,y=-85-j*104;
+      if((x-355)*sa-(y-190)*ca< -270)continue;
+      const [u,v,r]=perspective(x,y);
+      if(u< -50||u>770||v<0)continue;
+      const size=r*(30+13*sin(i*35+j)+9*cos(i*8+j*4));
+      disk(u,v-size*.58,size,['#284c39','#365e46','#547958','#648365'][j]);
+      for(let l=0;l<7;l++){
+       const d=cos(i*16+l*14+j);
+       disk(u+size*d*.6,v-size*(.9+.3*sin(i*l+11*j)),size*(.35+.14*d),['#456842','#527e51','#688d5e','#7c9a6f'][j]);
+      }
+     }
+     for(let i=west;i<east;i+=24)block(i,-9,0,10,5,21,'#96c097','#326b53','#275748');
+     for(const x of [515,716])block(x,-12,0,6,6,113,'#edf5ff','#b3bdc9','#667889');
+     segment([515,-12,110],[716,-12,110],'#d2dee6',4);
+     const [a,b,z]=perspective(621,-10,106);
+     rect(a-69*z,b-24*z,138*z,48*z,'#f9ffff',3);
+     rect(a-66*z,b-21*z,132*z,42*z,'#007554',2);
+     label('EXIT  ↗',a,b+8*z,'#fff',23*z,'center');
     }
-    block(340,144,-26,1860,320,25,'#835d8a','#2e2345','#433055');
+    ground(west,dual?73:-15,span,dual?234:322,dual?'#304976':'#747e80');
+    ground(west,dual?92:2,span,dual?196:286,dual?'#101e38':'#414955');
+    for(const y of [dual?100:10,278])ground(west,y,span,2,dual?'#68a8e7':'#fff7cf');
+    for(let x=west+70;x<east;x+=64)ground(x,188,30,3,'#acc4d8');
+    if(dual){
+     for(let i=-3;i<11;i++){
+      const x=118*i;
+      block(x,75,0,5,5,62,'#a5e3fc','#517290','#44637d');
+      segment([x,75,62],[x,95,62],sky,2);
+      segment([x,88,62],[x,99,62],white,4);
+      glow(...P(x,94,62),31,'#6ac9ffaa');glow(...P(x,115),68,'#2ea0ff54');
+     }
+    }else{
+     for(let i=west+110;i<east;i+=64)ground(i,99,30,3,'#acc4d8');
+     // Build the exit from the very same curve used by the turning vehicle.
+     const strip=(y,width,fill)=>{
+      const points=Array.from({length:26},(_,i)=>[466+i*13,y+ramp(466+i*13)]);
+      poly([...points,...points.reverse().map(([x,y])=>[x,y+width])],fill);
+     };
+     strip(181,113,'#747e80');strip(186,102,'#414955');strip(277,3,'#fff7cf');
+     // Lane arrows follow the bridge deck and the exit curve.
+     for(const start of [50,260,470,680]){
+      const turn=start===680;
+      poly([[-44,-5],[0,-5],[0,-16],[29,0],[0,16],[0,5],[-44,5]].map(([u,v])=>
+       [start+u,(turn?238+ramp(start+u):55)+v,1]),turn?'#ffe9c3':'#d9e8ff99');
+     }
+     for(let i=474;i<690;i+=31)segment([i,190+ramp(i)],[i+16,190+ramp(i+16)],white,2);
+     for(const y of [-7,297]){
+      for(let i=west+8;i<(y<0?east:466);i+=48){
+       segment([i,y],[i,y,14],'#aab9bf',3);disk(...P(i,y,15),1.8,'#ffecab');
+      }
+      segment([west,y,14],[y<0?east:466,y,14],'#ced8da',2);
+     }
+    }
+    if(!layer){
+     const surface=document.createElement('canvas');
+     surface.width=canvas.width;surface.height=456;layer=surface.getContext('2d');
+    }
+    layer.drawImage(canvas,0,0);dirty=false;
    }
-   ground(-550,dual?73:-15,1900,dual?234:322,dual?'#304976':'#7a5a7c');
-   ground(-550,dual?92:2,1900,dual?196:286,dual?'#101e38':'#33294b');
-   for(const y of [dual?100:10,278])ground(-550,y,1900,2,dual?'#68a8e7':'#ffc98d');
-   for(let x=-480;x<1320;x+=64)ground(x,188,30,3,'#acc4d8');
-   if(dual){
-    for(let i=-3;i<11;i++){
-     const x=118*i;
-     block(x,75,0,5,5,62,'#a5e3fc','#517290','#44637d');
-     segment([x,75,62],[x,95,62],sky,2);
-     segment([x,88,62],[x,99,62],white,4);
-     glow(...P(x,94,62),31,'#6ac9ffaa');glow(...P(x,115),68,'#2ea0ff54');
-    }
-   }else{
-    for(let i=-440;i<1230;i+=64)ground(i,99,30,3,'#acc4d8');
-    // Build the exit from the very same curve used by the turning vehicle.
-    const strip=(y,width,fill)=>{
-     const points=Array.from({length:34},(_,i)=>[466+i*13,y+ramp(466+i*13)]);
-     poly([...points,...points.reverse().map(([x,y])=>[x,y+width])],fill);
-    };
-    strip(181,113,'#7a5a7c');strip(186,102,'#33294b');strip(277,3,'#ffc98d');
-    for(let i=474;i<690;i+=31)segment([i,190+ramp(i)],[i+16,190+ramp(i+16)],white,2);
-    for(const y of [-7,297]){
-     for(let i=-350;i<(y<0?1230:466);i+=48){
-      segment([i,y],[i,y,14],'#da9499',3);disk(...P(i,y,15),1.8,'#ffecab');
-     }
-     segment([-420,y,14],[y<0?1280:466,y,14],'#ffc5a2',2);
-    }
-   }
-   const fleet=[];
+   const fleet=[],egoX=178+t*36;
    if(dual){
     const x=82+clock*50,travel=240*speed/10,y=188+66*sin(phase*1.1);
     for(let i=108;i<275;i+=18)ground(527,i,71,10,'#b3c9df8c');
@@ -2062,18 +2894,12 @@ const companion=(()=>{
     line([px,py],[px,py-16],gold,1.5);disk(px,py-16,3,gold);
    }else{
     // Fig. 1: a closing gap, open passing lane and a right-hand exit.
-    const x=time=>254+time*76;
+    const x=time=>300+time*65;
     const lane=(time,cross)=>{
      const u=clamp((time-cross+.78)/1.56,0,1);
      return 145+90*u*u*(3-2*u)+ramp(x(time));
     };
-    const truckX=515+t*21,egoX=115+t*51;
-    const cue=(a,b,msg,color)=>{
-     const [px,py]=P(a,b,0);
-     rect(px-46,py-11,92,22,'#0c1735de',5);label(msg,px,py+5,color,14,'center');
-    };
-    cue(280,40,'Left clear',white);
-    cue(634,155,'Exit  ↘',gold);
+    const truckX=515+t*21;
     const trace=(cross,color,until,forecast)=>{
      c.beginPath();
      for(let i=0;i<=80;i++){
@@ -2095,13 +2921,21 @@ const companion=(()=>{
      segment([a,130,4],[b,130,4],gold,1.6);
      for(const end of [a,b])segment([end,123,4],[end,137,4],gold,2);
     }
-    fleet.push([truckX,145,'#b1c8df',true],[egoX,235,sky,true],
-     [x(t),lane(t,2),white,false,Math.atan((lane(t+.02,2)-lane(t-.02,2))/3.04)]);
+    fleet.push([truckX,145,'#ff792e','slow'],[egoX,235,'#009bff','ego'],
+     [x(t),lane(t,2),white,false,Math.atan((lane(t+.02,2)-lane(t-.02,2))/2.6)]);
    }
    fleet.sort((a,b)=>perspective(a[0],a[1])[2]-perspective(b[0],b[1])[2]).forEach(v=>vehicle(...v));
    const shade=c.createLinearGradient(0,0,0,304);
    shade.addColorStop(0,'#061024ee');shade.addColorStop(.22,'#06102400');shade.addColorStop(.86,'#06102400');shade.addColorStop(1,'#071125');
    rect(0,0,720,304,shade);
+   if(!dual){
+    const [a,b]=P(egoX-16,257,2),above=b>247;
+    const x=clamp(a,54,660),y=above?b-96:min(264,b+39);
+    const start=above?P(egoX-16,235,54):[a,b];
+    line(start,[x,y],'#8feeff',1.8);disk(...start,3,'#9bfbff');
+    rect(x-39,y-14,78,28,'#96edff',9);rect(x-37,y-12,74,24,'#073570',8);
+    label('EGO',x,y+6,'#c7ffff',18,'center');
+   }
    c.restore();
    if(dual){
     label('Pedestrian at crossing',655,39,gold,18,'right');
@@ -2135,6 +2969,7 @@ const companion=(()=>{
   function loop(now){
    if(now-prev>=48){
     const dt=min(.12,(now-prev)/1000);prev=now;phase+=dt;
+    if(video&&auto&&!drag&&!reduced.matches){yaw-=dt*.115;dirty=true}
     if(kind==='dual'){
      // Roll out the selected speed for one approach, then restart.
      clock+=dt*min(+slider.value,10)/10;
@@ -2146,7 +2981,7 @@ const companion=(()=>{
   }
   function sync(){
    cancelAnimationFrame(raf);
-   const run=active&&!document.hidden&&!paused&&(!theater.open||theater.contains(root));
+   const run=active&&!$('cab').open&&!document.hidden&&!paused&&(!theater.open||theater.contains(root));
    play.textContent=paused?'▶':'Ⅱ';
    play.setAttribute('aria-label',(paused?'Play ':'Pause ')+name);
    if(video&&centers){
@@ -2172,6 +3007,17 @@ const companion=(()=>{
     spacer.replaceWith(root);sync();expand.focus({preventScroll:true});
    },{once:true});
   };
+  const cab=$('cab');
+  if(kind==='esp'){
+   const open=()=>driveTruck(cab,canvas,reduced.matches);
+   expand.onclick=get('.drive').onclick=open;
+   let start;
+   canvas.addEventListener('pointerdown',e=>{if(e.isPrimary&&e.button===0)start=[e.clientX,e.clientY]});
+   canvas.addEventListener('pointermove',e=>{if(start&&Math.hypot(e.clientX-start[0],e.clientY-start[1])>5)start=null});
+   canvas.addEventListener('click',e=>{if(start||!e.detail)open();start=null});
+   canvas.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)open()}});
+  }
+  cab.addEventListener('toggle',sync);
   function visible(on){
    active=on;
    if(active&&video&&!centers&&!navigator.connection?.saveData)load();
@@ -2187,7 +3033,8 @@ const companion=(()=>{
 })();
 
 (()=>{
- const rows=all('.journey li button'),map=select('.map canvas');
+ // The map travels forward in time while the list starts with the latest role.
+ const rows=all('.journey li button').reverse(),map=select('.map canvas');
  const ctx=map.getContext('2d'),base=document.createElement('canvas');
  // Natural Earth 1:110m land, sampled at 1.8 degrees and packed one bit per dot.
  const pts=[[117.2,39.1],[4.7,50.9],[113.3,23.1],[121.5,31.2],[11.58,48.1],[116.4,39.9],[9.28,48.54]]
