@@ -309,6 +309,8 @@ footer a{margin-left:auto}
 
  .composer{max-width:410px}
  #question{letter-spacing:-.02em}
+ .sky:not(.chatting) #question:placeholder-shown{height:42px;line-height:21px;text-wrap:balance}
+ .sky:not(.chatting) #question::placeholder{font-size:.96rem;text-wrap:balance}
 }
 @media(max-width:385px){
  #questionForm{padding-left:14px;gap:2px}
@@ -728,14 +730,15 @@ footer a{margin-left:auto}
 
 /* Section rhythm and exhibit controls */
 .bio-copy{display:grid;grid-template-columns:var(--columns);align-items:center;gap:6px var(--gutter)}
-.identity{--photo:clamp(69px,6.6vw,90px);--gap:clamp(14px,1.7vw,24px);display:grid;grid-template-columns:minmax(0,1fr) var(--photo);align-items:center;column-gap:var(--gap);max-width:calc(clamp(204px,17.8vw,243px) + var(--photo) + var(--gap))}
+.identity{--photo:clamp(69px,6.6vw,90px);--gap:clamp(14px,1.7vw,24px);display:grid;grid-template-columns:minmax(0,max-content) var(--photo);align-items:center;column-gap:var(--gap);max-width:calc(clamp(204px,17.8vw,243px) + var(--photo) + var(--gap))}
 .identity h2{grid-area:1/1}
 .portrait{display:block;grid-column:2;grid-row:1/3;width:100%;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover}
-.bio-copy p.lead{margin:0;color:var(--secondary);line-height:1.63;letter-spacing:normal}
-.bio-copy .profile-links{grid-area:2/1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:center;justify-items:center;gap:0;margin:4px 0 0 -8px;width:calc(100% + 12px)}
-.bio-copy .profile-links a{display:grid;place-items:center;width:min(36px,100%);height:36px;line-height:1;color:var(--secondary);border-radius:50%}
+.bio-copy p.lead{margin:0;color:var(--secondary);line-height:1.63;letter-spacing:normal;hyphenate-limit-chars:8 3 3}
+@media(min-width:380px){.bio-copy p.lead [data-nosnippet] a{white-space:nowrap}}
+.bio-copy .profile-links{grid-area:2/1;display:grid;contain:inline-size;grid-template-columns:repeat(5,20px);align-items:center;justify-items:center;justify-content:space-between;gap:0;margin:4px 0 0}
+.bio-copy .profile-links a{display:grid;place-items:center;width:clamp(32px,3vw,36px);height:36px;line-height:1;color:var(--secondary);border-radius:50%}
 .bio-copy .profile-links .icon{display:block;width:20px;height:20px}
-.bio-copy .profile-links :is(.mail,.scholar,.bilibili){width:22px;height:22px}
+.bio-copy .profile-links :is(.scholar,.bilibili){width:22px;height:22px}
 .bio-copy .profile-links .xbrand{width:21px;height:21px}
 .bio-copy .profile-links a:hover{color:var(--accent);background:var(--glass2);transform:translateY(-2px)}
 .below .chapter{display:flex;align-items:center;gap:22px;letter-spacing:-.048em;font-size:var(--chapter);font-weight:600}
@@ -957,7 +960,10 @@ footer a{margin-left:auto}
 #rail:after{height:var(--read);background:linear-gradient(transparent,var(--track-color))}
 #rail i{top:var(--read);width:7px;height:7px;transform:translate(-50%,-50%);background:var(--track-color);box-shadow:0 0 13px var(--track-color)}
 #rail i:after{content:'';position:absolute;inset:-26px -10px}
-#rover{position:fixed;left:0;top:0;pointer-events:none;will-change:transform;filter:drop-shadow(0 3px 4px #01081759)}
+#rover{position:fixed;left:0;top:0;pointer-events:auto;touch-action:none;user-select:none;cursor:grab;will-change:transform;filter:drop-shadow(0 3px 4px #01081759)}
+#rover[aria-pressed=true]{cursor:grabbing}
+#rover[data-location=held]{filter:drop-shadow(0 6px 5px #01081752)}
+#rover:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-radius:35%}
 #trail:has(#rail:active) #rover{filter:drop-shadow(0 0 4px var(--track-color))}
 @media(max-width:900px){
  #rail{width:32px;top:88px;bottom:28px}
