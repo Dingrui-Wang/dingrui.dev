@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#03091a">
-<meta name="description" content="Ask DR-42 about Dingrui Wang, a PhD student at TUM researching world models for autonomous driving and robot learning. Read his papers and explore his projects.">
+<meta name="description" content="Ask DR-42 about Dingrui Wang, a PhD candidate at TUM researching world models for autonomous driving and robot learning. Read his papers and explore his projects.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.dingrui.dev; img-src 'self' data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Dingrui Wang · Ask DR-42</title>
@@ -15,14 +15,14 @@
 <meta property="og:description" content="Explore Dingrui’s research on world models, autonomous driving and robot learning through a conversation with DR-42.">
 <meta property="og:url" content="https://dingrui.dev/">
 <meta property="og:image" content="https://dingrui.dev/assets/media/overview.jpg">
-<link rel="preload" href="style.css?v=cdf6d79453aa" as="style">
+<link rel="preload" href="style.css?v=01a45ef824b8" as="style">
 <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 if(!location.hash&& !matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.dataset.welcome='start';
 try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme');if(theme==="light"||theme==="dark")document.documentElement.dataset.theme=theme}catch{}
 </script>
-<link rel="stylesheet" href="style.css?v=cdf6d79453aa">
-<noscript><style>.composer,.intro,.actions button,.scroll-cue,.ask-small,footer button,.feature,.loader{display:none!important}.sky{display:none}.bio{display:block}.mast{position:static;opacity:1;visibility:visible;transform:none;pointer-events:auto}.mast .tabs{display:flex;flex-wrap:wrap}.mast{flex-wrap:wrap}</style></noscript>
+<link rel="stylesheet" href="style.css?v=01a45ef824b8">
+<noscript><style>.composer,.intro,.actions button,.scroll-cue,.ask-small,footer button,.experiment,.loader{display:none!important}.sky{display:none}.bio{display:block}.mast{position:static;opacity:1;visibility:visible;transform:none;pointer-events:auto}.mast .tabs{display:flex;flex-wrap:wrap}.mast{flex-wrap:wrap}</style></noscript>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -71,7 +71,7 @@ try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.
  <div class="workspace">
  <div class="console" id="console">
   <div class="intro">
-   <button class="orb-shell" id="orb" type="button" aria-label="Rotate the particle sphere" aria-describedby="gesture"><canvas id="field" aria-hidden="true"></canvas></button>
+   <button class="orb-shell" id="orb" type="button" aria-label="Rotate Blazy Brain, a four-dimensional projection" aria-describedby="gesture"><canvas id="field" aria-hidden="true"></canvas></button>
    <span class="sr" id="gesture">Drag, swipe or use arrow keys to rotate. Press Home to reset the view.</span>
    <div class="greeting">
     <div id="welcome" aria-hidden="true" data-line="Welcome to Dingrui’s homepage"><span id="typed">W</span></div>
@@ -164,49 +164,78 @@ try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.
  <div class="wrap">
   <section id="about" class="bio">
    <div class="bio-copy">
-    <span class="kicker">About</span>
     <h2>Dingrui Wang</h2>
-    <p class="lead">I study how world models predict what happens next, and whether machines can use those predictions to plan.</p>
-    <p>I’m a Computer Science PhD student at the <a href="https://www.mos.ed.tum.de/en/avs/team/dingrui-wang/">Autonomous Vehicle Systems Lab</a>, Technical University of Munich, advised by Prof. Johannes Betz. I work on video generation, multimodal reasoning, motion prediction and planning for autonomous driving.</p>
-    <p>I joined NEURA Robotics in November 2026 as an AI engineering intern working on robot learning. Earlier in 2026 I interned at ByteDance.</p>
+    <p class="lead">PhD candidate at <a href="https://www.mos.ed.tum.de/en/avs/team/dingrui-wang/">TUM</a>.</p>
     <div class="profile-links"><a href="mailto:dingrui.wang@tum.de"><svg class="icon mail" aria-hidden="true"><use href="#i-mail"/></svg> Email</a><a href="https://github.com/Dingrui-Wang"><svg class="icon github" aria-hidden="true"><use href="#i-github"/></svg> GitHub</a><a href="https://scholar.google.com/citations?user=bgJda0gAAAAJ"><svg class="icon scholar" aria-hidden="true"><use href="#i-scholar"/></svg> Scholar</a><a href="https://www.linkedin.com/in/dingrui-wang/"><svg class="icon linkedin" aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn</a><a href="https://orcid.org/0009-0003-7546-2226">ORCID</a></div>
    </div>
-   <figure class="feature"><a href="https://target-bench.github.io/"><video data-src="assets/media/tb.mp4" data-poster="assets/media/tb.jpg" muted loop playsinline preload="none" aria-label="Target-Bench research demonstration"></video></a>
-    <figcaption><a href="https://target-bench.github.io/">Target-Bench <span>ECCV 2026</span></a><button type="button" class="round" aria-label="Play video" id="videoControl"><svg class="icon play" aria-hidden="true"><use href="#i-play"/></svg></button></figcaption>
-   </figure>
   </section>
   <section id="publications" class="profile-section">
-    <span class="kicker">Research</span><h2>Selected publications</h2>
+    <h2 class="sr">Selected research</h2>
     <ol class="pubs">
       <li class="pub">
-        <a class="thumb" href="https://target-bench.github.io/"><img data-src="assets/media/tb.jpg" alt="Target-Bench teaser" loading="lazy"></a>
-        <div class="body">
-          <p class="venue">ECCV 2026</p>
-          <h3>Target-Bench: Can Video World Models Achieve Mapless Path Planning with Semantic Targets?</h3>
-          <p class="authors"><b>Dingrui Wang</b>*, Zhihao Liang*, Hongyuan Ye*, Zhexiao Sun*, Zhaowei Lu, Yuchen Zhang, Yuyu Zhao, Yuan Gao, Marvin Seegert, Finn Schäfer, Haotong Qin, Wei Li, Luigi Palmieri, Felix Jahncke, Mattia Piccinini, Johannes Betz</p>
-          <p class="note">European Conference on Computer Vision, 2026 · * equal contribution</p>
-          <p class="plinks"><a href="https://arxiv.org/abs/2511.17792">arXiv</a><a href="https://github.com/TUM-AVS/target-bench">Code</a><a href="https://target-bench.github.io/">Project</a><a href="https://huggingface.co/datasets/target-bench/dataset">Dataset</a><button type="button" class="ask-small" data-ask="How does Target-Bench work?">Ask DR-42</button></p>
+       <div class="body">
+        <p class="venue">ECCV 2026</p>
+        <h3>Target-Bench</h3>
+        <p class="research-question">Can a video model reach the person by the sofa?</p>
+        <p class="research-copy">Give a world model one frame and a goal. It imagines the walk. We recover camera poses from the video and compare the resulting path with the robot’s recorded route.</p>
+        <p class="plinks"><a href="https://arxiv.org/abs/2511.17792">arXiv</a><a href="https://github.com/TUM-AVS/target-bench">Code</a><a href="https://target-bench.github.io/">Project</a><a href="https://huggingface.co/datasets/target-bench/dataset">Dataset</a><button type="button" class="ask-small" data-ask="How does Target-Bench work?">Ask DR-42</button></p>
+        <details class="citation"><summary>Paper details</summary><p>Target-Bench: Can Video World Models Achieve Mapless Path Planning with Semantic Targets?</p><p class="authors"><b>Dingrui Wang</b>*, Zhihao Liang*, Hongyuan Ye*, Zhexiao Sun*, Zhaowei Lu, Yuchen Zhang, Yuyu Zhao, Yuan Gao, Marvin Seegert, Finn Schäfer, Haotong Qin, Wei Li, Luigi Palmieri, Felix Jahncke, Mattia Piccinini, Johannes Betz</p><p class="note">European Conference on Computer Vision, 2026 · * equal contribution</p></details>
+       </div>
+       <figure class="experiment" data-lab="target" aria-label="Target-Bench interactive demonstration">
+        <div class="viewport">
+         <canvas width="720" height="396" tabindex="0" aria-label="3D reconstruction. Use arrow keys to orbit."></canvas>
+         <video aria-label="Veo 3.1 generated walk toward the sofa" data-clip="assets/media/veo291.mp4" playsinline muted loop preload="none"></video>
+        <span class="scene-label">VGGT · Drag to orbit</span>
+        <button class="view-reset" type="button">Reset view</button>
         </div>
+        <div class="lab-controls">
+         <button type="button" class="lab-play" aria-label="Play Target-Bench">▶</button>
+         <label>Replay<input type="range" min="0" max="8" step=".01" value="0" aria-label="Replay time in seconds"></label><output>0.0 / 8 s</output>
+        </div>
+        <figcaption>Sample 291 · Veo 3.1 video and VGGT point cloud. The robot illustrates the recovered path.</figcaption>
+       </figure>
       </li>
       <li class="pub">
-        <a class="thumb" href="https://dualad.github.io/"><img data-src="assets/media/dualad.jpg" alt="DualAD overview" loading="lazy"></a>
-        <div class="body">
-          <p class="venue">IROS 2025</p>
-          <h3>DualAD: Dual-Layer Planning for Reasoning in Autonomous Driving</h3>
-          <p class="authors"><b>Dingrui Wang</b>, Marc Kaufeld, Johannes Betz</p>
-          <p class="note">IEEE/RSJ International Conference on Intelligent Robots and Systems, 2025</p>
-          <p class="plinks"><a href="https://arxiv.org/abs/2409.18053">arXiv</a><a href="https://github.com/TUM-AVS/DualAD">Code</a><a href="https://dualad.github.io/">Project</a><button type="button" class="ask-small" data-ask="How does DualAD work?">Ask DR-42</button></p>
+       <div class="body">
+        <p class="venue">IROS 2025</p>
+        <h3>DualAD</h3>
+        <p class="research-question">Where does an LLM fit in a driving stack?</p>
+        <p class="research-copy">I think of DualAD as an early LLM harness for driving. It turns the traffic scene into text and uses the model’s speed advice to cap a rule-based planner.</p>
+        <p class="plinks"><a href="https://arxiv.org/abs/2409.18053">arXiv</a><a href="https://github.com/TUM-AVS/DualAD">Code</a><a href="https://dualad.github.io/">Project</a><button type="button" class="ask-small" data-ask="How does DualAD work?">Ask DR-42</button></p>
+        <details class="citation"><summary>Paper details</summary><p>DualAD: Dual-Layer Planning for Reasoning in Autonomous Driving</p><p class="authors"><b>Dingrui Wang</b>, Marc Kaufeld, Johannes Betz</p><p class="note">IEEE/RSJ International Conference on Intelligent Robots and Systems, 2025</p></details>
+       </div>
+       <figure class="experiment" data-lab="dual" aria-label="DualAD interactive demonstration">
+        <div class="viewport">
+         <canvas width="720" height="396" aria-hidden="true"></canvas>
+         <span class="scene-label">DualAD · Speed selection</span>
         </div>
+        <div class="lab-controls">
+         <button type="button" class="lab-play" aria-label="Play DualAD">▶</button>
+         <label>LLM cap<input type="range" min="0" max="15" step="1" value="5" aria-label="LLM speed cap in meters per second"></label><output>5 m/s</output>
+        </div>
+        <figcaption>Interactive example · Set the model’s speed limit. Can it make the planner drive faster?</figcaption>
+       </figure>
       </li>
       <li class="pub">
-        <a class="thumb" href="https://esp-dataset.github.io/"><img data-src="assets/media/esp.jpg" alt="ESP teaser" loading="lazy"></a>
-        <div class="body">
-          <p class="venue">ICRA 2024 <span class="tag">Oral</span></p>
-          <h3>ESP: Extro-Spective Prediction for Long-term Behavior Reasoning in Emergency Scenarios</h3>
-          <p class="authors"><b>Dingrui Wang</b>, Zheyuan Lai, Yuda Li, Yi Wu, Yuexin Ma, Johannes Betz, Ruigang Yang, Wei Li</p>
-          <p class="note">IEEE International Conference on Robotics and Automation, 2024</p>
-          <p class="plinks"><a href="https://arxiv.org/abs/2405.04100">arXiv</a><a href="https://ieeexplore.ieee.org/document/10610002">IEEE</a><a href="https://github.com/Dingrui-Wang/ESP-Dataset">Code</a><a href="https://esp-dataset.github.io/">Project</a><button type="button" class="ask-small" data-ask="How does ESP work?">Ask DR-42</button></p>
+       <div class="body">
+        <p class="venue">ICRA 2024 <span class="tag">Oral</span></p>
+        <h3>ESP</h3>
+        <p class="research-question">When will that car cut in?</p>
+        <p class="research-copy">A slower truck ahead changes what a nearby driver might do. ESP uses the gaps and relative speeds between vehicles to predict a cut-in before the car starts moving sideways.</p>
+        <p class="plinks"><a href="https://arxiv.org/abs/2405.04100">arXiv</a><a href="https://ieeexplore.ieee.org/document/10610002">IEEE</a><a href="https://github.com/Dingrui-Wang/ESP-Dataset">Code</a><a href="https://esp-dataset.github.io/">Project</a><button type="button" class="ask-small" data-ask="How does ESP work?">Ask DR-42</button></p>
+        <details class="citation"><summary>Paper details</summary><p>ESP: Extro-Spective Prediction for Long-term Behavior Reasoning in Emergency Scenarios</p><p class="authors"><b>Dingrui Wang</b>, Zheyuan Lai, Yuda Li, Yi Wu, Yuexin Ma, Johannes Betz, Ruigang Yang, Wei Li</p><p class="note">IEEE International Conference on Robotics and Automation, 2024</p></details>
+       </div>
+       <figure class="experiment" data-lab="esp" aria-label="ESP interactive demonstration">
+        <div class="viewport">
+         <canvas width="720" height="396" aria-hidden="true"></canvas>
+         <span class="scene-label">ESP · Cut-in forecast</span>
         </div>
+        <div class="lab-controls">
+         <button type="button" class="lab-play" aria-label="Play ESP">▶</button>
+         <label>Forecast<input type="range" min=".5" max="4.5" step=".1" value="3.2" aria-label="Predicted lane crossing in seconds"></label><output>3.2 s</output>
+        </div>
+        <figcaption>Interactive example · Compare a forecast with the first lane crossing. Timing error is capped at 2 s in this example.</figcaption>
+       </figure>
       </li>
     </ol>
   </section>
@@ -749,22 +778,9 @@ all('[data-ask]').forEach(button=>button.onclick=()=>{
  else{window.scrollTo({top:0,behavior:'instant'});field.focus({preventScroll:true})}
 });
 // Defer all media in the academic archive until the visitor approaches it.
-const video=select('.feature video'),control=$('videoControl');
-let pausedByVisitor=false;
 function hydrate(node){
- if(node.dataset.poster&&!node.poster)node.poster=node.dataset.poster;
- if(node.dataset.src&&!node.getAttribute('src')&&node!==video)node.src=node.dataset.src;
+ if(node.dataset.src&&!node.getAttribute('src'))node.src=node.dataset.src;
 }
-function play(){
- if(!video.src)video.src=video.dataset.src;
- video.play().catch(()=>{});
-}
-function labelVideo(){
- control.replaceChildren(icon(video.paused?'play':'pause'));
- control.setAttribute('aria-label',video.paused?'Play video':'Pause video');
-}
-video.onplaying=video.onpause=labelVideo;
-control.onclick=()=>{pausedByVisitor=!video.paused;if(video.paused)play();else video.pause()};
 if('IntersectionObserver' in window){
  const lazy=new IntersectionObserver(entries=>{
   for(const entry of entries){
@@ -773,10 +789,6 @@ if('IntersectionObserver' in window){
   }
  },{rootMargin:'70px 0px'});
  all('[data-src]').forEach(n=>lazy.observe(n));
- new IntersectionObserver(([entry])=>{
-  if(!entry.isIntersecting){video.pause();return}
-  if(!pausedByVisitor&&!reduced.matches&&!navigator.connection?.saveData)play();
- },{threshold:.4}).observe(video);
 }else all('[data-src]').forEach(hydrate);
 if(location.hash==='#system')showDialog('panel');
 
@@ -1252,123 +1264,42 @@ $('finish').onclick=finishRecording;
 // Build the mesh once. Idle rotation and dragging use the same projection.
 (()=>{
  const shell=document.getElementById('orb');
- let canvas=document.getElementById('field');
- function makeField(canvas,software=false){
+ const canvas=document.getElementById('field');
+ function makeField(canvas){
   const {sin,cos,PI,min,max}=Math;
-  const mesh=new Float32Array((98*107+22*134+1200)*8);
+  const mesh=new Float32Array((3*11*144+240)*8);
+  const fourth=new Float32Array(mesh.length/8);
   let seed=42,j=0;
   const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
-  // xyz, intensity, three microphone displacement terms and depth shading.
-  function point(x,y,z,light,dx,dy,dz,shade){
+  // xyz, intensity, three displacement terms and pointer sensitivity.
+  function point(x,y,z,light,dx,dy,dz,shade,w=0){
+   fourth[j>>3]=w;
    mesh[j++]=x;mesh[j++]=y;mesh[j++]=z;mesh[j++]=light;
    mesh[j++]=dx;mesh[j++]=dy;mesh[j++]=dz;mesh[j++]=shade;
   }
-  const t=.81,bend=.39*sin(t*.65),tilt=.18*sin(t*.4)+.065;
-  for(let m=0;m<98;m++){
-   const v=PI*2*m/98;
-   for(let i=0;i<107;i++){
-    const u=PI*((i+rnd()*.16)/107-.5),x=sin(u),y=cos(u)*cos(v),z=cos(u)*sin(v);
-    const p=sin(3.8*x+1.9*y+1.4*z+t*.75),q=cos(2.6*x-3.1*y+z*2-t*.66);
-    const r=1+.04*p+.036*q+.025*sin(5*y-4*x+z+t*.76);
-    const X=x*r+.15*z*z*cos(3*y+t*.73)+.048*z*q;
-    const Y=y*r+z*z*(.48*sin(x*3.4+y*3+bend)+.28*q)+.07*z*p;
-    const Z=z*r+.065*sin(3*x+t)*cos(3*y+t*.73);
-    const strength=(.25+.75*(.32+.68*rnd()))*(.81+.36*cos(p*1.7+v*1.7+t*.85));
-    point(X,Y,Z,strength,x*p*.1,y*p*.1,z*p*.1,1);
-   }
-  }
-  for(let m=0;m<22;m++){
-   const v=m/21-.5;
-   for(let i=0;i<134;i++){
-    const x=(i+.35*cos(m*3))/67-1,r=1-x*x;
-    const sine=sin(3.2*x+t*.88+v*1.3);
-    const y=.18*x+r*(.25*sine+v*.41+.14*cos(t+7*v+x*4));
-    const z=r*(.25*cos(3.2*x+t*.88+v*1.3)+.12*sin(5*x-t)+.3*v);
-    point(x*.96,y,z,(.22+.68*r*r)*(.9+.3*cos(m)),0,r*sine*.46,0,0);
-   }
-  }
-  for(let i=0;i<1200;i++){
-   const a=rnd()*PI*2,r=.82+rnd()**2*.6,f=rnd(),b=rnd()*6.28;
-   point(cos(a)*r+.052*cos(b+t*.8),sin(a)*r+.06*sin(t+b),rnd()*1.5-.75,(.05+.6*f)*(.55+.45*sin(b+t*1.2)),0,0,0,0);
-  }
-  const cs=cos(tilt),sn=sin(tilt);
-  // Upload the static mesh once. Only the camera and interaction uniforms change.
-  function hardware(gl){
-   const program=gl.createProgram();
-   function shader(type,source){
-    const sh=gl.createShader(type);
-    gl.shaderSource(sh,source);gl.compileShader(sh);gl.attachShader(program,sh);
-    gl.deleteShader(sh);
-   }
-   shader(gl.VERTEX_SHADER,`
-    attribute vec4 point,offset;
-    uniform mat3 view;
-    uniform vec4 params;
-    uniform vec3 cursor;
-    varying vec4 tint;
-    void main(){
-     float radius=params.x,energy=params.y,breath=params.z;
-     vec3 p=view*(point.xyz+energy*offset.xyz);
-     p.y+=.12*breath*offset.y*(1.-offset.w);
-     vec2 d=cursor.xy-p.xy;
-     float depth=clamp(.5+.5*p.z,0.,1.);
-     float side=d.y+.32*d.x;
-     float f=1.+2.6*d.x*d.x+6.*side*side;
-     float response=mix(.13+.12*point.w,.05+.18*depth*depth,offset.w);
-     float pull=cursor.z*response/(f*f);
-     p.xy+=pull*vec2(d.x-.5*d.y,d.y+.5*d.x);
-     gl_Position=vec4(p.xy*radius*vec2(2.,-2.),0.,1.);
-     gl_PointSize=2.;
-     float ink=point.w*mix(1.,.29+.71*clamp(p.z*8.+.5,0.,1.),offset.w);
-     float b=clamp(p.x+.44*p.y,-1.,1.);
-     vec3 rgb=params.w>0.?vec3(97.+max(0.,b)*158.,146.+max(0.,-b)*101.+max(0.,b)*22.,255.)
-                           :vec3(24.+max(0.,b)*112.,67.+max(0.,-b)*83.,182.);
-     tint=vec4(rgb/255.,abs(params.w)*ink);
-    }`);
-   shader(gl.FRAGMENT_SHADER,`
-    precision mediump float;
-    varying vec4 tint;
-    void main(){
-     vec2 w=1.-abs(gl_PointCoord*2.-1.);
-     float a=min(1.,tint.a*w.x*w.y);
-     gl_FragColor=vec4(tint.rgb*a,a);
-    }`);
-   gl.linkProgram(program);
-   if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
-   gl.useProgram(program);
-   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
-   gl.bufferData(gl.ARRAY_BUFFER,mesh,gl.STATIC_DRAW);
-   for(const [name,start] of [['point',0],['offset',16]]){
-    const loc=gl.getAttribLocation(program,name);
-    gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,4,gl.FLOAT,false,32,start);
-   }
-   const uniform=name=>gl.getUniformLocation(program,name);
-   const view=uniform('view'),params=uniform('params'),cursor=uniform('cursor');
-   gl.enable(gl.BLEND);gl.blendFunc(gl.ONE_MINUS_DST_COLOR,gl.ONE);
-   return (matrix,radius,energy,breath,ink,pull)=>{
-    gl.viewport(0,0,n,n);gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.uniformMatrix3fv(view,false,matrix);
-    gl.uniform4f(params,radius,energy,breath,ink);
-    gl.uniform3f(cursor,pull.x/radius,pull.y/radius,pull.strength);
-    gl.drawArrays(gl.POINTS,0,mesh.length/8);
-   };
-  }
-  let gpu,ctx;
-  // Avoid software GL. The 2D fallback works even with acceleration disabled.
-  if(!software&&typeof OffscreenCanvas!=='undefined'&&canvas instanceof OffscreenCanvas){
-   const gl=canvas.getContext('webgl',{alpha:true,antialias:false,depth:false,powerPreference:'low-power',failIfMajorPerformanceCaveat:true});
-   if(gl){
-    const debug=gl.getExtension('WEBGL_debug_renderer_info');
-    if(debug&&/swiftshader|llvmpipe|softpipe|software|basic render/i.test(gl.getParameter(debug.UNMASKED_RENDERER_WEBGL))){
-     gl.getExtension('WEBGL_lose_context')?.loseContext();
-     throw Error('Software GL');
+  // Three folded ribbons. Project a fourth coordinate through a perspective divide.
+  const ctx=canvas.getContext('2d',{alpha:true}),cs=cos(-.29),sn=sin(-.29);
+  for(let band=0;band<3;band++){
+   const k=band*2*PI/3;
+   for(let m=0;m<11;m++){
+    const v=m/5-1;
+    for(let i=0;i<144;i++){
+     const u=(i+rnd()*.23)*2*PI/144;
+     const a=2*u+k+.74*v,w=.34*cos(3*u+k)+.16*v;
+     const r=(.8+.28*cos(a)+.11*v);
+     const x=r*cos(u),y=r*sin(u)*.86,z=.58*sin(a)+v*.21+.13*cos(3*u);
+     const shade=(.48+.38*rnd()+.26*cos(v*PI))*(m===0||m===10?1.8:1);
+     point(x,y+.13*cos(3*u+k),z,shade,.17*cos(a),.2*sin(3*u+k),.22*w,rnd(),w);
     }
-    gpu=hardware(gl);
-    canvas.addEventListener('webglcontextlost',e=>e.preventDefault());
-    canvas.addEventListener('webglcontextrestored',()=>{gpu=hardware(gl)});
    }
   }
-  if(!gpu){ctx=canvas.getContext('2d',{alpha:true});if(typeof OffscreenCanvas!=='undefined'&&canvas instanceof OffscreenCanvas)postMessage('cpu')}
+  for(let i=0;i<240;i++){
+   const a=rnd()*PI*2,r=.65+rnd()*.78;
+   point(r*cos(a),r*sin(a),rnd()-.5,.07+rnd()*.3,0,0,0,rnd());
+  }
+  // Each projected point keeps its own displacement and velocity.
+  const spring=new Float32Array(mesh.length/2);
+  let last=0,settle=0;
   let pixels,n,buffer;
   // Sparse splatting avoids scanning the empty space around the sphere.
   const changed=new Uint32Array(mesh.length/2);
@@ -1378,36 +1309,42 @@ $('finish').onclick=finishRecording;
    if(buffer[i]===0)changed[size++]=i;
    buffer[i]+=value;
   }
-  return ({width,dark,rotation,energy,breath,pull})=>{
+  return ({width,dark,rotation,energy,breath,pull,angle4})=>{
    if(width!==n){
     canvas.width=canvas.height=n=width;
-    if(!gpu){pixels=ctx.createImageData(n,n);buffer=new Float32Array(n*n)}
+    pixels=ctx.createImageData(n,n);buffer=new Float32Array(n*n);
    }
-   const C=n*.5,R=n*.296*(1+.02*sin(t*1.6)+.09*energy),light=R/(dark?42:52)*(1+.105*breath);
+   const C=n*.5,R=n*.271*(1+.08*energy),light=R/(dark?29:36)*(1+.105*breath);
    const tx=C+n*pull.x,ty=C+n*pull.y,inv=1/R;
    const [u,v,w,h]=rotation;
    const a=1-2*(v*v+w*w),b=2*(u*v-h*w),c=2*(u*w+h*v);
    const d=2*(u*v+h*w),e=1-2*(u*u+w*w),f=2*(v*w-h*u);
    const g=2*(u*w-h*v),k=2*(v*w+h*u),l=1-2*(u*u+v*v);
    const ax=a*cs+b*sn,ay=b*cs-a*sn,bx=d*cs+e*sn,by=e*cs-d*sn,zx=g*cs+k*sn,zy=k*cs-g*sn;
-   if(gpu)return gpu([ax,bx,zx,ay,by,zy,c,f,l],R/n,energy,breath,light*(dark ? .98:-.82),pull);
+   const now=performance.now(),dt=min(.05,(now-last)/1000);last=now;
+   if(pull.strength)settle=now+800;
+   const active=now<settle;
+   if(!active&&settle){spring.fill(0);settle=0}
+   const damping=Math.exp(-13*dt),wave=energy+.18*breath;
+   const ca=cos(angle4),sa=sin(angle4);
    const data=pixels.data;data.fill(0);size=0;
    for(let j=0;j<mesh.length;j+=8){
-    const x=mesh[j]+energy*mesh[j+4],y=mesh[j+1]+energy*mesh[j+5],z=mesh[j+2]+energy*mesh[j+6];
+    // Rotate in ZW before projecting 4D to 3D, then apply the draggable camera.
+    const z0=mesh[j+2]+wave*mesh[j+6],w0=fourth[j>>3],scale=1/(1-.28*(w0*ca+z0*sa));
+    const x=(mesh[j]+wave*mesh[j+4])*scale,y=(mesh[j+1]+wave*mesh[j+5])*scale,z=(z0*ca-w0*sa)*scale;
     let px=C+R*(ax*x+ay*y+c*z),py=C+R*(bx*x+by*y+f*z);
-    // Ripple through the inner threads without changing the shell radius.
-    py+=R*.12*breath*mesh[j+5]*(1-mesh[j+7]);
     const depth=zx*x+zy*y+l*z;
-    // Soft directional falloff, with weaker movement on the back of the mesh.
-    if(pull.strength){
-     const dx=tx-px,dy=ty-py,side=dy+.32*dx,z01=min(1,max(0,.5+.5*depth));
-     const fall=1+(2.6*dx*dx+6*side*side)*inv*inv;
-     const response=mesh[j+7] ? .05+.18*z01*z01 : .13+.12*mesh[j+3];
-     const weight=pull.strength*response/(fall*fall);
-     px+=(dx-.5*dy)*weight;py+=(dy+.5*dx)*weight;
+    if(active){
+     const idx=j>>1,ox=spring[idx],oy=spring[idx+1];
+     const dx=tx-px-ox,dy=ty-py-oy;
+     const dist=1+(dx*dx+dy*dy)*inv*inv*5;
+     const force=pull.strength*(pull.pressed?1.45:1)*(17+48*mesh[j+7])*max(.15,1+depth)/(dist*dist);
+     const vx=spring[idx+2]=spring[idx+2]*damping+(dx*force-110*ox)*dt;
+     const vy=spring[idx+3]=spring[idx+3]*damping+(dy*force-110*oy)*dt;
+     px+=(spring[idx]=ox+vx*dt);py+=(spring[idx+1]=oy+vy*dt);
     }
     if(px<0||py<0||px>=n-1||py>=n-1)continue;
-    const ink=light*mesh[j+3]*(mesh[j+7]?(.29+.71*min(1,max(0,depth*8+.5))):1);
+    const ink=light*mesh[j+3]*(.32+.68*min(1,max(0,depth*.85+.52)));
     const m=px|0,o=py|0,A=px-m,B=py-o,i=o*n+m;
     add(i,ink*(1-A)*(1-B));add(i+1,ink*A*(1-B));add(i+n,ink*(1-A)*B);add(i+n+1,ink*A*B);
    }
@@ -1431,7 +1368,7 @@ $('finish').onclick=finishRecording;
  let render,visible=true,worker,drag=null,spin=0,rotation=[0,0,0,1],drawRequest=0;
  const still=()=>motion.matches||!!navigator.connection?.saveData;
  let prior,scheduled=0,produced=0,busy=false;
- let breath=0,pointer=null,pull={x:0,y:0,strength:0},resume=0;
+ let angle4=0,breath=0,pointer=null,pull={x:0,y:0,strength:0},resume=0;
  function send(){
   if(!render||!visible||document.hidden||!shell.offsetWidth)return;
   const wait=(navigator.hardwareConcurrency<=2||still()?40:28)-(performance.now()-produced);
@@ -1462,11 +1399,12 @@ $('finish').onclick=finishRecording;
   }
   spin=requestAnimationFrame(next);
  }
- function center(){resume=performance.now()+650;stopSpin();rotation=[0,0,0,1];refresh()}
+ function center(){resume=performance.now()+650;stopSpin();angle4=0;rotation=[0,0,0,1];refresh()}
  let moved=false;
  shell.addEventListener('pointerdown',e=>{
   if(drag||!e.isPrimary||e.button!==0)return;
-  stopSpin();moved=false;pointer=null;pull={...pull,strength:0};
+  stopSpin();moved=false;
+  if(e.pointerType==='mouse')pointer={x:e.clientX,y:e.clientY};
   drag={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp,vx:0,vy:0,ratio:Math.PI/shell.clientWidth,distance:0};
   shell.setPointerCapture(e.pointerId);shell.classList.add('held');refresh();
  });
@@ -1491,7 +1429,7 @@ $('finish').onclick=finishRecording;
  shell.onclick=e=>{
   if(e.detail&&moved)return;
   if(e.detail>1){center();return}
-  turn(still() ? .42 : .085,0);coast(.0026,-.0003);
+  if(!e.detail||still())turn(.42,0);
  };
  shell.addEventListener('keydown',e=>{
   resume=performance.now()+650;
@@ -1504,37 +1442,30 @@ $('finish').onclick=finishRecording;
   const moving=(drag&&moved)||spin||!still();
   const scale=moving?1.12:Math.min(1.6,Math.max(1.35,devicePixelRatio));
   const width=Math.max(180,Math.min(moving?392:510,Math.round(shell.clientWidth*1.65*scale)));
-  return {width,energy,breath,pull,dark:document.documentElement.dataset.theme!=='light',rotation};
+  return {width,energy,breath,pull,angle4,dark:document.documentElement.dataset.theme!=='light',rotation};
  }
  function start(){
   let slow=navigator.hardwareConcurrency<=2;
   try{
    if(!canvas.transferControlToOffscreen||!window.Worker)throw Error();
-   const code='const make='+makeField.toString()+';let draw;onmessage=({data})=>{if(data.canvas){try{draw=make(data.canvas,data.software)}catch{postMessage("fallback")}}else if(draw){draw(data);postMessage(1)}}';
+   const code='const make='+makeField.toString()+';let draw;onmessage=({data})=>{if(data.canvas)draw=make(data.canvas);else{draw(data);postMessage(1)}}';
    const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
    worker=new Worker(url);URL.revokeObjectURL(url);
    const off=canvas.transferControlToOffscreen();
    let pending;
-   worker.onmessage=({data})=>{
-    if(data==='cpu'){slow=true;return}
-    if(data==='fallback'){
-     const next=canvas.cloneNode(false);canvas.replaceWith(next);canvas=next;
-     const off=canvas.transferControlToOffscreen();
-     worker.postMessage({canvas:off,software:true},[off]);
-     busy=false;pending=null;render(state());return;
-    }
+   worker.onmessage=()=>{
     ready();busy=false;
     if(pending){const next=pending;pending=null;render(next)}
    };
    worker.postMessage({canvas:off},[off]);
    render=v=>{if(busy){pending=v;return}busy=true;worker.postMessage(v)};
-  }catch{slow=true;worker?.terminate();const draw=makeField(canvas,true);render=v=>{draw(v);ready()}}
+  }catch{slow=true;worker?.terminate();const draw=makeField(canvas);render=v=>{draw(v);ready()}}
 
   // Sample pointer position at animation cadence, never per mouse event.
   let timer=0,phase=0,last=0,due=0;
 
   window.addEventListener('pointermove',e=>{
-   if(visible&&!drag&&!still()&&e.pointerType==='mouse')pointer={x:e.clientX,y:e.clientY};
+   if(visible&&!still()&&e.pointerType==='mouse')pointer={x:e.clientX,y:e.clientY};
   },{passive:true});
   function clearPointer(){pointer=null}
   window.addEventListener('blur',clearPointer);
@@ -1547,12 +1478,12 @@ $('finish').onclick=finishRecording;
     const u=(pointer.x-box.left)/box.width-.5,v=(pointer.y-box.top)/box.height-.5;
     target=Math.min(1,Math.max(0,(.51-Math.hypot(u,v))*8));
     if(target){
-     const rate=pull.strength?1-Math.exp(-dt/98):1;
+     const rate=pull.strength?1-Math.exp(-dt/42):1;
      x+=(u-x)*rate;y+=(v-y)*rate;
     }
    }
-   const strength=target+(pull.strength-target)*Math.exp(-dt/(target?170:270));
-   pull={x,y,strength:strength<.01?0:strength};
+   const strength=target+(pull.strength-target)*Math.exp(-dt/(target?85:110));
+   pull={x,y,strength:strength<.01?0:strength,pressed:!!drag};
   }
   // Keep the frame cadence aligned to the display, skipping busy frames.
   function drift(now){
@@ -1561,11 +1492,12 @@ $('finish').onclick=finishRecording;
    if(now<due-1)return;
    const interval=1000/(slow?20:30);
    due=Math.max(due+interval,now+interval*.6);
-   if(drag||spin||now<resume){last=now;return}
+
    if(busy)return;
    const dt=Math.max(0,Math.min(80,now-last));last=now;
-   phase+=dt*.00116;breath=Math.sin(phase);
    attract(dt);
+   if(drag||spin||now<resume){send();return}
+   angle4+=dt*.000146;phase+=dt*.00116;breath=Math.sin(phase);
    turn(dt*.000088,-dt*.000016,true);
   }
   function activity(){
@@ -1588,6 +1520,261 @@ $('finish').onclick=finishRecording;
   activity();
  }
  if('requestIdleCallback' in window)requestIdleCallback(start,{timeout:350});else setTimeout(start,60);
+})();
+
+// Each exhibit owns its clock. A paused or offscreen exhibit schedules no frames.
+(()=>{
+ const {sin,cos,PI,max,min,abs}=Math,clamp=(x,a,b)=>min(b,max(a,x));
+ const mint='#67f4dc',sky='#88c7ff',gold='#ffc078',white='#eaf5ff',lilac='#ceadff';
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ for(const root of document.querySelectorAll('[data-lab]')){
+  const get=s=>root.querySelector(s),kind=root.dataset.lab,canvas=get('canvas'),c=canvas.getContext('2d');
+  if(!c)continue;
+  const slider=get('input'),out=get('output'),play=get('.lab-play'),video=get('video');
+  const name=root.closest('.pub').querySelector('h3').textContent;
+  let active=false,paused=reduced.matches||!!navigator.connection?.saveData,clock=0,raf=0,prev=0;
+  let cloud,centers,backdrop,yaw=.46,pitch=.38,drag,loading=false;
+  function line(a,b,color,width=2){
+   c.beginPath();c.moveTo(...a);c.lineTo(...b);c.strokeStyle=color;c.lineWidth=width;c.stroke();
+  }
+  function disk(x,y,r,fill){c.beginPath();c.arc(x,y,r,0,2*PI);c.fillStyle=fill;c.fill()}
+  function rect(x,y,w,h,fill,r=0){
+   c.fillStyle=fill;c.beginPath();c.roundRect(x,y,w,h,r);c.fill();
+  }
+  function label(msg,x,y,color=white,size=18,align='left'){
+   c.fillStyle=color;c.font='600 '+size+'px Manrope, sans-serif';c.textAlign=align;c.fillText(msg,x,y);
+  }
+  function project([x,y,z]){
+   z-=.63;
+   return [340+440*(z*cos(yaw)+x*sin(yaw)),199+440*(y*cos(pitch)+(x*cos(yaw)-z*sin(yaw))*sin(pitch))];
+  }
+  function room(){
+   if(backdrop){c.drawImage(backdrop,0,0);return}
+   for(let i=-6;i<=8;i++){
+    line(project([i*.1,.19,-.22]),project([i*.1,.19,1.52]),'#658bb328',1);
+    line(project([-.65,.19,.1*i+.6]),project([.7,.19,.1*i+.6]),'#658bb328',1);
+   }
+   if(!cloud)return;
+   // Reproject only when the viewer orbits. Keep the 24k-point room cached between steps.
+   for(let i=0;i<cloud.length;i+=6){
+    const [x,y]=project([cloud[i]/255-.5,cloud[i+1]/255-.5,cloud[i+2]/170]);
+    c.fillStyle='rgba('+(42+cloud[i+3]*.71)+','+(70+cloud[i+4]*.76)+','+(94+cloud[i+5]*.76)+',.69)';
+    c.fillRect(x,y,2,2);
+   }
+   backdrop=document.createElement('canvas');backdrop.width=720;backdrop.height=396;
+   backdrop.getContext('2d').drawImage(canvas,0,0);
+  }
+  function quadruped(p,heading,stride){
+   const gait=stride*2*PI/.20,ground=.19,body=ground-.144+.004*cos(2*gait);
+   const at=(x,y,z)=>project([p[0]+x*cos(heading)+z*sin(heading),y,p[2]+z*cos(heading)-x*sin(heading)]);
+   c.lineCap='round';c.lineJoin='round';
+   line(at(0,ground,-.09),at(0,ground,.09),'#010d1a90',26);
+   // Opposing diagonal pairs trot together. Solve two equal leg links from each foot to its hip.
+   function legs(side){
+    for(const end of [-1,1]){
+     const phase=(stride/.2+(end*side<0?.5:0))%1;
+     const dz=.05*(phase<.5?1-4*phase:-cos(2*PI*(phase-.5)));
+     const lift=phase<.5?0:.036*sin(2*PI*(phase-.5));
+     const hip=.072*end,x=.043*side,dy=ground-lift-body;
+     const dist=Math.hypot(dz,dy),bend=Math.sqrt(max(0,.088**2-dist**2/4))/dist;
+     const a=at(x,body,hip),b=at(x,body+dy/2+dz*bend,hip+dz/2-dy*bend),f=at(x,ground-lift,hip+dz);
+     line(a,b,'#09162a',13);line(b,f,'#071021',8);
+     line(a,b,side>0?white:'#829abe',8);line(b,f,'#536782',4);
+     disk(...b,5,'#12273e');disk(...b,2.4,mint);disk(...f,4,'#0b182c');
+    }
+   }
+   const side=cos(yaw+heading)>0?1:-1;
+   legs(-side);
+   const box=(x,y,z,w,h,l,colors)=>{
+    const pts=Array.from({length:8},(_,i)=>at(x+(i&1?w:-w),y+(i&2?h:-h),z+(i&4?l:-l)));
+    const b=side>0?1:0,e=sin(yaw+heading)>0?0:4;
+    for(const [j,face] of [[0,[b,b+2,b+6,b+4]],[1,[e,e+1,e+3,e+2]],[2,[0,1,5,4]]]){
+     c.beginPath();for(const i of face)c.lineTo(...pts[i]);c.closePath();c.fillStyle=colors[j];c.fill();c.strokeStyle='#15223a';c.lineWidth=1.5;c.stroke();
+    }
+   };
+   box(0,body,0,.043,.033,.104,['#a7c3d6','#6b85a4',white]);
+   box(0,body-.041,-.025,.031,.009,.045,['#1e3448','#384f6a','#506985']);
+   box(0,body-.006,.119,.039,.028,.022,['#213547','#142236','#536881']);
+   line(at(-.028,body-.01,.143),at(.028,body-.01,.143),mint,4);
+   legs(side);
+   for(const end of [-1,1]){disk(...at(side*.05,body,end*.071),8,'#16263b');disk(...at(side*.05,body,end*.071),4.6,'#bad0de')}
+   line(at(side*.045,body,-.028),at(side*.045,body,.028),'#173047',5);
+   line(at(side*.045,body,-.02),at(side*.045,body,.02),mint,2);
+  }
+  function replay(){
+   room();
+   if(!centers){label(loading?'Loading reconstruction…':'Press play to load the sample',360,210,sky,18,'center');return}
+   const t=video.currentTime||0;
+   slider.value=t;out.value=t.toFixed(1)+' / 8 s';
+   const f=t/8*(centers.length-1),k=min(centers.length-2,Math.floor(f));
+   const a=centers[k],b=centers[k+1],pos=a.map((v,i)=>v+(b[i]-v)*(f-k));
+   const path=centers.map(project);
+   for(let i=1;i<path.length;i++){
+    line(path[i-1],path[i],'#072733',6);line(path[i-1],path[i],i<=k?mint:'#c6deff',2);
+    disk(...path[i],3.8,white);
+   }
+   line(path[k],project(pos),mint,3);
+   const angle=Math.atan2(b[0]-a[0],max(.04,b[2]-a[2]));
+   quadruped(pos,angle,pos[2]);
+   label('291   /   Veo 3.1',24,371,white,18);
+  }
+  async function load(){
+   if(loading||centers)return;
+   loading=true;get('.scene-label').textContent='VGGT · Drag to orbit';
+   try{
+    const [r,clip]=await Promise.all([fetch('assets/media/vggt291.txt'),fetch(video.dataset.clip)]);
+    if(!r.ok||!clip.ok)throw Error();
+    const [data,blob]=await Promise.all([r.json(),clip.blob()]);
+    cloud=Uint8Array.from(atob(data.points),x=>x.charCodeAt(0));centers=data.centers;
+    // The silent clip is small enough to seek even on hosts without byte ranges.
+    video.muted=true;video.preload='auto';video.src=URL.createObjectURL(blob);
+    video.onseeked=paint;video.onloadeddata=paint;
+    sync();
+   }catch{loading=false;paused=true;sync();get('.scene-label').textContent='Retry with Play'}
+   finally{loading=false}
+  }
+  function orbit(dx,dy){
+   yaw+=dx;pitch=clamp(pitch+dy,-.35,1.45);backdrop=null;paint();
+  }
+  if(video){
+   canvas.onpointerdown=e=>{
+    if(!e.isPrimary||e.button!==0)return;
+    drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);
+   };
+   canvas.onpointermove=e=>{
+    if(!drag||!e.isPrimary)return;
+    orbit((e.clientX-drag[0])*.009,(e.clientY-drag[1])*.007);drag=[e.clientX,e.clientY];
+   };
+   canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=()=>drag=null;
+   canvas.onkeydown=e=>{
+    const d={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.09],ArrowDown:[0,-.09]}[e.key];
+    if(d){e.preventDefault();orbit(...d)}
+   };
+   get('.view-reset').onclick=()=>orbit(.46-yaw,.38-pitch);
+  }
+  function road(shift){
+   rect(0,93,720,196,'#182a42');
+   for(const y of [86,296]){
+    line([0,y],[720,y],'#5788ab',2);
+    for(let i=-1;i<17;i++)line([i*52-shift%52,y],[i*52+12-shift%52,y],'#9de9ed',3);
+   }
+   for(let x=-80;x<800;x+=80)rect(x-shift%80,189,42,3,'#9bacc6',1);
+   for(const y of [101,278])rect(0,y,720,2,'#7595b5');
+  }
+  function car(x,y,color,truck=false,angle=0){
+   c.save();c.translate(x,y);c.rotate(angle);
+   const length=truck?116:80;
+   rect(-length/2-3,-20,length+6,47,'#02091b99',12);
+   for(const i of [-1,1])for(const j of [-1,1])rect(i*(length/2-15)-7,j*20-2,14,5,'#030915',2);
+   rect(-length/2,-19,length,38,color,9);
+   if(truck){
+    rect(-58,-20,81,40,'#8da0be',4);
+    for(let i=-51;i<20;i+=7)rect(i,-17,2,34,'#bacce1',1);
+    rect(38,-16,11,32,'#11273e',4);
+   }else{
+    rect(-25,-16,51,32,'#10233a',8);rect(-16,-14,29,28,color,5);
+    rect(16,-11,2,22,'#47667a',1);
+   }
+   for(const i of [-1,1]){
+    rect(length/2-5,10*i-4,4,8,'#f4fcff',2);rect(-length/2+1,10*i-4,4,8,'#ff836c',2);
+   }
+   c.restore();
+  }
+  function dual(){
+   const cap=+slider.value,speed=min(10,cap),x=82+clock*50;
+   road(0);
+   for(let y=107;y<275;y+=19)rect(527,y,71,10,'#b3c9df55',1);
+   const y=188+58*sin(clock*1.1);
+   disk(563,y,25,'#ffc07829');line([552,y],[574,y],gold,11);disk(563,y-2,8,white);
+   car(430,144,'#758cab');
+   label('Pedestrian at crossing',690,47,gold,18,'right');
+   const travel=240*speed/10;
+   rect(x,212,travel,46,'#67f4dc22',12);
+   c.setLineDash([6,7]);line([x,235],[x+240,235],sky,2);c.setLineDash([]);
+   line([x,235],[x+travel,235],mint,4);
+   for(let i=1;i<=4;i++)disk(x+travel*i/4,235,4.5,mint);
+   car(x,235,mint);
+   for(const [i,title,value,color] of [[0,'Planner',10,sky],[1,'LLM cap',cap,lilac],[2,'Selected',speed,mint]]){
+    const left=34+i*232;
+    label(title,left,334,color,17);
+    label(value+' m/s',left,370,white,26);
+    if(i<2)label(i?'→':'min',left+148,357,'#89a4c4',21);
+   }
+   out.value=cap+' m/s';slider.setAttribute('aria-valuetext',cap+' m/s, selected speed '+speed+' m/s');
+  }
+  function esp(){
+   const pred=+slider.value,actual=2,t=clock%8-3;
+   road((clock%8)*20);
+   const lane=(time,cross)=>{
+    const u=clamp((time-cross+.5)/1.5,0,1);
+    return 145+90*u*u*(3-2*u);
+   };
+   const x=time=>260+time*68;
+   function trace(cross,color,dashed){
+    c.beginPath();
+    for(let i=0;i<=100;i++)c.lineTo(x(i/20),lane(i/20,cross));
+    if(dashed)c.setLineDash([9,7]);c.lineWidth=4;c.strokeStyle=color;c.stroke();c.setLineDash([]);
+    disk(x(cross),190,6,color);
+   }
+   trace(actual,mint,false);trace(pred,gold,true);
+   line([56,145],[260,145],'#9eacbf',2);
+   car(515+t*17,145,'#b1c8df',true);
+   car(-65+(t+3)*58,235,sky,true);
+   car(x(t),lane(t,actual),white,false,Math.atan((lane(t+.02,actual)-lane(t-.02,actual))/2.72));
+   label((t<0?'History  ':'Future  +')+t.toFixed(1)+' s',688,47,sky,19,'right');
+   label('Observed  2.0 s',27,333,mint,19);
+   label('Forecast  '+pred.toFixed(1)+' s',27,366,gold,19);
+   label('Clamped timing error',685,333,sky,17,'right');
+   label(min(2,abs(pred-actual)).toFixed(1)+' s',685,370,white,28,'right');
+   out.value=pred.toFixed(1)+' s';slider.setAttribute('aria-valuetext',pred.toFixed(1)+' s, clamped error '+min(2,abs(pred-actual)).toFixed(1)+' s');
+  }
+  function paint(){
+   c.clearRect(0,0,720,396);c.save();
+   if(video)replay();else if(kind==='dual')dual();else esp();
+   c.restore();
+  }
+  function loop(now){
+   if(now-prev>=48){
+    const dt=min(.12,(now-prev)/1000);prev=now;
+    if(kind==='dual'){
+     // Roll out the selected speed for one approach, then restart.
+     clock+=dt*min(+slider.value,10)/10;
+     if(clock>3.9)clock=0;
+    }else clock+=dt;
+    paint();
+   }
+   raf=requestAnimationFrame(loop);
+  }
+  function sync(){
+   cancelAnimationFrame(raf);
+   const run=active&&!document.hidden&&!paused;
+   play.textContent=paused?'▶':'Ⅱ';
+   play.setAttribute('aria-label',(paused?'Play ':'Pause ')+name);
+   if(video&&centers){
+    if(run)video.play().catch(()=>{if(!document.hidden&&active&&!paused&&video.paused){paused=true;sync()}});
+    else video.pause();
+   }
+   if(active)paint();
+   if(run&&(!video||centers)){prev=performance.now();raf=requestAnimationFrame(loop)}
+  }
+  slider.oninput=()=>{
+   if(video){
+    if(!centers)return;
+    paused=true;video.currentTime=+slider.value;sync();
+   }else paint();
+  };
+  play.onclick=()=>{paused=!paused;if(video&&!centers)load();sync()};
+  function visible(on){
+   active=on;
+   if(active&&video&&!centers&&!navigator.connection?.saveData)load();
+   if(active&&video&&!centers&&navigator.connection?.saveData)get('.scene-label').textContent='Play to load';
+   sync();
+  }
+  if('IntersectionObserver' in window)new IntersectionObserver(([e])=>visible(e.isIntersecting)).observe(root);
+  else visible(true);
+  document.addEventListener('visibilitychange',sync);
+  reduced.addEventListener('change',()=>{paused=reduced.matches;sync()});
+ }
 })();
 
 })();

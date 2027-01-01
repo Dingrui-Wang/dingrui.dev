@@ -4,9 +4,15 @@ My research homepage and a conversational guide to my work in autonomous driving
 
 ## How it works
 
-Drag the particle sphere to rotate it, or focus it and use the arrow keys. Press Home to reset its orientation. Scroll to reveal the navigation and browse the full academic profile. The profile is also readable without JavaScript.
+Drag Blazy Brain to rotate it, or focus it and use the arrow keys. Press Home to reset its orientation. Scroll to reveal the navigation and browse the full academic profile. The profile is also readable without JavaScript.
 
-The page uses static HTML, CSS and JavaScript. The browser builds the landscape from SVG paths and projects a 3D point cloud onto a canvas. The sphere slowly turns in 3D with a target of 30 frames per second on accelerated WebGL and 20 on low-core devices or Canvas 2D. Its inner strands pulse gently and nearby points follow the pointer. It pauses out of view. The page respects reduced motion and loads research videos as they approach the viewport. The sun and moon control saves a theme preference. Use `?theme=light` or `?theme=dark` to preview either version.
+Blazy Brain projects three folded ribbons from four dimensions. A worker draws up to 30 frames per second on Canvas 2D and pauses offscreen. Each point responds to the pointer with a spring and damping.
+
+## Research demonstrations
+
+- [Target-Bench](https://target-bench.github.io/) uses the project’s public [Veo video](https://target-bench.github.io/resources/evaluation_pipeline/sample_291_vggt_veo.mp4) and [VGGT reconstruction](https://target-bench.github.io/resources/evaluation_pipeline/sample_291_vggt_veo.glb) for sample 291. The page loads a silent transcode and a 24,000-point subset on demand. An illustrated quadruped follows eight interpolated camera positions in relative coordinates. Playback approximates the timing and does not run inference.
+- [DualAD](https://arxiv.org/abs/2409.18053) illustrates the speed intervention in Eq. 9 with a user-controlled cap and a 10 m/s baseline.
+- [ESP](https://arxiv.org/abs/2405.04100) illustrates one forecast and one agent. The demonstration uses a 2 s clamp and compares the onset of a lane crossing over five seconds following three seconds of history. Both driving scenes use synthetic examples.
 
 The three suggested questions open prepared answers locally, even if the inference service is busy. For custom questions, DR-42 retrieves public profile notes and streams answers from a separate server. Some answers appear sentence by sentence while the server checks profile details. A labeled extract is available if the service is busy or unreachable.
 
