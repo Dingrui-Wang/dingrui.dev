@@ -69,7 +69,7 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.043em;font-weight:600}
 .greeting>*{grid-area:1/1}
 #hello{transition:opacity .52s ease,transform .56s cubic-bezier(.2,.7,.2,1);white-space:nowrap;line-height:1.28}
 [data-welcome] #hello{opacity:0;transform:translateY(12px)}
-#welcome{position:absolute;white-space:pre;line-height:1.18;font-weight:510;letter-spacing:-.05em;font-size:clamp(min(1.44rem,6.1vw),min(3.5vw,5svh),2.875rem);pointer-events:none;transition:opacity .23s,transform .28s}
+#welcome{position:absolute;white-space:pre;line-height:1.18;font-weight:510;letter-spacing:-.05em;font-size:clamp(min(1.44rem,5.25vw),min(3.5vw,5svh),2.875rem);pointer-events:none;transition:opacity .23s,transform .28s}
 :root:not([data-welcome]) #welcome{display:none}
 [data-welcome=leaving] #welcome{opacity:0;transform:translateY(-12px)}
 #welcome:before{content:attr(data-line);visibility:hidden}
@@ -369,6 +369,12 @@ footer a{margin-left:auto}
  #starters button{padding:4px 8px;font-size:.73rem}
 }
 
+.mast .tabs{transition:transform .28s}
+.mast.roaming .tabs{transform:translateY(-8px)}
+.mast .brand.prism{background:linear-gradient(100deg,#ff638c,#ffb043,#5bdf9e,#51b5ff,#bd86ff,#ff638c) 0% 50% / 160% 100%;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:refraction 1.15s ease-in-out}
+#theme.prism .icon{stroke:url(#prism);filter:drop-shadow(0 0 3px #8ce2ff75)}
+@keyframes refraction{to{background-position:100% 50%}}
+
 /* A crisp, resolution-independent horizon under an open sky. */
 :root,:root[data-theme=dark]{
  --sky:linear-gradient(180deg,#010612,#030d23 36%,#07183b 62%,#122556 77%,#182b65 84%,#07132f 100%);
@@ -640,7 +646,7 @@ footer a{margin-left:auto}
 .pubs{margin:0}
 .pub,.pub+.pub{border-top:1px solid var(--line);margin:0;padding:clamp(32px,4vw,56px) 0;grid-template-columns:var(--columns);gap:var(--gutter);align-items:center}
 .pub:last-child{padding-bottom:0}
-.below{--chapter:clamp(1.68rem,3vw,2.55rem);--project:clamp(1.55rem,2.45vw,2.12rem);--copy:clamp(.95rem,1.14vw,1rem)}
+.below{--chapter:clamp(1.68rem,3vw,2.55rem);--project:clamp(1.32rem,2.05vw,1.82rem);--copy:clamp(.95rem,1.14vw,1rem)}
 .below .pub h3,#videos h3{margin:6px 0 15px;font-size:var(--project);font-weight:620;letter-spacing:-.043em;line-height:1.16}
 .pub .venue,#videos .kicker{display:block;font:600 .79rem/1.5 var(--mono);letter-spacing:.065em;color:var(--accent);text-transform:uppercase}
 .research-question{font-weight:680;line-height:1.38;font-size:1.12rem;letter-spacing:-.019em}
