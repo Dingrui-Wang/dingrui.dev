@@ -568,6 +568,11 @@ dialog button:hover,.chapters [aria-current]{color:#ffb37c}
  .films a{min-height:44px;font-size:.86rem}
  .films time{font-size:.77rem}
 }
+@media(min-width:375px) and (max-width:500px){
+ .films:lang(en){display:flex;gap:7px}
+ .films:lang(en) a{flex:auto;gap:5px;padding-inline:8px;font-size:.81rem}
+ .films:lang(en) time{font-size:.72rem}
+}
 main .eyebrow{white-space:normal;line-height:1.55}
 #loop-switch.paused i{background:none}
 .limits code{overflow-wrap:anywhere}
