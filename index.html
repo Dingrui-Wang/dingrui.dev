@@ -102,7 +102,7 @@ try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.
     <button type="button" class="round" id="stop" aria-label="Stop generating" title="Stop generating" hidden><svg class="icon stop" aria-hidden="true"><use href="#i-stop"/></svg></button>
     <button type="button" class="round" id="finish" aria-label="Finish recording and transcribe" title="Transcribe" hidden><svg class="icon check" aria-hidden="true"><use href="#i-check"/></svg></button>
    </form>
-   <div id="starters" role="group" aria-label="Suggested questions with prepared answers">
+   <div id="starters" role="group" aria-label="Suggested questions">
     <button type="button" data-note="about">Who is Dingrui?</button>
     <button type="button" data-note="target">What is Target-Bench?</button>
     <button type="button" data-note="dr42">How does DR-42 work?</button>
@@ -424,7 +424,7 @@ try{const theme=new URLSearchParams(location.search).get('theme')||localStorage.
  <p>This site counts page views to understand its audience. The server estimates the country or region from the network address locally. It keeps separate daily totals by region and device type for 30 days. The counter stores no IP addresses, browser identifiers, precise locations or chat content. <a href="https://db-ip.com/" rel="noreferrer">IP Geolocation by DB-IP</a> (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a>).</p>
  <label class="skip-counting"><input type="checkbox" id="skipCounting"> Skip page counts on this browser</label>
  <p class="fine" id="countingStatus" role="status">This preference is saved locally. We also honor Do Not Track and Global Privacy Control.</p>
- <h3>Questions</h3><p>Suggested questions open prepared answers on your device. When you send a custom message, the question and up to two previous questions go to Dingrui’s inference service for context. The app keeps the chat in this tab’s memory. Start a new chat or reload to clear it.</p>
+ <h3>Questions</h3><p>Selecting a suggestion or sending a message sends your question and up to two previous questions to Dingrui’s inference service. If the model is unavailable, you may see a labeled extract from the public profile. The app keeps the chat in this tab’s memory. Start a new chat or reload to clear it.</p>
  <h3>Voice</h3><p>Voice recording starts only after you choose it and grant microphone access. Up to 20 seconds of audio are sent for transcription when you finish. Review and edit the transcript before sending it as a question. Discarding a recording before it finishes keeps it on your device.</p>
  <h3>Video</h3><p>Playing the featured animation connects your browser to Bilibili.</p>
  <h3>Coffee chats</h3><p>The coffee chat link opens Cal.com in a new tab. Cal.com processes your time request and contact details. Dingrui reviews each request before a meeting is added to his calendar.</p>
@@ -729,32 +729,27 @@ function beginChat(from,user,answer){
  dismissFlight=done;fly.onfinish=done;
 }
 
-const starters=all('#starters button');
-for(const button of starters)button.onclick=()=>ask(button.textContent);
+for(const button of all('#starters button'))button.onclick=()=>ask(button.textContent);
 // One relevant follow-up after the bio, without adding another row on the landing screen.
 const followUps={
- about:['impression','What’s Dingrui like?','Dingrui 是个什么样的人？'],
- impression:['aiValues','Why go all in on AI?','他为什么选择 All in AI？'],
- aiValues:['builder','Does he think like a founder?','他有创业者的思维吗？'],
- builder:['growth','What could he improve?','他最需要改进的地方是什么？']
+ about:['What’s Dingrui like?','Dingrui 是个什么样的人？'],
+ impression:['Why go all in on AI?','他为什么选择 All in AI？'],
+ aiValues:['Does he think like a founder?','他有创业者的思维吗？'],
+ builder:['What could he improve?','他最需要改进的地方是什么？']
 };
-async function ask(question,prepared){
+async function ask(question){
  if(!question||active||voiceBusy())return;
  finishGreeting();closeDialogs();notice();$('voiceNotice').hidden=true;
  if(location.hash&&location.hash!=='#home')history.replaceState(null,'',location.pathname+location.search+'#home');
  const start=performance.now(),turn={controller:new AbortController(),stopped:false};
- const saved=starters.find(b=>b.textContent.toLowerCase()===question.toLowerCase());
- const note=prepared||saved&&docs[saved.dataset.note];
- const request=note?null:fetch(API+'ask',{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,previous:previous.slice(-2)}),signal:turn.controller.signal});
+ const request=fetch(API+'ask',{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,previous:previous.slice(-2)}),signal:turn.controller.signal});
  const scrolled=scrollY>0,from=beforeChat();
  toggleChat(true);
  field.value='';field.style.removeProperty('height');field.blur();
  const trace={question,steps:[],sources:[],tokens:[],asr:lastSpeech,zh:/[\u3400-\u9fff]/.test(question)};
  lastSpeech=null;latest=null;
  active=turn;
- if(note){
-  flow.reset();select('.workspace').classList.add('compact');
- }else{setPending(true);flow.start(trace)}
+ setPending(true);flow.start(trace);
  const user=el('p','user',question),answer=el('article','answer'),head=el('div','head','DR-42'),body=el('p','text waiting',trace.zh?'正在检索公开资料…':'Finding relevant sources…'),refs=el('ol');
  head.prepend(el('span','pearl'));answer.append(head,body,refs);thread.append(user,answer);
  while(thread.children.length>24){thread.firstChild.remove();thread.firstChild.remove()}
@@ -818,10 +813,6 @@ async function ask(question,prepared){
   updateTrace();
  }
  try{
-  if(note){
-   mode='prepared';status='Prepared answer';text=note[trace.zh?'zh':'en'];trace.sources=[note.id];done=true;
-   return;
-  }
   const r=await request;
   clearTimeout(connect);
   code=r.status;
@@ -864,10 +855,10 @@ async function ask(question,prepared){
    for(const id of trace.sources){const li=el('li');li.append(sourceLink(id));refs.append(li)}
    addTools(answer,text,mode==='live'&&trace.first?trace:null,status);
    const next=followUps[trace.sources[0]];
-   if(next&&done&&!turn.stopped){
-    const button=el('button','follow-up',next[trace.zh?2:1]);
+   if(next&&!turn.stopped&&(done||(mode==='extract'&&code!==429))){
+    const button=el('button','follow-up',next[trace.zh?1:0]);
     button.append(icon('send'));
-    button.onclick=()=>ask(next[trace.zh?2:1],docs[next[0]]);
+    button.onclick=()=>ask(next[trace.zh?1:0]);
     answer.append(button);
    }
    if(!turn.stopped&&mode!=='guide'&&!docs[trace.sources[0]]?.guide)previous=[...previous.slice(-1),question];
