@@ -32,7 +32,9 @@ A single locally hosted map uses [Natural Earth shaded relief](https://www.natur
 
 ## Projects for Fun
 
-[Short Catch](https://dingrui.dev/short-catch/) shows how a 66-line Python controller handles two rocket landings in an independent simulation. Play the 22-second clip on the [homepage](https://dingrui.dev/#videos), or open the [English](https://dingrui.dev/short-catch/) or [Chinese](https://dingrui.dev/short-catch/zh.html) project page for the full film, equations and 3D model views. Select points on the four charts with a pointer or the arrow keys. The plots and downloadable CSV files come from offline simulation runs. Both films load on demand and offer English and Chinese captions.
+[Short Catch](https://dingrui.dev/short-catch/) is an independent simulation of two rocket stages landing on the same pair of tower arms. Read the [997-byte Python controller](https://dingrui.dev/short-catch/#controller) and replay the commands it sent during a simulated landing. Both stages passed the checks in [333 of 333 selected ordinary-weather simulations](https://dingrui.dev/short-catch/#trials). This result applies only to that sample.
+
+Play the 22-second clip on the [homepage](https://dingrui.dev/#videos), or open the [English](https://dingrui.dev/short-catch/) or [Chinese](https://dingrui.dev/short-catch/zh.html) project page. The films and five interactive diagrams follow the earlier 66-line flight. Both films have English and Chinese captions. Scrub the plots with a pointer or the arrow keys. Open a [3D detail](https://dingrui.dev/short-catch/#models) to rotate and zoom using a mouse or touch. Each model and film loads when selected.
 
 The Bilibili player for *Stick Figure vs. Math* loads after you press play. The view count is a snapshot. Click the title to open the original video on Bilibili.
 

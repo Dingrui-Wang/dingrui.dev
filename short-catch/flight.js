@@ -3,56 +3,37 @@ try {
   document.documentElement.classList.toggle('light', localStorage.getItem('theme') === 'light');
 } catch {}
 
-// Read the plotted samples themselves. Select an actual sample, even in the
-// nonuniform 4–40 ms contact log, and preserve jumps at ignition and contact.
-for (const figure of document.querySelectorAll('.trace')) {
-  const plot = figure.querySelector('.plot');
-  const input = plot.querySelector('input');
-  const cursor = plot.querySelector('.cursor');
-  const curves = Array.from(plot.querySelectorAll('polyline'), line => {
-    const samples = new Map(Array.from(line.points, p => [p.x, p.y]));
-    return [...samples.values()];
-  });
-  const times = [...new Set(Array.from(plot.querySelector('polyline').points, p => p.x))];
-  const ceiling = plot.querySelector('svg').viewBox.baseVal.height;
-  const time = figure.querySelector('figcaption span');
-  const values = figure.querySelectorAll('.legend b');
-  const markers = cursor.querySelectorAll('i');
-  const {td, yd, prefix} = figure.dataset;
-  let index;
-
-  function select(i) {
-    index = Math.min(times.length-1,Math.max(0,i));
-    const t = times[index];
-    cursor.style.left = 100*(t-times[0])/(times.at(-1)-times[0])+'%';
-    time.textContent = prefix+t.toFixed(+td)+' s';
-    for (let j=0; j<curves.length; j++) {
-      const value = curves[j][index];
-      markers[j].style.bottom = 100*value/ceiling+'%';
-      values[j].textContent = value.toFixed(+yd);
-    }
-    input.value = t;
-    input.setAttribute('aria-valuetext', [time.textContent, ...Array.from(values, b => b.parentElement.textContent)].join(', '));
-  }
-  function nearest(t) {
-    return times.reduce((k,x,i) => Math.abs(x-t)<Math.abs(times[k]-t)?i:k,0);
-  }
-  select(nearest(+input.value));
-  input.hidden = false;
-  input.addEventListener('input', () => select(nearest(input.valueAsNumber)));
-  input.addEventListener('keydown', e => {
-    const to = {ArrowRight:index+1,ArrowUp:index+1,ArrowLeft:index-1,ArrowDown:index-1,
-                PageUp:index+10,PageDown:index-10,Home:0,End:times.length-1}[e.key];
-    if (to==null || e.altKey || e.ctrlKey || e.metaKey) return;
-    e.preventDefault();
-    select(to);
-  });
-  input.addEventListener('pointermove', e => {
-    if (e.pointerType!=='mouse' || e.buttons) return;
-    const rect=plot.getBoundingClientRect();
-    select(nearest(times[0]+(times.at(-1)-times[0])*(e.clientX-rect.left)/rect.width));
-  });
+// The large mesh inspector and the small replay controls are independent.
+const main=document.querySelector('main');
+main.classList.add('instruments');
+function activate(){
+  import(main.dataset.playback).catch(()=>main.classList.remove('instruments'));
 }
+if ('IntersectionObserver' in window) {
+  const obs=new IntersectionObserver(rows=>{
+    if(rows.some(r=>r.isIntersecting)){obs.disconnect();activate()}
+  },{rootMargin:'380px 0px'});
+  for(const node of main.querySelectorAll('#controller,#physics'))obs.observe(node);
+}else activate();
+
+const copy=document.getElementById('copy-code');
+const policy=document.getElementById('policy');
+const chinese=document.documentElement.lang.startsWith('zh');
+let revert;
+copy.hidden=false;
+copy.onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText(policy.textContent);
+    copy.textContent=chinese?'已复制':'Copied';
+  }catch{
+    const range=document.createRange(),selection=window.getSelection();
+    range.selectNodeContents(policy);
+    selection.removeAllRanges();selection.addRange(range);
+    copy.textContent=chinese?'已选中':'Selected';
+  }
+  clearTimeout(revert);
+  revert=setTimeout(()=>{copy.textContent=chinese?'复制':'Copy'},1700);
+};
 
 // Regular links remain playable if scripting, native dialogs or codecs are missing.
 const cinema = document.querySelector('#cinema');
@@ -68,7 +49,7 @@ for (const trigger of document.querySelectorAll('[data-film]')) {
     chapters.hidden=name!=='mission';
     failure.hidden=true;
     failure.querySelector('a').href=trigger.href;
-    document.querySelector('#film-name').textContent='Short Catch · '+(name==='mission' ? (document.documentElement.lang==='en'?'Full mission':'完整任务') : (document.documentElement.lang==='en'?'Both catches':'两次捕获'));
+    document.querySelector('#film-name').textContent='Short Catch · '+(name==='mission' ? (chinese?'完整任务 · 66 行版':'Full mission · 66 lines') : (chinese?'两次捕获 · 66 行版':'Both catches · 66 lines'));
     for (const [lang,label] of [['en','English'],['zh','中文']]) {
       const track=document.createElement('track');
       Object.assign(track,{kind:'captions',srclang:lang,label,src:name+'.'+lang+'.vtt'});
@@ -102,3 +83,68 @@ film.addEventListener('timeupdate',()=>{
   breaks.forEach(b=>b===current?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
 });
 window.addEventListener('pagehide',()=>{if(cinema.open)cinema.close()});
+
+// Leave the large still as a regular link when scripts or dialogs are unavailable.
+const inspector=document.querySelector('#inspector');
+let view;
+function photo(trigger){
+  view.abort();
+  view=new AbortController();
+  const {signal}=view;
+  inspector.querySelector('canvas')?.remove();
+  const box=inspector.querySelector('.viewport');
+  const img=trigger.querySelector('img').cloneNode();
+  img.loading='eager';
+  box.prepend(img);
+  inspector.dataset.ready='fallback';
+  let scale=1,x=0,y=0;
+  function show(){
+    x=Math.max(-box.clientWidth*(scale-1)/2,Math.min(x,box.clientWidth*(scale-1)/2));
+    y=Math.max(-box.clientHeight*(scale-1)/2,Math.min(y,box.clientHeight*(scale-1)/2));
+    img.style.transform='translate('+x+'px,'+y+'px) scale('+scale+')';
+  }
+  for(const button of inspector.querySelectorAll('.model-actions button')) {
+    button.addEventListener('click',()=>{
+      const k=button.dataset.action;
+      scale=Math.max(1,Math.min(5,k==='reset'?1:k==='in'?scale*1.5:scale/1.5));
+      show();
+    },{signal});
+  }
+  img.ondragstart=()=>false;
+  img.onpointerdown=e=>img.setPointerCapture(e.pointerId);
+  img.onpointermove=e=>{if(img.hasPointerCapture(e.pointerId)){x+=e.movementX;y+=e.movementY;show()}};
+  signal.addEventListener('abort',()=>img.remove(),{once:true});
+}
+for(const trigger of document.querySelectorAll('a[data-model]')){
+  trigger.addEventListener('click',async e=>{
+    if(!inspector.showModal||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;
+    e.preventDefault();
+    view?.abort();
+    view=new AbortController();
+    const {signal}=view;
+    const {title,focus,other}=trigger.dataset;
+    inspector.dataset.ready='loading';
+    inspector.querySelector('#model-name').textContent=title;
+    inspector.querySelector('[data-action=focus]').textContent=focus;
+    inspector.querySelector('[data-action=other]').textContent=other;
+    inspector.showModal();
+    try{
+      const {inspect}=await import(inspector.dataset.module);
+      if(!signal.aborted)await inspect(inspector,trigger,signal);
+    }catch{
+      if(!signal.aborted)photo(trigger);
+    }
+  });
+}
+inspector.querySelector('.close').onclick=()=>inspector.close();
+inspector.addEventListener('click',e=>{
+  if(e.target!==inspector)return;
+  const r=inspector.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)inspector.close();
+});
+inspector.addEventListener('close',()=>{
+  if(inspector.open)return;
+  view?.abort();view=null;
+  delete inspector.dataset.ready;
+});
+window.addEventListener('pagehide',()=>{if(inspector.open)inspector.close()});

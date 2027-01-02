@@ -7,20 +7,20 @@
 <meta name="color-scheme" content="dark light">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Short Catch · 用 66 行 Python，接住两级火箭 · Dingrui Wang</title>
+<title>Short Catch · 用 997 字节的 Python 接住两级火箭 · Dingrui Wang</title>
 <meta name="description" content="看助推器和星舰先后落在同一对塔臂上，了解 Dingrui Wang 的独立仿真所用的动力学方程、环境参数、三维模型和飞行记录。">
 <link rel="canonical" href="https://dingrui.dev/short-catch/zh.html">
 <link rel="alternate" hreflang="en" href="https://dingrui.dev/short-catch/">
 <link rel="alternate" hreflang="zh-Hans" href="https://dingrui.dev/short-catch/zh.html">
-<meta property="og:title" content="Short Catch · 用 66 行 Python，接住两级火箭">
+<meta property="og:title" content="Short Catch · 用 997 字节的 Python 接住两级火箭">
 <meta property="og:description" content="从第一条点火指令，到塔臂接住箭体后的最后一秒摆动。一次关于双级回收的独立仿真。">
 <meta property="og:image" content="https://dingrui.dev/short-catch/cover.webp">
 <meta property="og:url" content="https://dingrui.dev/short-catch/zh.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="flight.css?v=c28e07bad3df">
-<script src="flight.js?v=e158f89590dc" defer></script>
+<link rel="stylesheet" href="flight.css?v=0fddd2b96fec">
+<script src="flight.js?v=0988108175a1" defer></script>
 </head>
 <body id="top">
 <header class="hero">
@@ -28,6 +28,7 @@
  <nav class="wrap" aria-label="项目导航">
   <a class="back" href="../#videos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Dingrui Wang</a>
   <div class="sections">
+   <a href="#controller">代码</a>
    <a href="#physics">动力学</a>
    <a href="#models">三维建模</a>
    <a href="#trials">评测</a>
@@ -36,8 +37,8 @@
  </nav>
  <div class="wrap hero-copy">
   <div class="eyebrow"><span class="mark" aria-hidden="true"></span>独立飞行仿真</div>
-  <h1>Short Catch</h1>
-  <p>用 66 行 Python，能让两级火箭先后落在同一对塔臂上吗？</p>
+  <h1>Sho<span class="kern">r</span>t Catch</h1>
+  <p>只用 997 字节的 Python，能让两级火箭先后落在同一对塔臂上吗？</p>
   <div class="films">
    <a class="primary" data-film="mission" href="mission.mp4"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2Q3 .5 4.5 1.5L14 7Q15.5 8 14 9L4.5 14.5Q3 15.5 3 14Z"/></svg>观看主片 <time datetime="PT2M31S">2:31</time></a>
    <a class="secondary" data-film="catches" href="catches.mp4">两次捕获 <time datetime="PT22S">0:22</time></a>
@@ -48,14 +49,14 @@
   <span>星舰再入 <b>T+22:23:00</b><i></i>52.8 km<i></i>Mach 13.74</span>
  </div>
 </header>
-<main class="wrap">
+<main class="wrap" data-playback="./playback.js?v=1af5ca65ecac">
  <section id="idea" class="opening">
   <div>
    <div class="eyebrow">起点</div>
    <h2>从一支笔说起</h2>
    <p>我看到翁嘉义用 365 字节的 Python 让<a href="https://x.com/Trinkle23897/status/2137789994047852852">仿真里的机械手转起了笔</a>。我想把同一个问题放大到火箭上。燃料消耗会让质心移动好几米，一小段程序还能把箭体稳稳送到塔臂上吗？</p>
-   <p>我先写反馈规则，再用<a href="https://trinkle23897.github.io/beating-neural-nets/">启发式学习</a>在 384 个训练场景里调参。最后的 <strong>66 行 Python</strong> 在两级各自点火回收时接管控制，通常每 25 毫秒更新一次发动机室压、喷管摆向、舵面和姿控喷气指令，临近接触时再缩短步长。</p>
-   <p class="note">点火前的飞行、传感器融合和塔臂控制由其他模块负责。整次仿真还包括热分离、入轨、释放 24 颗载荷和再入。</p>
+   <p>我先用<a href="https://trinkle23897.github.io/beating-neural-nets/">启发式学习</a>调出了影片中的 66 行控制器。后来我重写了反馈规则，把两级的控制逻辑放进同一个 <a href="#controller">997 字节的 Python 文件</a>。它在助推器着陆点火、星舰翻转点火时分别接管。</p>
+   <p class="note">仿真器还负责热分离、入轨、释放 24 颗载荷和再入。回收控制器通常每 25 毫秒更新一次，临近接触时再缩短步长。</p>
   </div>
   <figure class="pair">
    <img src="models.webp" loading="lazy" decoding="async" width="1560" height="840" alt="同一比例下的两级箭体正投影，上方是助推器，下方是星舰">
@@ -67,27 +68,111 @@
      <tr><th scope="row">Starship</th><td>52 m</td><td>979 m</td><td>20.36 s</td></tr>
     </tbody>
    </table>
-   <p class="note">¹ 相对各自捕获位置的估计高度。图中两级模型使用同一比例。</p>
+   <p class="note">¹ 影片中相对各自捕获位置的估计高度。两级模型使用同一比例。</p>
   </figure>
+ </section>
+ <section id="controller">
+  <div class="section-title">
+   <div class="eyebrow">回收控制器</div>
+   <h2>两级回收，只有 997 字节</h2>
+   <p>这就是完整的 Python 源文件，连调好的参数也算在这 997 字节内。<code>fly</code> 根据传感器读数控制发动机、喷管、舵面和姿控喷气。接触塔臂后，星舰由 <code>hold</code> 继续主动消摆 5 秒，助推器则被动悬挂。</p>
+  </div>
+  <div class="workbench">
+   <div class="source">
+    <div class="filebar">
+     <strong>wind.py</strong><small>997 B</small>
+     <button id="copy-code" hidden type="button" aria-live="polite">复制</button>
+     <a href="wind.py" download="wind.py">下载 ↓</a>
+    </div>
+    <pre tabindex="0" aria-label="完整 Python 控制器"><code id="policy"><span class="ln" data-line="1"><span class="kw">def</span> <span class="fn">hold</span>(b,d,w):</span>
+<span class="ln" data-line="2"> u=<span class="fn">max</span>(-<span class="num">1</span>,<span class="fn">min</span>(<span class="num">1</span>,<span class="num">.1</span>*w-<span class="num">26</span>*b-<span class="num">50</span>*d))</span>
+<span class="ln" data-line="3"> <span class="kw">return</span> u,<span class="fn">max</span>(-<span class="num">.25</span>,<span class="fn">min</span>(<span class="num">.25</span>,<span class="num">5</span>*d-<span class="num">.01</span>*w)),<span class="num">1.19</span>-<span class="num">.24</span>*u,<span class="num">.27</span>+<span class="num">.24</span>*u</span>
+<span class="ln" data-line="4"><span class="kw">def</span> <span class="fn">fly</span>(S,t,dt,h,w,x,v,a,u,r,p,m,B,X,Y,b,i,j,D,R,P,L=<span class="num">0</span>):</span>
+<span class="ln" data-line="5"> k=<span class="fn">max</span>;c=<span class="kw">lambda</span> x,l=<span class="num">1</span>:x/k(<span class="num">1</span>,<span class="fn">abs</span>(x)/l);s=<span class="fn">range</span>(<span class="fn">len</span>(P))</span>
+<span class="ln" data-line="6"> y=h/(h+<span class="num">52</span>);z=(<span class="num">9</span>-<span class="num">3</span>*S)*y+<span class="num">1.3</span>*S</span>
+<span class="ln" data-line="7"> q=k(<span class="num">0</span>,h-<span class="num">500</span>)*(<span class="num">1</span>-S)</span>
+<span class="ln" data-line="8"> V=(<span class="num">.9</span>+<span class="num">2</span>*k(h,<span class="num">0</span>)*z+<span class="num">35</span>*q)**<span class="num">.5</span></span>
+<span class="ln" data-line="9"> A=k(<span class="num">5</span>,<span class="num">9.8</span>+(<span class="num">27</span> <span class="kw">if</span> q <span class="kw">else</span> z*(<span class="num">2</span>-y)-S)-<span class="num">2.5</span>*(w+V))</span>
+<span class="ln" data-line="10"> l=k(<span class="num">2.9</span>,(<span class="num">1.3</span>,<span class="num">1</span>)[S]*h/(V+<span class="num">2</span>)+S)</span>
+<span class="ln" data-line="11"> n=<span class="num">1</span>+(h&gt;<span class="num">.08</span>)+(h&gt;<span class="num">450</span>)<span class="kw">if</span> S <span class="kw">else</span> <span class="num">2</span>+(h&gt;<span class="num">14</span>)+<span class="num">4</span>*(q&gt;<span class="num">0</span>)+<span class="num">6</span>*(h&gt;<span class="num">1600</span>)</span>
+<span class="ln" data-line="12"> W=(a-v)*S*<span class="num">1e-4</span>*(<span class="num">.7</span>*<span class="fn">abs</span>(a)+<span class="num">22</span>*(h&gt;<span class="num">53</span>)+<span class="num">21</span>*(<span class="num">2.5</span>&lt;h&lt;<span class="num">11</span>))</span>
+<span class="ln" data-line="13"> q=n==<span class="num">2</span></span>
+<span class="ln" data-line="14"> e=c(W-(<span class="num">7.4</span>*(x-(<span class="num">.29</span>+<span class="num">.18j</span>)*q-<span class="num">.27j</span>*S+<span class="num">7.9</span>*B)/l+<span class="num">5</span>*(v+<span class="num">9.6</span>*D+<span class="num">2.6</span>*B))/l/A,<span class="num">.45</span>)</span>
+<span class="ln" data-line="15"> H=(<span class="num">2</span>,<span class="num">3.3</span>)[S]</span>
+<span class="ln" data-line="16"> <span class="kw">if</span> h&lt;H:e+=c(<span class="num">1</span>+<span class="num">.1</span>*S-h/H)*(<span class="num">.3</span>*W-e)</span>
+<span class="ln" data-line="17"> J=m*A/<span class="num">2450</span></span>
+<span class="ln" data-line="18"> <span class="kw">if</span> b&lt;<span class="num">.6</span>:e=-<span class="num">.26</span>;J=<span class="num">2.1</span></span>
+<span class="ln" data-line="19"> <span class="kw">if</span>(h&gt;<span class="num">1500</span>)&gt;S:e=<span class="num">1.4</span>*a/u;J=<span class="fn">min</span>(<span class="num">11.6</span>-<span class="num">1.7e-5</span>*r*w*w,J)</span>
+<span class="ln" data-line="20"> T=[<span class="fn">min</span>(<span class="num">1</span>,<span class="num">.05</span>+<span class="num">.95</span>*J/n)*(o <span class="kw">in</span>(<span class="num">0</span>,<span class="num">1</span>,<span class="num">2</span>,<span class="num">3</span>,<span class="num">8</span>,<span class="num">5</span>,<span class="num">10</span>)[:n]<span class="kw">or</span> n&gt;<span class="num">7</span>)<span class="kw">for</span> o <span class="kw">in</span> s]</span>
+<span class="ln" data-line="21"> M=<span class="num">4.9</span>*(c((<span class="num">1</span>+<span class="num">.6</span>*S)*(i+j*<span class="num">1j</span>+e))-D)</span>
+<span class="ln" data-line="22"> Q=(<span class="num">2</span>*S-<span class="num">3</span>)*M/k(<span class="num">.2</span>,<span class="fn">sum</span>(P))-(<span class="num">.014</span>+<span class="num">.021j</span>)*q</span>
+<span class="ln" data-line="23"> G=[c(Q-<span class="num">.08j</span>*c(<span class="num">8</span>*(R+X.imag))*<span class="num">1j</span>**(<span class="num">4</span>*o/<span class="num">3</span>),<span class="num">.21</span>)<span class="kw">for</span> o <span class="kw">in</span> s]</span>
+<span class="ln" data-line="24"> a=c(M.real,<span class="num">.1</span>)*(h&gt;<span class="num">100</span>)</span>
+<span class="ln" data-line="25"> <span class="kw">return</span> T,G,([<span class="num">0</span>,-a,a],[<span class="num">1.2</span>-a]*<span class="num">2</span>+[<span class="num">.28</span>+a]*<span class="num">2</span>)[S],c(<span class="num">.5j</span>*M,<span class="num">.7</span>),-c(<span class="num">10</span>*R),(n,-<span class="num">1</span>)</span>
+</code></pre>
+   </div>
+   <div class="record" data-log="commands.csv?v=4d9ae6f6d020">
+    <div class="eyebrow">指令回放</div>
+    <div class="select-stage" role="group" aria-label="选择级段">
+     <button type="button" data-stage="0" aria-pressed="true" disabled>Super Heavy</button>
+     <button type="button" data-stage="1" aria-pressed="false" disabled>Starship</button>
+    </div>
+    <div class="engine-map">
+     <svg viewBox="-96 -96 192 192" aria-hidden="true">
+      <defs>
+       <radialGradient id="nozzle-core"><stop stop-color="#fff5c3"/><stop offset=".34" stop-color="#ffc995"/><stop offset=".7" stop-color="#ff9047"/><stop offset=".91" stop-color="#c16436"/><stop offset="1" stop-color="#44281c"/></radialGradient>
+      </defs><g class="ring-outline">
+       <circle r="87"/><circle r="81"/><path d="M-94 0h19M94 0H75M0 -94v19M0 94V75"/>
+      </g><g class="engines"><circle cx="26.00" cy="0.00" r="13"/><circle cx="-13.00" cy="-22.53" r="13"/><circle cx="-13.00" cy="22.53" r="13"/><circle cx="59.45" cy="-19.32" r="13"/><circle cx="36.73" cy="-50.58" r="13"/><circle cx="0.00" cy="-62.50" r="13"/><circle cx="-36.73" cy="-50.58" r="13"/><circle cx="-59.45" cy="-19.32" r="13"/><circle cx="-59.45" cy="19.32" r="13"/><circle cx="-36.73" cy="50.58" r="13"/><circle cx="0.00" cy="62.50" r="13"/><circle cx="36.73" cy="50.58" r="13"/><circle cx="59.45" cy="19.32" r="13"/></g></svg>
+     <div><strong id="active-count">13</strong>
+      <span>台发动机收到开启指令</span>
+      <b id="pressure">45.5%</b>
+      <span>请求室压占额定值的比例</span>
+     </div>
+    </div>
+    <div class="scrub">
+     <button class="run" disabled type="button" aria-label="播放或暂停指令回放" aria-pressed="false"></button>
+     <input type="range" min="0" max="1" step="any" value="0" aria-label="接管后的时间" disabled>
+     <span id="elapsed">+0.000 s</span>
+    </div>
+    <dl class="telemetry">
+     <div><dt>估计高度</dt><dd id="height">4,946.47 m</dd></div>
+     <div><dt>垂向速度</dt><dd id="vertical">−702.74 m/s</dd></div>
+     <div><dt>喷管摆角指令 <span id="nozzle">E0</span></dt><dd id="gimbal">12.12°</dd></div>
+     <div><dt id="hinge">栅格舵 2 指令</dt><dd id="fin">−5.73°</dd></div>
+    </dl>
+    <p class="note">仿真回放采用 2023 年 1 月 3 日的天气，种子 300001。拖动时间轴可查看触臂前的最后一条指令。 <a href="commands.csv?v=4d9ae6f6d020" download>CSV ↓</a></p>
+   </div>
+  </div>
+  <details class="scope">
+   <summary>这 997 字节里包含什么？</summary>
+   <p>助推器下降到 1,600 米时，发动机由 13 台减至 7 台。到 500 米时保留 3 台，到 14 米时剩下 2 台。变量 <code>n</code> 选择台数，<code>T</code> 给出各台室压指令，<code>G</code> 控制喷管摆向。星舰的 <code>W</code> 在 53 米以上及 2.5 至 11 米之间加强侧风补偿。</p>
+   <p>两个函数只用 Python 内置运算。我通过交叉熵搜索调节系数，用复数的实部和虚部分别表示向东与向北的分量。前段飞行、导航估计、塔臂运动和物理响应由仿真器负责。</p>
+   <p>影片使用之前的 66 行控制器。精简版省去了针对点火故障的专门处理。上方圆点显示 997 字节版发出的发动机指令，实际推力还要经过发动机的物理响应。</p>
+  </details>
  </section>
  <section id="physics">
   <div class="section-title">
    <div class="eyebrow">飞行动力学</div>
    <h2>仿真器在算什么</h2>
-   <p>控制器发出指令，阀门和舵面逐步响应，产生的力和力矩决定箭体如何运动。下面列出求解器的主要方程和取值。点选曲线上的任一时刻，可以读出这次仿真的数值。</p>
+   <p>以下五段回放取自<strong>影片中 66 行版的飞行记录</strong>。点击播放或拖动曲线，观察力、温度和质量分布如何随时间变化。图形为示意，读数来自仿真。</p>
   </div>
   <article class="model" id="motion">
    <div class="explain">
     <h3><span>01</span>不断移动的质心</h3>
     <p>从着陆点火到首次接触，助推器消耗了近 90 吨推进剂，质心朝箭首移动了 <strong>3.94 米</strong>。同一个喷管摆角，产生的力臂和随后的角加速度都会变。</p>
-    <table class="numbers">
-     <thead><tr><th>助推器</th><th>点火</th><th>首次接触</th></tr></thead>
-     <tbody>
-      <tr><th scope="row">质量 <small>t</small></th><td>411.65</td><td>321.75</td></tr>
-      <tr><th scope="row">轴向质心 <small>m</small></th><td>−11.77</td><td>−7.83</td></tr>
-      <tr><th scope="row">俯仰惯量 <small>10⁶ kg·m²</small></th><td>169.28</td><td>145.97</td></tr>
-     </tbody>
-    </table>
+    <figure class="trace" data-trace="mass" data-readings="411.6512,-11.76868,169.28124;411.6365,-11.76865,169.27683;411.4679,-11.76321,169.24146;410.8601,-11.74258,169.11658;409.9551,-11.71168,168.93022;408.9126,-11.67565,168.71532;407.806,-11.6372,168.48608;406.662,-11.59721,168.24785;405.4856,-11.55584,168.00158;404.2782,-11.51311,167.74739;403.042,-11.4691,167.48564;401.7789,-11.42384,167.21658;400.4884,-11.37729,166.93998;399.1679,-11.32936,166.65517;397.8162,-11.27995,166.36171;396.4335,-11.22907,166.05951;395.0198,-11.17667,165.7484;393.5759,-11.12277,165.42838;392.1023,-11.06735,165.09944;390.5994,-11.01039,164.76143;389.0677,-10.95189,164.41433;387.5083,-10.89186,164.05821;385.9148,-10.83001,163.69138;384.28,-10.76603,163.31197;382.6052,-10.69991,162.91997;380.893,-10.63172,162.51574;379.1461,-10.56151,162.09963;377.3674,-10.48935,161.67208;375.5605,-10.41536,161.23369;373.7288,-10.33961,160.78506;371.8755,-10.26222,160.32671;370.0031,-10.18324,159.85909;368.1164,-10.10284,159.38316;366.3786,-10.02805,158.94053;364.9509,-9.96607,158.57376;363.7845,-9.91509,158.27206;362.6725,-9.8662,157.98261;361.6075,-9.81907,157.70379;360.5759,-9.77315,157.43218;359.562,-9.72777,157.16375;358.5578,-9.68256,156.89639;357.559,-9.63734,156.62904;356.5637,-9.59203,156.36114;355.5701,-9.54655,156.09224;354.5768,-9.50082,155.82194;353.5835,-9.45484,155.55012;352.5902,-9.4086,155.27684;351.5971,-9.36211,155.00207;350.6049,-9.31539,154.72605;349.6149,-9.26852,154.4491;348.6265,-9.22146,154.17102;347.9613,-9.18975,153.98294;347.4921,-9.16735,153.84978;347.0198,-9.14471,153.71544;346.5252,-9.12092,153.57439;346.0115,-9.0962,153.42742;345.4891,-9.07092,153.27758;344.965,-9.04546,153.12681;344.4428,-9.02,152.97616;343.9229,-8.99455,152.82575;343.4042,-8.96909,152.67523;342.8853,-8.94359,152.52416;342.3677,-8.91804,152.37307;341.8512,-8.89247,152.22184;341.3362,-8.86688,152.0706;340.8231,-8.84133,151.91948;340.3111,-8.81582,151.76819;339.8009,-8.7903,151.61703;339.2928,-8.76473,151.46606;338.7855,-8.73913,151.31487;338.2792,-8.71351,151.16357;337.775,-8.68794,151.01243;337.2735,-8.66242,150.86165;336.7753,-8.63697,150.71144;336.2804,-8.61162,150.56181;335.7882,-8.58634,150.41254;335.2984,-8.56111,150.26356;334.8113,-8.53594,150.11501;334.3274,-8.51087,149.96698;333.8482,-8.48596,149.82;333.3744,-8.46127,149.67426;332.9062,-8.43679,149.52985;332.4443,-8.41257,149.38696;331.9885,-8.38861,149.24559;331.5382,-8.36487,149.10556;331.0939,-8.34139,148.96703;330.6566,-8.31821,148.8303;330.2271,-8.29539,148.69569;329.8066,-8.27299,148.56355;329.3948,-8.251,148.43382;328.9917,-8.22941,148.30652;328.6012,-8.20845,148.18292;328.2633,-8.1903,148.07572;327.91,-8.1713,147.96345;327.5518,-8.15196,147.84936;327.2045,-8.1332,147.73853;326.8711,-8.11517,147.63189;326.55,-8.09774,147.529;326.2378,-8.08076,147.42874;325.9328,-8.06415,147.33066;325.6328,-8.04784,147.23399;325.3382,-8.03175,147.13887;325.0483,-8.01589,147.04513;324.7635,-8.00028,146.95288;324.4838,-7.98491,146.86212;324.2088,-7.96976,146.77271;323.9367,-7.95476,146.68411;323.667,-7.93986,146.59616;323.3998,-7.92506,146.50886;323.1341,-7.91033,146.42194;322.8707,-7.89569,146.33561;322.61,-7.88118,146.25005;322.3521,-7.8668,146.16526;322.097,-7.85255,146.08123;321.8438,-7.83838,145.99772;321.7544,-7.83337,145.9682" data-td="2" data-yd="2" data-prefix="+">
+ <figcaption><button hidden class="run" type="button" aria-pressed="false" aria-label="播放或暂停仿真曲线"></button>质心位移 · m<span>+17.50 s</span></figcaption>
+ <div class="sketch" aria-hidden="true"></div>
+ <div class="plot">
+  <small>4</small><small>0</small>
+  <svg aria-hidden="true" viewBox="0.0 0 28.58855 4" preserveAspectRatio="none"><polyline class="s1" points="0.0,0.0 0.25,0.0 0.5,0.0055 0.75,0.0261 1.0,0.057 1.25,0.093 1.5,0.1315 1.75,0.1715 2.0,0.2128 2.25,0.2556 2.5,0.2996 2.75,0.3448 3.0,0.3914 3.25,0.4393 3.5,0.4887 3.75,0.5396 4.0,0.592 4.25,0.6459 4.5,0.7013 4.75,0.7583 5.0,0.8168 5.25,0.8768 5.5,0.9387 5.75,1.0026 6.0,1.0688 6.25,1.137 6.5,1.2072 6.75,1.2793 7.0,1.3533 7.25,1.4291 7.5,1.5065 7.75,1.5854 8.0,1.6658 8.25,1.7406 8.5,1.8026 8.75,1.8536 9.0,1.9025 9.25,1.9496 9.5,1.9955 9.75,2.0409 10.0,2.0861 10.25,2.1313 10.5,2.1766 10.75,2.2221 11.0,2.2679 11.25,2.3138 11.5,2.3601 11.75,2.4066 12.0,2.4533 12.25,2.5002 12.5,2.5472 12.75,2.5789 13.0,2.6013 13.25,2.624 13.5,2.6478 13.75,2.6725 14.0,2.6978 14.25,2.7232 14.5,2.7487 14.75,2.7741 15.0,2.7996 15.25,2.8251 15.5,2.8506 15.75,2.8762 16.0,2.9018 16.25,2.9273 16.5,2.9529 16.75,2.9784 17.0,3.0039 17.25,3.0295 17.5,3.0552 17.75,3.0807 18.0,3.1063 18.25,3.1317 18.5,3.1571 18.75,3.1823 19.0,3.2076 19.25,3.2327 19.5,3.2578 19.75,3.2827 20.0,3.3074 20.25,3.3319 20.5,3.3561 20.75,3.3801 21.0,3.4038 21.25,3.4273 21.5,3.4505 21.75,3.4733 22.0,3.4957 22.25,3.5177 22.5,3.5393 22.75,3.5602 23.0,3.5784 23.25,3.5974 23.5,3.6167 23.75,3.6355 24.0,3.6535 24.25,3.6709 24.5,3.6879 24.75,3.7045 25.0,3.7208 25.25,3.7369 25.5,3.7528 25.75,3.7684 26.0,3.7838 26.25,3.7989 26.5,3.8139 26.75,3.8288 27.0,3.8436 27.25,3.8583 27.5,3.873 27.75,3.8875 28.0,3.9019 28.25,3.9161 28.5,3.9303 28.58855,3.9353"/></svg>
+  <div class="cursor" style="left:61.213%"><i class="s1" style="bottom:76.380%"></i></div>
+  <input hidden aria-label="质心位移 · m. 在图上选择时刻，或使用方向键" type="range" min="0.0" max="28.58855" value="17.5" step="any">
+ </div>
+ <div class="axis"><span>+0 s</span><span>+28.59 s</span></div>
+ <div class="legend"><span class="s1">向箭首移动 <b>3.06</b></span></div>
+</figure>
    </div>
    <div class="equations">
     <h4>六自由度刚体运动</h4>
@@ -96,9 +181,18 @@
      <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="bold-italic">τ</mi><mo>=</mo><mi mathvariant="bold">I</mi><mo stretchy="false">(</mo><mover accent="true"><mi mathvariant="bold-italic">ω</mi><mo>˙</mo></mover><mo>+</mo><mi mathvariant="bold">Ω</mi><mo>×</mo><mi mathvariant="bold-italic">ω</mi><mo stretchy="false">)</mo><mo>+</mo><msub><mi mathvariant="bold-italic">ω</mi><mi>I</mi></msub><mo>×</mo><mo stretchy="false">(</mo><mi mathvariant="bold">I</mi><msub><mi mathvariant="bold-italic">ω</mi><mi>I</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\boldsymbol\tau=\mathbf I(\dot{\boldsymbol\omega}+\boldsymbol\Omega\times\boldsymbol\omega)+\boldsymbol\omega_I\times(\mathbf I\boldsymbol\omega_I)</annotation></semantics></math>
      <div class="expr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>z</mi><mi>c</mi></msub><mo>=</mo><mfrac><mrow><mo>∑</mo><msub><mi>m</mi><mi>i</mi></msub><msub><mi>z</mi><mi>i</mi></msub></mrow><mrow><mo>∑</mo><msub><mi>m</mi><mi>i</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">z_c=\frac{\sum m_i z_i}{\sum m_i}</annotation></semantics></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mo>⊥</mo></msub><mo>=</mo><mo>∑</mo><mrow><mo fence="true">[</mo><msub><mi>I</mi><mi>i</mi></msub><mo>+</mo><msub><mi>m</mi><mi>i</mi></msub><mo stretchy="false">(</mo><msub><mi>z</mi><mi>i</mi></msub><mo>−</mo><msub><mi>z</mi><mi>c</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">I_\perp=\sum\left[I_i+m_i(z_i-z_c)^2\right]</annotation></semantics></math></div>
     </div>
+    <div class="readouts" hidden></div>
     <p>求解器在地固系里推进质心运动。动力下降时，重力单独计算，质量取当前积分步的中点值。惯性角速度 <i>ω</i><sub>I</sub> = <i>ω</i> + Ω。轴向坐标以箭体中点为零，朝箭首为正。</p>
     <details>
      <summary>地球模型与质量分布</summary>
+    <table class="numbers">
+     <thead><tr><th>助推器</th><th>点火</th><th>首次接触</th></tr></thead>
+     <tbody>
+      <tr><th scope="row">质量 <small>t</small></th><td>411.65</td><td>321.75</td></tr>
+      <tr><th scope="row">轴向质心 <small>m</small></th><td>−11.77</td><td>−7.83</td></tr>
+      <tr><th scope="row">俯仰惯量 <small>10⁶ kg·m²</small></th><td>169.28</td><td>145.97</td></tr>
+     </tbody>
+    </table>
      <p>地球自转角速度 Ω 取 7.292115 × 10⁻⁵ rad/s。重力模型考虑地球扁率，<i>J</i>₂ 取 1.08262668 × 10⁻³，赤道半径 6,378,137 m，μ 取 3.986004418 × 10¹⁴ m³/s²。</p>
      <p>模型为两级设定的干质量分别为 265 t 和 160 t，初始推进剂为 3,650 t 和 1,600 t，载荷为 48 t。每步都把干结构、载荷和液柱分别计入质心与惯量，两个横向主轴共用一个惯量值。</p>
     </details>
@@ -108,8 +202,9 @@
    <div class="explain">
     <h3><span>02</span>一台发动机没有点着</h3>
     <p>我让助推器的 E2 点火失败，没有把故障编号告诉控制器。E0 的室压逐渐爬升，E2 的室压始终为零。<strong>0.925 秒</strong>后，控制器停止向 E2 请求推力。两级最后都被接住了。</p>
-    <figure class="trace" data-td="3" data-yd="2" data-prefix="+">
- <figcaption>燃烧室压力 · 额定值的百分比<span>+0.925 s</span></figcaption>
+    <figure class="trace" data-trace="ignition" data-readings="0.0;0.0;0.0;0.0;0.0;0.00339;0.01598;0.03738;0.06931;0.12193;0.20958;0.33142;0.49104;0.70001;0.97136;1.30253;1.69418;2.1457;2.65574;3.2163;3.81428;4.4387;5.08825;5.74921;6.40045;7.03084;7.6383;8.21419;8.74312;9.22292;9.65053;10.0257;10.3535;10.64057;10.89254;11.11427;11.30995;11.48315;11.71055;11.98142;12.22;12.43076;12.6176;12.78388;12.93249;13.06586;13.18605;13.29494;13.39413;13.48501;13.56877;13.64639;13.71867;13.78633;13.85001;13.91026;13.96756;14.02228;14.07483;14.1255;14.17457;14.22222;14.26864;14.314;14.35845" data-td="3" data-yd="2" data-prefix="+">
+ <figcaption><button hidden class="run" type="button" aria-pressed="false" aria-label="播放或暂停仿真曲线"></button>燃烧室压力 · 额定值的百分比<span>+0.925 s</span></figcaption>
+ <div class="sketch" aria-hidden="true"></div>
  <div class="plot">
   <small>60</small><small>0</small>
   <svg aria-hidden="true" viewBox="0.0 0 1.6 60" preserveAspectRatio="none"><polyline class="s1" points="0.0,0.0 0.025,0.0 0.05,0.0 0.075,0.021 0.1,0.14 0.125,0.416 0.15,0.894 0.175,1.601 0.2,2.553 0.225,3.754 0.25,5.199 0.275,6.875 0.3,8.76 0.325,10.827 0.35,13.044 0.375,15.373 0.4,17.773 0.425,20.2 0.45,22.605 0.475,24.938 0.5,27.147 0.525,29.177 0.55,30.97 0.575,32.526 0.6,33.877 0.625,35.053 0.65,36.077 0.675,36.972 0.7,37.756 0.725,38.445 0.75,39.053 0.775,39.591 0.8,40.069 0.825,40.496 0.85,40.879 0.875,41.224 0.9,41.537 0.925,41.821 0.95,42.545 0.975,43.187 1.0,43.756 1.025,44.265 1.05,44.72 1.075,45.131 1.1,45.502 1.125,45.84 1.15,46.149 1.175,46.433 1.2,46.696 1.225,46.941 1.25,47.17 1.275,47.387 1.3,47.591 1.325,47.785 1.35,47.97 1.375,48.148 1.4,48.32 1.425,48.485 1.45,48.647 1.475,48.804 1.5,48.957 1.525,49.108 1.55,49.255 1.575,49.401 1.6,49.544"/><polyline class="s2" points="0.0,41.675 0.025,41.703 0.05,41.73 0.075,41.757 0.1,41.784 0.125,41.809 0.15,41.835 0.175,41.86 0.2,41.885 0.225,41.909 0.25,41.933 0.275,41.959 0.3,41.982 0.325,42.01 0.35,42.035 0.375,42.065 0.4,42.094 0.425,42.128 0.45,42.164 0.475,42.203 0.5,42.246 0.525,42.293 0.55,42.347 0.575,42.406 0.6,42.471 0.625,42.543 0.65,42.621 0.675,42.706 0.7,42.794 0.725,42.889 0.75,42.986 0.775,43.088 0.8,43.191 0.825,43.296 0.85,43.403 0.875,43.509 0.9,43.618 0.925,43.618 0.925,0.0 0.95,0.0 0.975,0.0 1.0,0.0 1.025,0.0 1.05,0.0 1.075,0.0 1.1,0.0 1.125,0.0 1.15,0.0 1.175,0.0 1.2,0.0 1.225,0.0 1.25,0.0 1.275,0.0 1.3,0.0 1.325,0.0 1.35,0.0 1.375,0.0 1.4,0.0 1.425,0.0 1.45,0.0 1.475,0.0 1.5,0.0 1.525,0.0 1.55,0.0 1.575,0.0 1.6,0.0"/><polyline class="s3" points="0.0,0.0 0.025,0.0 0.05,0.0 0.075,0.0 0.1,0.0 0.125,0.0 0.15,0.0 0.175,0.0 0.2,0.0 0.225,0.0 0.25,0.0 0.275,0.0 0.3,0.0 0.325,0.0 0.35,0.0 0.375,0.0 0.4,0.0 0.425,0.0 0.45,0.0 0.475,0.0 0.5,0.0 0.525,0.0 0.55,0.0 0.575,0.0 0.6,0.0 0.625,0.0 0.65,0.0 0.675,0.0 0.7,0.0 0.725,0.0 0.75,0.0 0.775,0.0 0.8,0.0 0.825,0.0 0.85,0.0 0.875,0.0 0.9,0.0 0.925,0.0 0.95,0.0 0.975,0.0 1.0,0.0 1.025,0.0 1.05,0.0 1.075,0.0 1.1,0.0 1.125,0.0 1.15,0.0 1.175,0.0 1.2,0.0 1.225,0.0 1.25,0.0 1.275,0.0 1.3,0.0 1.325,0.0 1.35,0.0 1.375,0.0 1.4,0.0 1.425,0.0 1.45,0.0 1.475,0.0 1.5,0.0 1.525,0.0 1.55,0.0 1.575,0.0 1.6,0.0"/></svg>
@@ -126,6 +221,7 @@
      <div class="expr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>m</mi><mo>˙</mo></mover><mo>=</mo><mfrac><mrow><msub><mi>P</mi><mi>c</mi></msub><msub><mi>A</mi><mi>t</mi></msub></mrow><msubsup><mi>c</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow><mo>∗</mo></msubsup></mfrac></mrow><annotation encoding="application/x-tex">\dot m=\frac{P_c A_t}{c^*_{\rm eff}}</annotation></semantics></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>F</mi><mo>=</mo><mover accent="true"><mi>m</mi><mo>˙</mo></mover><msub><mi>v</mi><mi>e</mi></msub><mo>+</mo><mo stretchy="false">(</mo><msub><mi>P</mi><mi>e</mi></msub><mo>−</mo><msub><mi>P</mi><mi>a</mi></msub><mo stretchy="false">)</mo><msub><mi>A</mi><mi>e</mi></msub></mrow><annotation encoding="application/x-tex">F=\dot m v_e+(P_e-P_a)A_e</annotation></semantics></math></div>
      <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>u</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>u</mi><mi>n</mi></msub><mo>+</mo><mo stretchy="false">(</mo><msub><mi>u</mi><mo>⋆</mo></msub><mo>−</mo><msub><mi>u</mi><mi>n</mi></msub><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mi mathvariant="normal">Δ</mi><mi>t</mi><mi mathvariant="normal">/</mi><mi>τ</mi></mrow></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">u_{n+1}=u_n+(u_\star-u_n)(1-e^{-\Delta t/\tau})</annotation></semantics></math>
     </div>
+    <div class="readouts" hidden></div>
     <p>室压 <i>P</i><sub>c</sub> 和喉部面积 <i>A</i><sub>t</sub> 决定质量流率。出口动量和喷口内外压差共同产生推力。归一化室压 <i>u</i> 跟随经过点火斜坡处理的目标 <i>u</i><sub>⋆</sub>。</p>
     <dl><div><dt>升压 / 降压时间常数</dt><dd>170 / 105 ms</dd></div><div><dt>标称点火延迟</dt><dd>45 ms</dd></div></dl>
     <details>
@@ -139,8 +235,9 @@
    <div class="explain">
     <h3><span>03</span>箭体不同位置的风</h3>
     <p>在 T+378 秒，助推器前、后两个测点的水平风速分别为 <strong>2.69 和 3.55 m/s</strong>。如果只算中点的风，就会漏掉风差带来的额外力矩。我沿箭体取三个点，在同一片三维风场里分别计算。</p>
-    <figure class="trace" data-td="2" data-yd="2" data-prefix="T+">
- <figcaption>水平风速 · m/s<span>T+378.00 s</span></figcaption>
+    <figure class="trace" data-trace="wind" data-readings="11446.435,144.7143;10463.173,138.105;9526.863,131.5449;8635.934,125.0272;7795.005,118.5201;6992.655,112.0037;6226.971,105.471;5498.376,98.9221;4807.062,92.3554;4380.336,88.0375;4229.394,86.391;4079.354,84.7341;3909.152,82.8481;3718.905,80.7149;3523.614,78.4807;3327.557,76.1855;3139.987,73.9321;2964.351,71.7669;2787.622,69.5327;2614.19,67.2771;2449.095,65.0641;2279.21,62.717;2109.164,60.2859;1954.456,57.9898;1818.573,55.8975;1686.101,53.786;1554.57,51.6113;1426.8,49.4135;1302.019,47.1747;1188.64,45.0478;1083.332,42.9823;980.265,40.8656;880.144,38.7041;784.776,36.5306;693.588,34.3281;615.3,32.3198;542.734,30.3428;482.079,28.587;423.902,26.7978;372.88,25.1257;324.497,23.4323;280.592,21.7838;241.435,20.2018;205.125,18.6167;173.699,17.1279;146.967,15.7519;123.024,14.4094;101.803,13.1059;84.183,11.9162;70.048,10.8685;61.825,10.2095;51.86,9.3496;41.583,8.3713;33.365,7.4981;27.361,6.7895;23.067,6.2337;20.148,5.8256;18.143,5.5278;16.646,5.2947;15.475,5.1049;14.507,4.9424;13.693,4.8017;13.046,4.6867;12.487,4.5851;11.901,4.4761;11.276,4.357;10.805,4.2648;10.692,4.2426;10.649,4.2339;10.514,4.207;10.436,4.1913;10.381,4.1801;10.213,4.1461" data-td="2" data-yd="2" data-prefix="T+">
+ <figcaption><button hidden class="run" type="button" aria-pressed="false" aria-label="播放或暂停仿真曲线"></button>水平风速 · m/s<span>T+378.00 s</span></figcaption>
+ <div class="sketch" aria-hidden="true"></div>
  <div class="plot">
   <small>5</small><small>0</small>
   <svg aria-hidden="true" viewBox="369.0 0 18.0 5" preserveAspectRatio="none"><polyline class="s1" points="369.0,3.745 369.25,3.457 369.5,2.994 369.75,2.755 370.0,2.751 370.25,2.798 370.5,2.813 370.75,2.763 371.0,2.7 371.25,2.681 371.5,2.65 371.75,2.55 372.0,2.299 372.25,1.916 372.5,1.544 372.75,1.435 373.0,1.493 373.25,1.74 373.5,2.018 373.75,2.084 374.0,2.1 374.25,1.924 374.5,1.804 374.75,1.892 375.0,1.834 375.25,1.692 375.5,1.759 375.75,1.911 376.0,1.951 376.25,1.966 376.5,2.053 376.75,2.207 377.0,2.257 377.25,2.433 377.5,2.471 377.75,2.596 378.0,2.687 378.25,2.765 378.5,2.89 378.75,2.935 379.0,2.925 379.25,3.038 379.5,3.118 379.75,3.162 380.0,3.27 380.25,3.4 380.5,3.486 380.75,3.533 381.0,3.572 381.25,3.609 381.5,3.639 381.75,3.656 382.0,3.665 382.25,3.672 382.5,3.682 382.75,3.695 383.0,3.711 383.25,3.73 383.5,3.75 383.75,3.769 384.0,3.788 384.25,3.805 384.5,3.819 384.75,3.831 385.0,3.839 385.25,3.844 385.5,3.846 385.75,3.844 386.0,3.84 386.25,3.834 386.5,3.826 386.75,3.816 387.0,3.805"/><polyline class="s2" points="369.0,3.787 369.25,3.293 369.5,2.908 369.75,2.767 370.0,2.769 370.25,2.807 370.5,2.765 370.75,2.645 371.0,2.533 371.25,2.461 371.5,2.403 371.75,2.26 372.0,1.941 372.25,1.615 372.5,1.412 372.75,1.327 373.0,1.563 373.25,1.805 373.5,2.011 373.75,2.003 374.0,1.819 374.25,1.849 374.5,1.86 374.75,1.702 375.0,1.741 375.25,1.933 375.5,1.994 375.75,2.018 376.0,2.084 376.25,2.24 376.5,2.444 376.75,2.473 377.0,2.605 377.25,2.689 377.5,2.816 377.75,2.942 378.0,2.942 378.25,3.125 378.5,3.166 378.75,3.329 379.0,3.527 379.25,3.613 379.5,3.659 379.75,3.724 380.0,3.804 380.25,3.852 380.5,3.86 380.75,3.87 381.0,3.917 381.25,3.986 381.5,4.049 381.75,4.085 382.0,4.092 382.25,4.084 382.5,4.072 382.75,4.063 383.0,4.059 383.25,4.06 383.5,4.062 383.75,4.066 384.0,4.068 384.25,4.069 384.5,4.069 384.75,4.068 385.0,4.067 385.25,4.064 385.5,4.061 385.75,4.059 386.0,4.057 386.25,4.056 386.5,4.055 386.75,4.055 387.0,4.056"/><polyline class="s3" points="369.0,3.566 369.25,3.06 369.5,2.778 369.75,2.703 370.0,2.757 370.25,2.782 370.5,2.678 370.75,2.489 371.0,2.317 371.25,2.202 371.5,2.073 371.75,1.82 372.0,1.593 372.25,1.36 372.5,1.233 372.75,1.368 373.0,1.647 373.25,1.938 373.5,1.88 373.75,1.877 374.0,1.922 374.25,1.761 374.5,1.735 374.75,1.933 375.0,2.019 375.25,2.027 375.5,2.144 375.75,2.296 376.0,2.501 376.25,2.579 376.5,2.652 376.75,2.78 377.0,2.923 377.25,3.025 377.5,3.183 377.75,3.315 378.0,3.549 378.25,3.652 378.5,3.737 378.75,3.875 379.0,3.874 379.25,3.867 379.5,4.005 379.75,4.075 380.0,4.028 380.25,4.021 380.5,4.09 380.75,4.153 381.0,4.156 381.25,4.119 381.5,4.078 381.75,4.056 382.0,4.055 382.25,4.068 382.5,4.084 382.75,4.097 383.0,4.103 383.25,4.102 383.5,4.095 383.75,4.085 384.0,4.074 384.25,4.064 384.5,4.056 384.75,4.05 385.0,4.045 385.25,4.042 385.5,4.04 385.75,4.039 386.0,4.04 386.25,4.04 386.5,4.041 386.75,4.042 387.0,4.043"/></svg>
@@ -157,6 +254,7 @@
      <div class="expr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="bold">u</mi><mo>=</mo><mi mathvariant="bold">v</mi><mo>−</mo><mi mathvariant="bold">W</mi><mo stretchy="false">(</mo><mi mathvariant="bold">r</mi><mo separator="true">,</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbf u=\mathbf v-\mathbf W(\mathbf r,t)</annotation></semantics></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>q</mi><mo>=</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>ρ</mi><mo stretchy="false">‖</mo><mi mathvariant="bold">u</mi><msup><mo stretchy="false">‖</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">q=\tfrac12\rho\lVert\mathbf u\rVert^2</annotation></semantics></math></div>
      <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi mathvariant="bold">M</mi><mo>=</mo><mi>G</mi><mtext> </mtext><mi mathvariant="bold">b</mi><mo>×</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>a</mi><mi>i</mi></msub><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><msub><mi>z</mi><mi>c</mi></msub><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msub><mi mathvariant="bold">F</mi><mi>i</mi></msub><mo>−</mo><msub><mi mathvariant="bold">F</mi><mn>0</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Delta\mathbf M=G\,\mathbf b\times\sum_i a_i(x_i-z_c)(\mathbf F_i-\mathbf F_0)</annotation></semantics></math>
     </div>
+    <div class="readouts" hidden></div>
     <p>相对空速决定动压 <i>q</i>。求解器把各测点气动力 <i>F</i><sub>i</sub> 与中点气动力 <i>F</i><sub>0</sub> 相减，再按各自相对质心的力臂加权。<i>b</i> 为指向箭首的单位向量。</p>
     <dl><div><dt>助推器测点</dt><dd>0, ±27.89 m</dd></div><div><dt>星舰测点</dt><dd>0, ±20.14 m</dd></div></dl>
     <details>
@@ -175,8 +273,9 @@
    <div class="explain">
     <h3><span>04</span>表面冷却后，热量还在向内传</h3>
     <p>再入时，鼻部外表面最高达到 <strong>1,527 K</strong>。即使外表面已经降到 400 K 以下，背后的钢壁还在升温。只记录外表面温度，就看不到这段延迟。</p>
-    <figure class="trace" data-td="0" data-yd="0" data-prefix="T+">
- <figcaption>鼻部温度 · K<span>T+80370 s</span></figcaption>
+    <figure class="trace" data-trace="thermal" data-readings="135044.32;137613.08;140297.88;142719.49;145085.59;147329.35;149488.6;151720.84;153863.89;155978.89;158163.85;160171.65;162035.42;164176.86;166448.24;168351.21;170457.56;172612.22;175031.51;177464.16;180118.1;183006.6;186039.26;189248.09;192703.6;196427.24;200477.98;204571.52;208480.23;212779.62;217177.12;221676.71;226601.05;231573.07;236886.37;242800.92;248912.7;255128.48;261496.14;267293.12;273006.19;278527.08;283455.29;287454.25;290468.75;292424.39;293162.39;292964.77;291801.94;289236.14;286146.97;282475.08;278101.17;273044.67;268025.3;262744.17;257583.74;252921.12;248674.02;244878.1;241281.77;237879.57;234796.59;231789.8;228773.99;225439.95;221672.03;217281.26;212294.25;206436.19;199449.63;191638.62;182823.93;173396.58;163628.68;153713.53;143509.25;133232.2;122951.93;112668.39;102870.52;93552.32;84630.03;76222.23;68372.27;61073.09;54035.81;47312.13;41035.94;34687.24;28408.63;22494.22;17230.31;12659.79;8057.17;4185.7;1505.27;-1.44;-946.85;-2301.19;-4233.08;-5370.72;-5899.01;-6361.57;-6693.98;-6510.29;-5933.05;-5529.84;-4911.07;-4259.29;-3976.19;-4006.07;-3643.06;-3232.32;-3088.44;-2845.76;-2693.04;-2281.5;-1095.2" data-td="0" data-yd="0" data-prefix="T+">
+ <figcaption><button hidden class="run" type="button" aria-pressed="false" aria-label="播放或暂停仿真曲线"></button>鼻部温度 · K<span>T+80370 s</span></figcaption>
+ <div class="sketch" aria-hidden="true"></div>
  <div class="plot">
   <small>1600</small><small>0</small>
   <svg aria-hidden="true" viewBox="79900.0 0 1180.0 1600" preserveAspectRatio="none"><polyline class="s1" points="79900.0,1255.07 79910.0,1261.27 79920.0,1267.55 79930.0,1273.27 79940.0,1278.74 79950.0,1283.87 79960.0,1288.76 79970.0,1293.65 79980.0,1298.36 79990.0,1302.94 80000.0,1307.57 80010.0,1311.92 80020.0,1315.82 80030.0,1320.12 80040.0,1324.7 80050.0,1328.67 80060.0,1332.79 80070.0,1336.99 80080.0,1341.6 80090.0,1346.25 80100.0,1351.18 80110.0,1356.49 80120.0,1362.05 80130.0,1367.78 80140.0,1373.91 80150.0,1380.4 80160.0,1387.28 80170.0,1394.33 80180.0,1400.97 80190.0,1408.03 80200.0,1415.21 80210.0,1422.48 80220.0,1430.19 80230.0,1438.0 80240.0,1446.03 80250.0,1454.85 80260.0,1463.84 80270.0,1472.84 80280.0,1482.04 80290.0,1490.23 80300.0,1498.2 80310.0,1505.85 80320.0,1512.61 80330.0,1518.24 80340.0,1522.51 80350.0,1525.45 80360.0,1526.83 80370.0,1526.92 80380.0,1525.85 80390.0,1522.95 80400.0,1519.27 80410.0,1514.74 80420.0,1509.29 80430.0,1502.82 80440.0,1496.15 80450.0,1489.06 80460.0,1481.91 80470.0,1475.29 80480.0,1469.1 80490.0,1463.55 80500.0,1458.22 80510.0,1453.12 80520.0,1448.43 80530.0,1443.86 80540.0,1439.26 80550.0,1434.23 80560.0,1428.52 80570.0,1421.77 80580.0,1414.03 80590.0,1404.84 80600.0,1393.69 80610.0,1380.76 80620.0,1365.76 80630.0,1349.02 80640.0,1330.78 80650.0,1311.49 80660.0,1290.72 80670.0,1268.63 80680.0,1245.31 80690.0,1220.57 80700.0,1195.08 80710.0,1169.41 80720.0,1143.01 80730.0,1116.24 80740.0,1089.27 80750.0,1062.23 80760.0,1034.39 80770.0,1005.46 80780.0,976.07 80790.0,944.39 80800.0,909.76 80810.0,872.66 80820.0,834.32 80830.0,795.67 80840.0,753.78 80850.0,709.21 80860.0,666.49 80870.0,629.51 80880.0,599.05 80890.0,568.77 80900.0,531.17 80910.0,489.36 80920.0,451.13 80930.0,415.36 80940.0,381.74 80950.0,350.1 80960.0,327.31 80970.0,311.49 80980.0,302.55 80990.0,301.19 81000.0,303.36 81010.0,301.51 81020.0,301.85 81030.0,305.81 81040.0,310.81 81050.0,315.69 81060.0,322.08 81070.0,329.29 81080.0,345.72"/><polyline class="s2" points="79900.0,284.56 79910.0,284.55 79920.0,284.55 79930.0,284.55 79940.0,284.55 79950.0,284.55 79960.0,284.54 79970.0,284.54 79980.0,284.54 79990.0,284.54 80000.0,284.54 80010.0,284.54 80020.0,284.53 80030.0,284.53 80040.0,284.53 80050.0,284.53 80060.0,284.53 80070.0,284.54 80080.0,284.54 80090.0,284.54 80100.0,284.54 80110.0,284.55 80120.0,284.55 80130.0,284.56 80140.0,284.56 80150.0,284.57 80160.0,284.58 80170.0,284.59 80180.0,284.6 80190.0,284.61 80200.0,284.62 80210.0,284.63 80220.0,284.65 80230.0,284.67 80240.0,284.69 80250.0,284.71 80260.0,284.73 80270.0,284.76 80280.0,284.78 80290.0,284.81 80300.0,284.85 80310.0,284.88 80320.0,284.92 80330.0,284.96 80340.0,285.01 80350.0,285.06 80360.0,285.11 80370.0,285.17 80380.0,285.23 80390.0,285.3 80400.0,285.37 80410.0,285.44 80420.0,285.52 80430.0,285.61 80440.0,285.7 80450.0,285.8 80460.0,285.9 80470.0,286.01 80480.0,286.13 80490.0,286.25 80500.0,286.38 80510.0,286.52 80520.0,286.67 80530.0,286.82 80540.0,286.99 80550.0,287.16 80560.0,287.35 80570.0,287.54 80580.0,287.75 80590.0,287.96 80600.0,288.19 80610.0,288.43 80620.0,288.68 80630.0,288.94 80640.0,289.21 80650.0,289.49 80660.0,289.79 80670.0,290.1 80680.0,290.42 80690.0,290.76 80700.0,291.1 80710.0,291.46 80720.0,291.83 80730.0,292.22 80740.0,292.62 80750.0,293.03 80760.0,293.45 80770.0,293.89 80780.0,294.34 80790.0,294.8 80800.0,295.28 80810.0,295.76 80820.0,296.27 80830.0,296.78 80840.0,297.3 80850.0,297.83 80860.0,298.37 80870.0,298.92 80880.0,299.48 80890.0,300.04 80900.0,300.61 80910.0,301.18 80920.0,301.77 80930.0,302.36 80940.0,302.98 80950.0,303.6 80960.0,304.25 80970.0,304.9 80980.0,305.58 80990.0,306.26 81000.0,306.95 81010.0,307.65 81020.0,308.36 81030.0,309.08 81040.0,309.81 81050.0,310.55 81060.0,311.29 81070.0,312.04 81080.0,312.79"/></svg>
@@ -193,6 +292,7 @@
      <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>q</mi><mo>˙</mo></mover><mn>0</mn></msub><mo>=</mo><mn>1.74153</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>4</mn></mrow></msup><msqrt><mrow><mi>ρ</mi><mi mathvariant="normal">/</mi><msub><mi>R</mi><mi>n</mi></msub></mrow></msqrt><mtext> </mtext><msup><mi>V</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">\dot q_0=1.74153\times10^{-4}\sqrt{\rho/R_n}\ V^3</annotation></semantics></math>
      <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>C</mi><mi>j</mi></msub><msub><mover accent="true"><mi>T</mi><mo>˙</mo></mover><mi>j</mi></msub><mo>=</mo><msub><mover accent="true"><mi>q</mi><mo>˙</mo></mover><mrow><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow><mo separator="true">,</mo><mi>j</mi></mrow></msub><mo>−</mo><msub><mover accent="true"><mi>q</mi><mo>˙</mo></mover><mrow><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow><mo separator="true">,</mo><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">C_j\dot T_j=\dot q_{{\rm in},j}-\dot q_{{\rm out},j}</annotation></semantics></math>
     </div>
+    <div class="readouts" hidden></div>
     <p>Sutton–Graves 关系式给出高速冷壁基准热流，单位为 W/m²。ρ 为空气密度（kg/m³），<i>V</i> 为空速（m/s）。模型还会修正局部迎风角、壁温和稀薄气体效应。每层的单位面积热容 <i>C</i><sub>j</sub> 决定净热流让这一层升温的速度。</p>
     <dl><div><dt>参考半径 <i>R</i><sub>n</sub></dt><dd>4.5 m</dd></div><div><dt>隔热砖 / 毡 / 钢壁</dt><dd>33 / 33 / 4 mm</dd></div></dl>
     <details>
@@ -206,8 +306,9 @@
    <div class="explain">
     <h3><span>05</span>两侧塔臂并非同时承重</h3>
     <p>北侧塔臂比南侧早 <strong>100 毫秒</strong>开始承受助推器的载荷。星舰两侧相差 16 毫秒。两侧反力产生的力矩一直在变，因此首次接触后，我让仿真继续运行了 5 秒。</p>
-    <figure class="trace" data-td="3" data-yd="2" data-prefix="+">
- <figcaption>助推器支承力 · MN<span>+0.100 s</span></figcaption>
+    <figure class="trace" data-trace="support" data-readings="0.159,0.0;3.531,0.0;6.851,0.0;10.12,0.0;13.337,0.0;16.502,0.0;19.615,0.0;22.675,0.0;25.682,0.0;28.636,0.0;31.537,0.0;34.385,0.0;37.181,0.0;39.929,0.0;42.636,0.0;45.307,0.0;47.948,0.0;50.562,0.0;53.157,0.0;55.736,0.0;58.303,0.0;60.862,0.0;63.416,0.0;65.969,0.0;68.524,0.0;71.084,0.692;73.634,3.461;76.157,6.196;78.657,8.899;81.135,11.573;83.594,14.221;86.035,16.844;88.459,19.444;90.87,22.023;93.266,24.582;95.651,27.122;98.025,29.646;100.388,32.154;102.742,34.647;105.088,37.126;107.425,39.593;109.755,42.047;112.078,44.489;114.395,46.921;116.705,49.342;119.009,51.753;121.307,54.154;123.599,56.545;125.884,58.928;128.164,61.301;130.438,63.665;132.705,66.02;134.966,68.366;137.221,70.703;139.468,73.031;141.708,75.349;143.94,77.659;146.165,79.958;148.381,82.248;150.588,84.527;152.786,86.796;154.975,89.055;157.153,91.302;159.321,93.538;161.478,95.762;163.623,97.975;165.756,100.175;167.877,102.362;169.985,104.536;172.079,106.696;174.159,108.842;176.224,110.974;178.274,113.091;180.309,115.193;182.328,117.28;184.33,119.35;186.315,121.403;188.282,123.44;190.231,125.46;192.162,127.462;194.074,129.446;212.062,148.215;227.753,164.825;240.922,179.066;251.497,190.862;259.536,200.26;265.214,207.415;268.782,212.562;270.54,215.982;270.797,217.971;269.868,218.836;268.056,218.87;265.636,218.345;262.847,217.498;259.888,216.523;256.914,215.577;254.041,214.773;251.348,214.189" data-td="3" data-yd="2" data-prefix="+">
+ <figcaption><button hidden class="run" type="button" aria-pressed="false" aria-label="播放或暂停仿真曲线"></button>助推器支承力 · MN<span>+0.100 s</span></figcaption>
+ <div class="sketch" aria-hidden="true"></div>
  <div class="plot">
   <small>2.2</small><small>0</small>
   <svg aria-hidden="true" viewBox="0.0 0 1.0 2.2" preserveAspectRatio="none"><polyline class="s1" points="0.0,1.01174 0.004,1.01965 0.008,1.02712 0.012,1.03413 0.016,1.04071 0.02,1.04685 0.024,1.05256 0.028,1.05784 0.032,1.06269 0.036,1.06713 0.04,1.07116 0.044,1.07478 0.048,1.07895 0.052,1.08459 0.056,1.09164 0.06,1.10005 0.064,1.10978 0.068,1.12077 0.072,1.13298 0.076,1.14638 0.08,1.1609 0.084,1.1765 0.088,1.19315 0.092,1.2108 0.096,1.22941 0.1,1.24894 0.104,1.25824 0.108,1.26814 0.112,1.27861 0.116,1.28953 0.12,1.30087 0.124,1.31259 0.128,1.32466 0.132,1.33705 0.136,1.34971 0.14,1.36262 0.144,1.37576 0.148,1.38909 0.152,1.40259 0.156,1.41622 0.16,1.42997 0.164,1.44381 0.168,1.45771 0.172,1.47167 0.176,1.48565 0.18,1.49964 0.184,1.51361 0.188,1.52755 0.192,1.54144 0.196,1.55527 0.2,1.56902 0.204,1.58267 0.208,1.59621 0.212,1.60963 0.216,1.62292 0.22,1.63606 0.224,1.64905 0.228,1.66187 0.232,1.67451 0.236,1.68697 0.24,1.69924 0.244,1.7113 0.248,1.72315 0.252,1.7348 0.256,1.74621 0.26,1.75741 0.264,1.76837 0.268,1.77909 0.272,1.78958 0.276,1.79981 0.28,1.8098 0.284,1.81954 0.288,1.82902 0.292,1.83824 0.296,1.84721 0.3,1.85591 0.304,1.86436 0.308,1.87254 0.312,1.88047 0.316,1.88813 0.32,1.89553 0.36,1.95524 0.4,1.99024 0.44,2.00359 0.48,1.99908 0.52,1.9808 0.56,1.95284 0.6,1.91887 0.64,1.8816 0.68,1.84341 0.72,1.80638 0.76,1.77195 0.8,1.74105 0.84,1.71413 0.88,1.69131 0.92,1.67242 0.96,1.65709 1.0,1.64485"/><polyline class="s2" points="0.0,0.0 0.004,0.0 0.008,0.0 0.012,0.0 0.016,0.0 0.02,0.0 0.024,0.0 0.028,0.0 0.032,0.0 0.036,0.0 0.04,0.0 0.044,0.0 0.048,0.0 0.052,0.0 0.056,0.0 0.06,0.0 0.064,0.0 0.068,0.0 0.072,0.0 0.076,0.0 0.08,0.0 0.084,0.0 0.088,0.0 0.092,0.0 0.096,0.0 0.1,0.0 0.1,0.83317 0.104,0.84159 0.108,0.85063 0.112,0.86024 0.116,0.87031 0.12,0.88082 0.124,0.89174 0.128,0.90301 0.132,0.91462 0.136,0.92654 0.14,0.93873 0.144,0.95118 0.148,0.96384 0.152,0.9767 0.156,0.98972 0.16,1.00289 0.164,1.01619 0.168,1.02958 0.172,1.04306 0.176,1.0566 0.18,1.07018 0.184,1.08379 0.188,1.09739 0.192,1.11099 0.196,1.12456 0.2,1.13808 0.204,1.15155 0.208,1.16495 0.212,1.17826 0.216,1.19148 0.22,1.20459 0.224,1.21758 0.228,1.23044 0.232,1.24316 0.236,1.25574 0.24,1.26815 0.244,1.2804 0.248,1.29248 0.252,1.30438 0.256,1.31609 0.26,1.32761 0.264,1.33894 0.268,1.35005 0.272,1.36097 0.276,1.37166 0.28,1.38214 0.284,1.3924 0.288,1.40244 0.292,1.41224 0.296,1.42182 0.3,1.43116 0.304,1.44028 0.308,1.44916 0.312,1.4578 0.316,1.46621 0.32,1.47438 0.36,1.54304 0.4,1.58876 0.44,1.61403 0.48,1.6222 0.52,1.61705 0.56,1.60247 0.6,1.58204 0.64,1.55843 0.68,1.53404 0.72,1.51097 0.76,1.4907 0.8,1.47418 0.84,1.4619 0.88,1.45396 0.92,1.45021 0.96,1.45026 1.0,1.45362"/></svg>
@@ -224,6 +325,7 @@
      <div class="expr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>N</mi><mi>i</mi></msub><mo>=</mo><mi mathvariant="normal">max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mi>K</mi><msub><mi>δ</mi><mi>i</mi></msub><mo>−</mo><mi>C</mi><msub><mi>v</mi><mrow><mi>i</mi><mo separator="true">,</mo><mo>↑</mo></mrow></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">N_i=\max(0,K\delta_i-Cv_{i,\uparrow})</annotation></semantics></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">‖</mo><msub><mi mathvariant="bold">F</mi><mrow><mi>t</mi><mo separator="true">,</mo><mi>i</mi></mrow></msub><mo stretchy="false">‖</mo><mo>≤</mo><mi>μ</mi><msub><mi>N</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\lVert\mathbf F_{t,i}\rVert\leq\mu N_i</annotation></semantics></math></div>
      <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="bold">M</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mo stretchy="false">(</mo><msub><mi mathvariant="bold">r</mi><mi>i</mi></msub><mo>−</mo><msub><mi mathvariant="bold">r</mi><mi>c</mi></msub><mo stretchy="false">)</mo><mo>×</mo><msub><mi mathvariant="bold">F</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\mathbf M_{\rm arms}=\sum_i(\mathbf r_i-\mathbf r_c)\times\mathbf F_i</annotation></semantics></math>
     </div>
+    <div class="readouts" hidden></div>
     <p>每个八边形承力面都要和轨道有足够的搭接。压入后，弹簧和阻尼共同产生支承力。δ 是压入量，速度向上为正。反力作用在实际搭接区域的形心。</p>
     <dl><div><dt>每侧刚度 <i>K</i>¹</dt><dd>6.85 / 4.15 MN/m</dd></div><div><dt>每侧阻尼 <i>C</i>¹</dt><dd>1.19 / 0.755 MN·s/m</dd></div></dl>
     <p class="note">¹ 依次为助推器和星舰。标称摩擦系数 μ = 0.34。</p>
@@ -239,47 +341,57 @@
   <div class="section-title">
    <div class="eyebrow">三维建模</div>
    <h2>从方程到三维结构</h2>
-   <p>我用米作为建模单位，从几何零件搭出两级箭体和塔架。助推器和星舰的高精度箭体模型分别有 636,624 和 602,022 个三角面。渲染器读取仿真位置和执行器状态。接触求解器使用简化几何，以便逐步检查净空。</p>
+   <p>我用米作为建模单位，从几何零件搭出两级箭体和塔架。助推器和星舰的高精度箭体模型分别有 636,624 和 602,022 个三角面。点击下方任意细节，即可拖拽旋转、放大查看。交互模型从同一套网格中提取，展示各部件的中立姿态。</p>
   </div>
   <div class="gallery">
-   <figure><a href="engine.webp"><img src="engine.webp" alt="从下方观察星舰的六台发动机" width="1000" height="660" loading="lazy" decoding="async"></a>
+   <figure><a data-model="ship" data-mesh="ship.mesh?v=046cc8e17f50" data-title="Starship" data-focus="发动机舱" data-other="前襟翼" href="engine.webp"><img src="engine.webp" alt="从下方观察星舰的六台发动机" width="1000" height="660" loading="lazy" decoding="async"><span class="inspect-cta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>查看 3D</span></a>
     <figcaption><strong>发动机舱</strong>三台海平面发动机的喷管可摆动，三台大口径真空喷管固定。</figcaption></figure>
-   <figure><a href="booster.webp"><img src="booster.webp" alt="助推器进入两侧塔臂之间，顶部是热分离桁架和栅格舵" width="1000" height="660" loading="lazy" decoding="async"></a>
+   <figure><a data-model="booster" data-mesh="booster.mesh?v=f6f2f7227d0a" data-title="Super Heavy" data-focus="栅格舵" data-other="33 台发动机" href="booster.webp"><img src="booster.webp" alt="助推器进入两侧塔臂之间，顶部是热分离桁架和栅格舵" width="1000" height="660" loading="lazy" decoding="async"><span class="inspect-cta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>查看 3D</span></a>
     <figcaption><strong>栅格舵与承力销</strong>两片侧舵根部装有承力销。栅格舵转动时，承力面也跟着转动。</figcaption></figure>
-   <figure><a href="tower.webp"><img src="tower.webp" alt="从塔顶俯视星舰襟翼和捕获臂" width="1000" height="660" loading="lazy" decoding="async"></a>
+   <figure><a data-model="tower" data-mesh="tower.mesh?v=fe952925288c" data-title="捕获塔" data-focus="捕获臂" data-other="承力轨" href="tower.webp"><img src="tower.webp" alt="从塔顶俯视星舰襟翼和捕获臂" width="1000" height="660" loading="lazy" decoding="async"><span class="inspect-cta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>查看 3D</span></a>
     <figcaption><strong>塔架净空</strong>即使箭体中心几乎没有横移，轻微的转动也可能让襟翼扫到塔架。</figcaption></figure>
   </div>
  </section>
  <section id="trials">
   <div class="section-title">
-   <div class="eyebrow">评测</div>
-   <h2>两级都通过，才算一次成功</h2>
-   <p>我选取 333 个历史天气日，从两级各自的点火状态重跑着陆。强扰动组复用同一批天气日，每天使用三组随机种子。每次都要通过整套任务检查，包括两级被接住后的稳定性。</p>
+   <div class="eyebrow">评测 · 997 字节控制器</div>
+   <h2>两级都接住，才算一次通过</h2>
   </div>
-  <div class="scores">
-   <div>
-    <h3>常规天气</h3>
-    <div class="score"><strong>332 <small>/ 333</small></strong><span>99.70%</span></div>
-    <div class="line" aria-hidden="true"><i style="width:99.70%"></i></div>
-    <p>星舰 333 次都通过了。唯一一次失败发生在 2026 年 11 月 23 日的天气样本中，助推器侵入塔架边界。</p>
-    <a class="download" href="ordinary.csv" download>333 条评测结果 · CSV ↓</a>
+  <div class="results">
+   <div class="verdict">
+    <strong>333 <span>/ 333</span></strong>
+    <h3>本批常规天气仿真全部通过</h3>
+    <p>我选取 333 个历史天气日，从两级各自点火时的状态开始重放回收过程。每次任务都必须通过全部 10 项检查，包括两级分别首次触臂 5 秒后的稳定性。</p>
+    <p><strong>这个结果只适用于这批仿真样本。</strong> 它无法保证在其他天气或真实飞行中的表现。</p>
+    <a class="download" href="ordinary.csv" download>下载全部 333 次记录及接管条件 ↓</a>
    </div>
-   <div>
-    <h3>强扰动测试</h3>
-    <div class="score"><strong>891 <small>/ 999</small></strong><span>89.19%</span></div>
-    <div class="line" aria-hidden="true"><i style="width:89.19%"></i></div>
-    <p>星舰有 72 次在 5 秒后仍未稳定，23 次超出捕获范围，12 次未满足结构净空要求，另有 1 次失去支承。</p>
-    <a class="download" href="stress.csv" download>999 条评测结果 · CSV ↓</a>
+   <div class="weather">
+    <h3>控制器接管时的环境与状态</h3>
+    <table>
+     <thead><tr><th>模拟范围</th><th>Super Heavy</th><th>Starship</th></tr></thead>
+     <tbody>
+      <tr><th scope="row">水平风速 <small>m/s</small></th><td>0.26–30.02</td><td>0.43–21.39</td></tr>
+      <tr><th scope="row">下沉速度 <small>m/s</small></th><td>626.17–717.64</td><td>102.13–114.64</td></tr>
+      <tr><th scope="row">距捕获点高度 <small>m</small></th><td>4,836–5,091</td><td>972–980</td></tr>
+      <tr><th scope="row">含推进剂质量 <small>t</small></th><td>402.92–421.51</td><td>202.30–209.08</td></tr>
+     </tbody>
+    </table>
+    <p>我将 2023 年和 2026 年所选日期的南帕德里岛气象站观测与布朗斯维尔高空探测配对。地面站每 6 分钟记录一次，每个天气日配 4 组探空，作为场址附近的天气输入。表中风速取自接管时箭体所在高度。</p>
+    <details>
+     <summary>每次试验改变了哪些条件？</summary>
+     <p>在 7.4 米高的气象站记录中，水平风速最高 17.3 m/s，阵风最高 22.3 m/s。干质量在标称值上下 2% 内变化，载荷变化范围为 ±4%，导航延迟为 40–104 毫秒，水平风估计偏差每轴为 ±0.87 m/s。</p>
+     <p>每个天气日对应一个随机种子，保留全部入选日期。常规组未额外注入下击暴流、导航中断、强制尾流或点火故障。按日期替换的气象数据仅覆盖场址附近。不同控制器版本共用这批日期做对照。</p>
+    </details>
    </div>
   </div>
   <aside class="limits">
    <h3>模型边界</h3>
-   <p>这些通过率只描述本次仿真样本。模型采用公开观测和工程估计，部分气动曲线来自早期构型。没有使用 SpaceX 内部遥测，也没有做全流场 CFD 或实机验证。</p>
-   <details><summary>仿真数据与参考资料</summary>
-    <p>下载图中数据，格式为 CSV。
-     <a download href="ignition.csv">点火</a> · <a download href="wind.csv">风场</a> · <a download href="thermal.csv">温度</a> · <a download href="support.csv">塔臂载荷</a>
+   <p>模型使用公开观测和工程估计，部分气动曲线来自更早的飞行器。仿真未使用 SpaceX 内部遥测数据，未做全流场 CFD 求解或实飞验证。</p>
+   <details><summary>影片数据与参考资料</summary>
+    <p>下载影片中 66 行版所对应的仿真记录，格式为 CSV。
+     <a download href="mass.csv">质量</a> · <a download href="ignition.csv">点火</a> · <a download href="wind.csv">风场</a> · <a download href="thermal.csv">温度</a> · <a download href="support.csv">塔臂载荷</a>
     </p>
-    <p>仿真版本 <code>eadc6e945cbbe5-L4-SOLO-4072dfaf8c9e</code> · 参考天气 2026-12-21 · 种子 0</p>
+    <p>影片仿真版本 <code>eadc6e945cbbe5-L4-SOLO-4072dfaf8c9e</code> · 参考天气 2026-12-21 · 种子 0</p>
     <p>飞行与环境模型参考了 <a href="https://github.com/nasa/cea">NASA CEA</a>, <a href="https://tidesandcurrents.noaa.gov/stationhome.html?id=8779748">NOAA 8779748</a>, <a href="https://mesonet.agron.iastate.edu/archive/raob/">KBRO</a>, <a href="https://registry.opendata.aws/noaa-gfs-bdp-pds/">GFS</a>, <a href="https://doi.org/10.1029/2022JA030896">NRLMSIS 2.1</a>, <a href="https://doi.org/10.1007/s12567-025-00625-8">DLR 气动曲线</a> 及 <a href="https://ntrs.nasa.gov/citations/19720003329">Sutton–Graves</a>.</p>
     <p>影片使用合成音效。地表与云层图像参考 NASA Earth Observatory、GIBS、USGS 及 NOAA GOES-18/19。云图亮度只用于渲染，不参与风场计算。</p>
    </details>
@@ -297,9 +409,34 @@
   <button type="button" data-time="59.54">助推器回收</button>
   <button type="button" data-time="92.62">释放载荷</button>
   <button type="button" data-time="115.7">星舰回收</button>
-  <button type="button" data-time="141.04">控制代码</button>
+  <button type="button" data-time="141.04">66 行版代码</button>
  </div>
  <div class="video-error" hidden>当前播放器无法播放。 <a>打开 MP4 ↗</a></div>
+</dialog>
+<dialog id="inspector" aria-labelledby="model-name" data-module="./orbit.js?v=3e37a6461ddf">
+ <div class="model-top">
+  <h2 id="model-name"></h2>
+  <div class="lenses" role="group" aria-label="预设视角">
+   <button type="button" data-action="focus"></button>
+   <button type="button" data-action="other"></button>
+   <button type="button" data-action="fit">全貌</button>
+  </div>
+  <button type="button" class="close" data-action="close" aria-label="关闭查看器" autofocus>×</button>
+ </div>
+ <div class="viewport">
+  <span class="loader" role="status">正在加载模型…</span>
+  <output class="ruler" aria-hidden="true"></output>
+ </div>
+ <div class="model-bottom">
+  <div class="orbit-help" id="orbit-keys">拖拽旋转 · 滚轮或双指缩放 · Shift 加拖拽平移</div>
+  <div class="touch-help">单指旋转 · 双指缩放和平移</div>
+  <div class="photo-help">3D 暂不可用，已切换至静帧</div>
+  <div class="model-actions">
+   <button type="button" data-action="out" aria-label="缩小">−</button>
+   <button type="button" data-action="in" aria-label="放大">+</button>
+   <button type="button" data-action="reset" aria-label="重置视角"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.25 8.25 0 1 1 1.8 7M4 4v6h6"/></svg></button>
+  </div>
+ </div>
 </dialog>
 </body>
 </html>
