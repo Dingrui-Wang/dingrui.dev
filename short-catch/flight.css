@@ -72,6 +72,7 @@ h1 .kern{letter-spacing:.025em}
 .films .primary:hover{background:#ffceab}
 .films .secondary{background:#0b131f57;border-color:#fff7}
 .films .secondary:hover{background:#263449b5}
+.films .repo svg{width:1.26em;height:1.26em}
 .frame-info{justify-content:space-between;font-size:.865rem;padding-bottom:clamp(20px,2.8vw,42px)}
 .frame-info span{display:inline-flex;align-items:center;gap:16px;font:500 .78rem/1.5 var(--mono);letter-spacing:.02em}
 .frame-info b{font-weight:500;color:white}
@@ -254,7 +255,7 @@ dialog button:hover,.chapters [aria-current]{color:#ffb37c}
 @media(max-width:355px){
  .films a{font-size:.765rem;padding:11px 9px;gap:6px}
  .films time{font-size:.68rem}
- .films svg{display:none}
+ .films .primary svg{display:none}
  .frame-info span{font-size:.61rem}
  .numbers small{display:block;margin-left:0}
  .pair thead th{font-size:.68rem}
@@ -561,6 +562,12 @@ dialog button:hover,.chapters [aria-current]{color:#ffb37c}
 }
 @media(max-width:368px){.films a{padding:10px 8px;font-size:.74rem;gap:5px}.films time{font-size:.67rem}}
 
+@media(max-width:500px){
+ .films{display:grid;grid-template-columns:1.25fr 1fr}
+ .films .primary{grid-column:1/-1}
+ .films a{min-height:44px;font-size:.86rem}
+ .films time{font-size:.77rem}
+}
 main .eyebrow{white-space:normal;line-height:1.55}
 #loop-switch.paused i{background:none}
 .limits code{overflow-wrap:anywhere}
