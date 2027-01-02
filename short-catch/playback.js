@@ -74,7 +74,7 @@ function clock(host,slider,times,show,duration,auto) {
     e.preventDefault();manual();
     set(times[Math.max(0,Math.min(times.length-1,to))]);
   },{signal});
-  if(auto)slider.addEventListener('pointermove',e=>{
+  if(auto && !host.matches(".record"))slider.addEventListener('pointermove',e=>{
     if(e.pointerType!=='mouse'||e.buttons||!e.movementX)return;
     const rect=slider.getBoundingClientRect();
     manual();set(first+span*(e.clientX-rect.left)/rect.width);
@@ -124,9 +124,28 @@ async function commands() {
     engines.innerHTML=k?'<circle cx="18.9" cy="0" r="13"/><circle cx="-9.45" cy="-16.36" r="13"/><circle cx="-9.45" cy="16.36" r="13"/>':booster;
     if(k)rings.insertAdjacentHTML('beforeend','<circle class="bell" cx="27.36" cy="-47.4" r="21"/><circle class="bell" cx="-54.72" cy="0" r="21"/><circle class="bell" cx="27.36" cy="47.4" r="21"/>');
     const lights=[...engines.children];
+    const last=rows.at(-1)[0],peak=Math.max(...rows.map(r=>Math.max(r[4],r[8])))*1.06;
+    const y=v=>90-87*v/peak;
+    const marker=pick('.f-marker'),dot=marker.querySelector('circle'),events=pick('.events');
+    events.replaceChildren();
+    pick('.feed').hidden=false;
+    for(const [sel,col] of [['.f-demand',4],['.f-actual',8]]){
+      const shape=rows.map((r,i)=>(i?'L':'M')+(500*r[0]/last).toFixed(2)+' '+y(r[col]).toFixed(2)).join('');
+      pick(sel).setAttribute('d',shape);
+    }
+    for(const [i,row] of rows.entries()){
+      if(i&&rows[i-1][3]===row[3])continue;
+      const jump=document.createElement('button');
+      jump.type='button';
+      jump.dataset.mask=row[3];
+      const count=row[3].toString(2).replaceAll('0','').length;
+      jump.textContent=count+label(' engines',' 台')+' · '+row[0].toFixed(2)+'s';
+      jump.onclick=()=>{input.value=row[0];input.dispatchEvent(new Event('input'))};
+      events.append(jump);
+    }
     let lastMask;
     function update(i){
-      const [t,h,w,mask,pc,gimbal,fin]=rows[i];
+      const [t,h,w,mask,pc,gimbal,fin,fired,actual]=rows[i];
       if(mask!==lastMask){
         let count=0;
         lights.forEach((l,j)=>{
@@ -137,7 +156,13 @@ async function commands() {
         pick('#active-count').textContent=count;
         lastMask=mask;
       }
-      engines.style.setProperty('--pressure',.28+pc*.72);
+      lights.forEach((l,j)=>l.classList.toggle('burning',!!(fired&(1<<j))));
+      engines.style.setProperty('--pressure',Math.min(1,.26+actual*.9));
+      pick('#requested').textContent=(pc*100).toFixed(1)+'%';
+      pick('#actual').textContent=(actual*100).toFixed(1)+'%';
+      marker.setAttribute('transform','translate('+t/last*500+' 0)');
+      dot.setAttribute('cy',y(actual));
+      events.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.mask===mask)));
       pick('#pressure').textContent=(pc*100).toFixed(1)+'%';
       pick('#height').textContent=format(h,' m');
       pick('#vertical').textContent=format(w,' m/s');
@@ -148,11 +173,11 @@ async function commands() {
     }
     input.max=rows.at(-1)[0];
     input.value=0;
-    unbind=clock(panel,input,rows.map(r=>r[0]),update,rows.at(-1)[0]*1000,false);
+    unbind=clock(panel,input,rows.map(r=>r[0]),update,rows.at(-1)[0]*1000,true);
   }
   buttons.forEach((b,j)=>b.onclick=()=>stage(j));
-  for (const [selector,lines] of [['.engine-map',[11,20]],['.telemetry div:nth-child(1)',[6,11]],['.telemetry div:nth-child(2)',[8,9]],
-      ['.telemetry div:nth-child(3)',[21,22,23]],['.telemetry div:nth-child(4)',[24,25]]]){
+  for (const [selector,lines] of [['.engine-map',[3,4,7]],['.telemetry div:nth-child(1)',[2,3]],['.telemetry div:nth-child(2)',[4]],
+      ['.telemetry div:nth-child(3)',[5,6]],['.telemetry div:nth-child(4)',[7]]]){
     const target=pick(selector);
     target.onpointerenter=()=>lines.forEach(k=>code.children[k-1].setAttribute('data-emphasis',''));
     target.onpointerleave=()=>lines.forEach(k=>code.children[k-1].removeAttribute('data-emphasis'));
@@ -238,16 +263,17 @@ function drawing(figure) {
     const engine=(j,x)=>'<g transform="translate('+x+' 3)">'+
       '<path d="M-18 25h36v12q-13 9-9 13Q26 57 39 85H-39Q-26 57-9 50q4-4-9-13z" fill="#33475b" stroke="#a4b7ca" stroke-width="1.5"/>'+
       '<path d="M-17 30h34M-17 35h34M-19 57h38M-31 70h62M-38 81h76" stroke="#9aa7b8" fill="none"/>'+
-      '<path class="chamber" d="M-14 28h28v8Q2 46 7 53Q25 65 34 85h-68Q-25 65 -7 53q5-7-7-17z" fill="'+(j?'#121e2c':'url(#chamber-heat)')+'"/>'+
+      '<path class="chamber" d="M-14 28h28v8Q2 46 7 53Q25 65 34 85h-68Q-25 65 -7 53q5-7-7-17z" fill="'+('url(#chamber-heat)')+'"/>'+
       (j?'<path class="requested" d="M-24 23h48v22M-24 23v22" stroke="var(--blue)" stroke-dasharray="4 3" fill="none" stroke-width="2"/>':
          '<g transform="translate(0 85)"><g class="jet"><path d="M-34 0L-21 51 0 62 21 51 34 0z" fill="url(#exhaust)"/><path d="M-20 0L0 44 20 0z" fill="url(#exhaust)" opacity=".8"/></g></g>')+
-      el(0,15,j?'E2':'E0','middle',j?'cold':'hot')+
+      el(0,15,j?label('E0 request','E0 指令'):label('E0 actual','E0 实际'),'middle',j?'cold':'hot')+
       '</g>';
     const write=mount('<defs><linearGradient id="exhaust" x2="0" y2="1"><stop stop-color="#fff5c3"/><stop offset=".27" stop-color="#ffa44d" stop-opacity=".85"/><stop offset="1" stop-color="#ff773f" stop-opacity="0"/></linearGradient><linearGradient id="chamber-heat" x2="1" y2="0"><stop stop-color="#ee7932"/><stop offset=".5" stop-color="#fffae3"/><stop offset="1" stop-color="#ee7932"/></linearGradient></defs>'+
-       engine(0,115)+engine(1,345)+el(345,117,label('No ignition','未点火'),'middle','cold')+
+       engine(0,115)+engine(1,345)+el(345,117,label('Target','目标'),'middle','cold')+
        '<g class="pressure-marker"><path class="hot-line" d="M-15 -4v8h6"/>'+el(0,5,'','start','hot')+'</g>',
        [label('E0 chamber · Pc','E0 室压 · Pc'),label('Total thrust · ΣF','总推力 · ΣF')]);
-    return ([p,request],[thrust],t)=>{
+    return ([request,p],[thrust],t)=>{
+      sketch.querySelectorAll('.chamber')[1].style.opacity=request/60;
       node('.jet').setAttribute('transform','scale(1 '+Math.min(1,p/50*(.97+.03*Math.sin(t*75)))+')');
       node('.chamber').style.opacity=p?Math.min(1,p/35):0;
       node('.requested').style.opacity=request ? .85 : 0;
@@ -340,3 +366,38 @@ for (const figure of document.querySelectorAll('.trace')) {
   }
   clock(figure,input,times,show,8000,true);
 }
+
+async function atmosphere(){
+  const fig=document.querySelector('#soundings');
+  const response=await fetch(fig.dataset.file);
+  if(!response.ok)return;
+  const data=Object.entries(await response.json()),slider=fig.querySelector('input');
+  const canvas=fig.querySelector('canvas'),svg=fig.querySelector('svg');
+  canvas.width=data.length*3;
+  const ctx=canvas.getContext('2d');
+  const strong=fig.querySelector('strong');
+  function select(){
+    const idx=slider.valueAsNumber,[day,[gust,...speed]]=data[idx];
+    strong.textContent=day+' · '+label('Gust ','阵风 ')+gust.toFixed(1)+' m/s';
+    slider.setAttribute('aria-valuetext',strong.textContent);
+    ctx.clearRect(0,0,canvas.width,56);
+    data.forEach(([,r],i)=>{
+      ctx.fillStyle=i===idx?'#feaf6a':'#609ace';
+      ctx.fillRect(i*3,56-r[0]*2.4,2,r[0]*2.4);
+    });
+    let grid='',bars='';
+    for(let i=0;i<13;i++){
+      const y=13+(12-i)*13,x=64+3.7*speed[i];
+      if(i%3===0)grid+='<text x="52" y="'+(y+4)+'" text-anchor="end">'+i+' km</text>';
+      bars+='<path d="M64 '+y+'H'+x+'" stroke="var(--blue)" opacity=".42" stroke-width="4"/><circle cx="'+x+'" cy="'+y+'" r="3" fill="var(--blue)"/>';
+    }
+    for(let v=0;v<=80;v+=20){
+      const x=64+v*3.7;
+      grid+='<path stroke="var(--hair)" d="M'+x+' 4v168"/><text x="'+x+'" y="192" text-anchor="middle">'+v+'</text>';
+    }
+    svg.innerHTML=grid+bars;
+  }
+  slider.oninput=select;slider.value=data.findIndex(([,v])=>v[0]===Math.max(...data.map(([,r])=>r[0])));
+  select();fig.hidden=false;
+}
+atmosphere().catch(()=>{});

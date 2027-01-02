@@ -380,6 +380,13 @@ footer a{margin-left:auto}
 .mast .brand.prism{background:linear-gradient(100deg,#ff638c,#ffb043,#5bdf9e,#51b5ff,#bd86ff,#ff638c);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 #theme.prism .icon{stroke:url(#prism);filter:drop-shadow(0 0 3px #8ce2ff75)}
 
+.project-actions{display:flex;align-items:center;gap:14px;margin-top:6px}
+.project-actions .project-link{margin-top:0}
+.repo-link{display:inline-flex;align-items:center;justify-content:center;min-height:34px;width:34px;color:var(--secondary)}
+.repo-link svg,.template-link svg{width:18px;height:18px}
+.repo-link:hover,.template-link:hover{color:var(--accent)}
+@media(max-width:590px){footer .template-link{order:3;flex:0 0 100%;justify-content:flex-start}}
+
 /* A crisp, resolution-independent horizon under an open sky. */
 :root,:root[data-theme=dark]{
  --seam:#0c1a39;

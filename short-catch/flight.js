@@ -49,7 +49,7 @@ for (const trigger of document.querySelectorAll('[data-film]')) {
     chapters.hidden=name!=='mission';
     failure.hidden=true;
     failure.querySelector('a').href=trigger.href;
-    document.querySelector('#film-name').textContent='Short Catch · '+(name==='mission' ? (chinese?'完整任务 · 66 行版':'Full mission · 66 lines') : (chinese?'两次捕获 · 66 行版':'Both catches · 66 lines'));
+    document.querySelector('#film-name').textContent='Short Catch · '+(name==='mission' ? (chinese?'完整任务 · 299 字节版':'Full mission · 299 bytes') : (chinese?'两次捕获 · 299 字节版':'Both catches · 299 bytes'));
     for (const [lang,label] of [['en','English'],['zh','中文']]) {
       const track=document.createElement('track');
       Object.assign(track,{kind:'captions',srclang:lang,label,src:name+'.'+lang+'.vtt'});
@@ -148,3 +148,29 @@ inspector.addEventListener('close',()=>{
   delete inspector.dataset.ready;
 });
 window.addEventListener('pagehide',()=>{if(inspector.open)inspector.close()});
+
+// Keep the cover in the critical path. Decode the silent loop only while visible.
+const loop=document.querySelector('#ascent'),toggle=document.querySelector('#loop-switch');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let paused=reduce.matches||navigator.connection?.saveData, inFrame=false;
+function playLoop(){
+  const on=inFrame&&!paused&&!document.hidden&&!document.querySelector('dialog[open]');
+  if(!on){loop.pause();return}
+  if(!loop.src)loop.src=loop.dataset.file;
+  loop.muted=true;
+  loop.play().catch(e=>{if(e.name!=='AbortError'){paused=true;switchState()}});
+}
+function switchState(){
+  toggle.setAttribute('aria-label',paused?(chinese?'播放发射背景':'Play launch background'):(chinese?'暂停发射背景':'Pause launch background'));
+  toggle.classList.toggle('paused',!!paused);
+}
+toggle.onclick=()=>{paused=!paused;switchState();playLoop()};
+loop.onplaying=()=>loop.classList.add('visible');
+loop.onerror=()=>{toggle.hidden=true;loop.classList.remove('visible')};
+if('IntersectionObserver' in window){
+  toggle.hidden=false;switchState();
+  new IntersectionObserver(([entry])=>{inFrame=entry.isIntersecting;playLoop()}).observe(loop);
+  document.addEventListener('visibilitychange',playLoop);
+  document.addEventListener('toggle',e=>{if(e.target instanceof HTMLDialogElement)playLoop()},true);
+  reduce.addEventListener('change',()=>{paused=reduce.matches;switchState();playLoop()});
+}

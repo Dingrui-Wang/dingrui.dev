@@ -32,9 +32,9 @@ A single locally hosted map uses [Natural Earth shaded relief](https://www.natur
 
 ## Projects for Fun
 
-[Short Catch](https://dingrui.dev/short-catch/) is an independent simulation of two rocket stages landing on the same pair of tower arms. Read the [997-byte Python controller](https://dingrui.dev/short-catch/#controller) and replay the commands it sent during a simulated landing. Both stages passed the checks in [333 of 333 selected ordinary-weather simulations](https://dingrui.dev/short-catch/#trials). This result applies only to that sample.
+[Short Catch](https://dingrui.dev/short-catch/) is an [open-source simulation](https://github.com/Dingrui-Wang/short-catch) of two rocket stages landing on the same pair of tower arms. The film, five physics plots and 2,068 control samples share the [299-byte controller](https://dingrui.dev/short-catch/#controller). In 10,000 simulated missions per scenario it passed 99.29% in ordinary weather and 81.59% in combined disturbances. These figures apply only to those samples.
 
-Play the 22-second clip on the [homepage](https://dingrui.dev/#videos), or open the [English](https://dingrui.dev/short-catch/) or [Chinese](https://dingrui.dev/short-catch/zh.html) project page. The films and five interactive diagrams follow the earlier 66-line flight. Both films have English and Chinese captions. Scrub the plots with a pointer or the arrow keys. Open a [3D detail](https://dingrui.dev/short-catch/#models) to rotate and zoom using a mouse or touch. Each model and film loads when selected.
+[Watch both catches](https://dingrui.dev/short-catch/catches.mp4) or open the [English](https://dingrui.dev/short-catch/) or [Chinese](https://dingrui.dev/short-catch/zh.html) project page. The launch loop is silent and pauses when hidden. The full films and 3D models load on demand.
 
 The Bilibili player for *Stick Figure vs. Math* loads after you press play. The view count is a snapshot. Click the title to open the original video on Bilibili.
 
@@ -61,3 +61,8 @@ A first-party counter keeps separate daily totals by approximate country or regi
 Run `python3 -m http.server 8000 --bind 127.0.0.1` in this directory to preview the static site. The live API accepts browser requests from the deployed site. A local preview can exercise the profile fallback.
 
 GitHub Pages serves the root of `main` over HTTPS. Keep `CNAME`, `.nojekyll` and the self-hosted font licenses in the repository. This repository contains the public site only.
+
+
+## Reuse the website
+
+The [standalone template](template/) has a [live preview](https://dingrui.dev/template/), editable fictional content, a local question guide and no server dependencies. The [MIT license](template/LICENSE) covers only the template directory.

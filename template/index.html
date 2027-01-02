@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#03091a">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <!-- Replace these and the example profile before publishing. -->
+  <title>Aster Quill · Field notes</title>
+  <meta name="description" content="A fictional portfolio for Aster Quill, a researcher exploring underwater sound through instruments and interactive drawings.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="guide.js"></script>
+  <script defer src="sky.js"></script>
+  <script defer src="rover.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" class="icons" aria-hidden="true">
+    <defs>
+      <linearGradient id="prism" x1="0" x2="24" y1="0" y2="18" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#ff527d"/><stop offset=".27" stop-color="#ffac46"/><stop offset=".46" stop-color="#f8e874"/>
+        <stop offset=".66" stop-color="#32d7bc"/><stop offset=".84" stop-color="#659cff"/><stop offset="1" stop-color="#e578ff"/>
+      </linearGradient>
+    </defs>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 1.7v2.2m0 16.2v2.2M1.7 12h2.2m16.2 0h2.2M4.7 4.7l1.5 1.5m11.6 11.6 1.5 1.5m0-14.6-1.5 1.5M6.2 17.8l-1.5 1.5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 14.2A9.1 9.1 0 0 1 9.8 3.1a9.1 9.1 0 1 0 11.1 11.1z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  </svg>
+
+  <a href="#about" class="skip">Skip to profile</a>
+  <header class="mast" id="mast" hidden>
+    <a class="brand" href="#home">Aster Quill</a>
+    <nav id="tabs" class="tabs" aria-label="Profile">
+      <a href="#about"><span>About</span></a>
+      <a href="#experience"><span>Experience</span></a>
+      <a href="#research"><span>Research</span></a>
+      <a href="#projects"><span>Projects</span></a>
+      <a href="#contact"><span>Contact</span></a>
+    </nav>
+    <div class="actions">
+      <button id="theme" class="round" aria-label="Switch to light mode">
+        <svg class="icon sun" aria-hidden="true"><use href="#sun"/></svg>
+        <svg class="icon moon" aria-hidden="true"><use href="#moon"/></svg>
+      </button>
+      <button id="hamburger" class="round" aria-controls="tabs" aria-expanded="false" aria-label="Menu">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- With scripting disabled, the profile below is the complete landing page. -->
+    <section class="sky" id="home" aria-label="Ask the local guide" hidden>
+      <div id="terrain" aria-hidden="true"></div>
+      <div class="workspace">
+        <div class="console">
+          <div class="intro">
+            <button class="orb-shell" id="orb" aria-label="Rotate the four-dimensional particle field" aria-describedby="gesture">
+              <canvas id="field" aria-hidden="true"></canvas>
+            </button>
+            <span class="sr" id="gesture">Drag, swipe or use arrow keys to rotate. Press Home to reset the view.</span>
+            <div class="greeting">
+              <div id="welcome" aria-hidden="true"><span id="typed"></span></div>
+              <h1 id="hello">Hi, I’m <span>Luma</span></h1>
+            </div>
+          </div>
+          <div id="chat" hidden>
+            <div class="chat-head">
+              <button id="back"><svg class="icon reverse" aria-hidden="true"><use href="#arrow"/></svg>Home</button>
+              <h2 class="chat-title"><i class="pearl"></i><span id="assistant"></span></h2>
+              <button id="clear">Clear chat</button>
+            </div>
+            <div id="thread" role="log" aria-label="Conversation" aria-live="off" tabindex="0"></div>
+          </div>
+          <div class="composer">
+            <form id="questionForm" autocomplete="off">
+              <label class="sr" for="question">Ask about this profile</label>
+              <input id="question" type="text" required maxlength="250" placeholder="Ask a question" enterkeyhint="send">
+              <button type="submit" class="round" id="send" aria-label="Send question">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 20V4m-7 7 7-7 7 7" stroke-width="2.1"/>
+                </svg>
+              </button>
+            </form>
+            <div id="starters" role="group" aria-label="Suggested questions"></div>
+            <p class="local-note" hidden>Answers come from this page. Questions stay in this tab.</p>
+          </div>
+          <div class="sr" role="status" id="reader"></div>
+        </div>
+        <aside id="topics" aria-label="Profile topics" hidden>
+          <h2>Explore the profile</h2>
+          <p>Pick a topic or ask in your own words.</p>
+          <div id="index"></div>
+        </aside>
+      </div>
+      <a class="scroll-cue" href="#about" aria-label="Scroll to the profile">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+      </a>
+    </section>
+
+    <!-- Each topic reuses its visible data-answer paragraph in the local guide.
+         Add data-prompt to feature that topic on the first screen. -->
+    <div class="below">
+      <div class="wrap">
+        <section id="about" data-topic="About" data-keywords="who aster quill background bio profile interests introduction hello" data-prompt="Who is Aster?">
+          <div>
+            <div class="identity">
+              <h2>Aster Quill</h2>
+              <span class="monogram" aria-hidden="true">AQ</span>
+            </div>
+            <p class="eyebrow">Acoustics · Instrument design</p>
+          </div>
+          <p class="lead" data-answer>I build small instruments for listening underwater. At the Glass Shoal Observatory, I study how sound moves through shallow bays. I also make drawings from the recordings so people can explore them in a quiet room.</p>
+        </section>
+
+        <section id="experience" data-topic="Experience" data-keywords="experience career jobs education degree college university study studied school graduate work lab">
+          <h2>Experience &amp; education</h2>
+          <p data-answer>My first instrument was a pair of underwater microphones. Since then I’ve worked on everything from the clocks that keep them in sync to the maps built from their recordings.</p>
+          <div class="journey">
+            <!-- The map is a generated illustration, with one stop per list item. -->
+            <figure class="chart coast" hidden aria-hidden="true">
+              <svg id="map" viewBox="0 0 480 280"></svg>
+              <figcaption id="station"></figcaption>
+            </figure>
+            <ol class="timeline" aria-label="Places and roles">
+              <li><b>Glass Shoal Observatory</b><span>Research fellow</span><time>2025 – present</time></li>
+              <li><b>Lowtide Instrument Works</b><span>Hardware engineer</span><time>2023 – 2025</time></li>
+              <li><b>Northsound College</b><span>MSc in acoustics</span><time>2021 – 2023</time></li>
+              <li><b>Gullwing Technical School</b><span>BSc in physics</span><time>2017 – 2021</time></li>
+            </ol>
+          </div>
+        </section>
+
+        <section id="research" data-topic="Research" data-keywords="research sound underwater delay microphones hearing listen hydrophone paper publications science acoustics" data-prompt="How do you locate sound?">
+          <h2>Academic research</h2>
+          <article class="feature">
+            <figure class="chart" hidden>
+              <svg id="signals" viewBox="0 0 480 230" role="img" aria-label="Two pulses, separated by the time sound takes to travel between sensors"></svg>
+              <figcaption>
+                <label for="bearing">Bearing</label>
+                <input type="range" min="-90" max="90" value="35" id="bearing">
+                <output for="bearing" id="delay"></output>
+              </figcaption>
+            </figure>
+            <div>
+              <div class="eyebrow">Field study · 2025</div>
+              <h3>One pulse, two microphones</h3>
+              <p data-answer>I measure the gap between the moments a sound reaches two underwater microphones. If the source is straight ahead, the pulse arrives at both at once. Move it to one side and that tiny difference in time reveals its direction.</p>
+              <details>
+                <summary>How the simulation works</summary>
+                <p>The microphones sit 1.5 m apart. For a distant source at angle θ from straight ahead, the delay is 1.5 sin(θ) / 1500 seconds. This example assumes sound travels at 1500 m/s and ignores echoes. One pair alone can’t distinguish front from back.</p>
+              </details>
+            </div>
+          </article>
+        </section>
+
+        <section id="projects" data-topic="Projects" data-keywords="project projects fun art drawings print prints hobby hobbies drawing curves tide pattern patterns" data-prompt="Show me a side project">
+          <h2>Projects for fun</h2>
+          <article class="feature">
+            <figure class="chart" hidden>
+              <svg id="print" viewBox="0 0 480 260" role="img" aria-label="A rosette drawn from two repeating waves"></svg>
+              <figcaption>
+                <label for="petals">Petals</label>
+                <input type="range" min="3" max="13" value="7" id="petals">
+                <output for="petals" id="count"></output>
+              </figcaption>
+            </figure>
+            <div>
+              <div class="eyebrow">Plotter sketches · 2026</div>
+              <h3>Tide prints</h3>
+              <p data-answer>I draw flowers with two overlapping waves. A small shift in their timing turns each new line into a petal. Try changing the petal count, then save your favorite pattern as a vector print.</p>
+              <button id="save" class="link" hidden>Save drawing as SVG <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+            </div>
+          </article>
+        </section>
+
+        <section id="contact" data-topic="Contact" data-keywords="email contact collaboration collaborate hire reach write coffee chat meet talk">
+          <h2>Get in touch</h2>
+          <p data-answer>Want to compare field notes or build an instrument together? Write to <a href="mailto:hello@example.com">hello@example.com</a>.</p>
+        </section>
+        <footer>
+          <span>Fictional portfolio · Template preview</span>
+          <a href="#home" id="top" hidden>Back to top ↑</a>
+        </footer>
+      </div>
+    </div>
+  </main>
+
+  <!-- Optional companion, paired with rover.js. -->
+  <div id="trail" role="complementary" aria-label="Scroll control" hidden>
+    <div id="rail" role="slider" aria-orientation="vertical" aria-label="Page position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><i></i></div>
+    <canvas id="rover" width="320" height="320" tabindex="0" role="button" aria-label="Hold to pick up the robot dog. Release to put it down." aria-pressed="false"></canvas>
+  </div>
+</body>
+</html>
